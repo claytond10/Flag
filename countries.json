@@ -4,6 +4,7 @@
     "country": "Afghanistan",
     "capital": "Kabul",
     "primaryLanguage": "Pashto",
+    "continent": "Asia",
     "flagSvg": "./country-flags/af.svg"
   },
   {
@@ -11,6 +12,7 @@
     "country": "Albania",
     "capital": "Tirana",
     "primaryLanguage": "Albanian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/al.svg"
   },
   {
@@ -18,6 +20,7 @@
     "country": "Algeria",
     "capital": "Algiers",
     "primaryLanguage": "Arabic",
+    "continent": "Africa",
     "flagSvg": "./country-flags/dz.svg"
   },
   {
@@ -25,6 +28,7 @@
     "country": "Andorra",
     "capital": "Andorra la Vella",
     "primaryLanguage": "Catalan",
+    "continent": "Europe",
     "flagSvg": "./country-flags/ad.svg"
   },
   {
@@ -32,6 +36,7 @@
     "country": "Angola",
     "capital": "Luanda",
     "primaryLanguage": "Portuguese",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ao.svg"
   },
   {
@@ -39,6 +44,7 @@
     "country": "Antigua and Barbuda",
     "capital": "Saint John's",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/ag.svg"
   },
   {
@@ -46,6 +52,7 @@
     "country": "Argentina",
     "capital": "Buenos Aires",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/ar.svg"
   },
   {
@@ -53,6 +60,7 @@
     "country": "Armenia",
     "capital": "Yerevan",
     "primaryLanguage": "Armenian",
+    "continent": "Asia",
     "flagSvg": "./country-flags/am.svg"
   },
   {
@@ -60,6 +68,7 @@
     "country": "Australia",
     "capital": "Canberra",
     "primaryLanguage": "English",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/au.svg"
   },
   {
@@ -67,6 +76,7 @@
     "country": "Austria",
     "capital": "Vienna",
     "primaryLanguage": "German",
+    "continent": "Europe",
     "flagSvg": "./country-flags/at.svg"
   },
   {
@@ -74,6 +84,7 @@
     "country": "Azerbaijan",
     "capital": "Baku",
     "primaryLanguage": "Azerbaijani",
+    "continent": "Asia",
     "flagSvg": "./country-flags/az.svg"
   },
   {
@@ -81,6 +92,7 @@
     "country": "Bahamas",
     "capital": "Nassau",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/bs.svg"
   },
   {
@@ -88,6 +100,7 @@
     "country": "Bahrain",
     "capital": "Manama",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/bh.svg"
   },
   {
@@ -95,6 +108,7 @@
     "country": "Bangladesh",
     "capital": "Dhaka",
     "primaryLanguage": "Bengali",
+    "continent": "Asia",
     "flagSvg": "./country-flags/bd.svg"
   },
   {
@@ -102,6 +116,7 @@
     "country": "Barbados",
     "capital": "Bridgetown",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/bb.svg"
   },
   {
@@ -109,6 +124,7 @@
     "country": "Belarus",
     "capital": "Minsk",
     "primaryLanguage": "Belarusian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/by.svg"
   },
   {
@@ -116,6 +132,7 @@
     "country": "Belgium",
     "capital": "Brussels",
     "primaryLanguage": "Dutch",
+    "continent": "Europe",
     "flagSvg": "./country-flags/be.svg"
   },
   {
@@ -123,6 +140,7 @@
     "country": "Belize",
     "capital": "Belmopan",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/bz.svg"
   },
   {
@@ -130,6 +148,7 @@
     "country": "Benin",
     "capital": "Porto-Novo",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/bj.svg"
   },
   {
@@ -137,6 +156,7 @@
     "country": "Bhutan",
     "capital": "Thimphu",
     "primaryLanguage": "Dzongkha",
+    "continent": "Asia",
     "flagSvg": "./country-flags/bt.svg"
   },
   {
@@ -144,6 +164,7 @@
     "country": "Bolivia",
     "capital": "Sucre",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/bo.svg"
   },
   {
@@ -151,6 +172,7 @@
     "country": "Bosnia and Herzegovina",
     "capital": "Sarajevo",
     "primaryLanguage": "Bosnian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/ba.svg"
   },
   {
@@ -158,6 +180,7 @@
     "country": "Botswana",
     "capital": "Gaborone",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/bw.svg"
   },
   {
@@ -165,6 +188,7 @@
     "country": "Brazil",
     "capital": "Brasília",
     "primaryLanguage": "Portuguese",
+    "continent": "South America",
     "flagSvg": "./country-flags/br.svg"
   },
   {
@@ -172,6 +196,7 @@
     "country": "Brunei",
     "capital": "Bandar Seri Begawan",
     "primaryLanguage": "Malay",
+    "continent": "Asia",
     "flagSvg": "./country-flags/bn.svg"
   },
   {
@@ -179,6 +204,7 @@
     "country": "Bulgaria",
     "capital": "Sofia",
     "primaryLanguage": "Bulgarian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/bg.svg"
   },
   {
@@ -186,6 +212,7 @@
     "country": "Burkina Faso",
     "capital": "Ouagadougou",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/bf.svg"
   },
   {
@@ -193,6 +220,7 @@
     "country": "Burundi",
     "capital": "Gitega",
     "primaryLanguage": "Kirundi",
+    "continent": "Africa",
     "flagSvg": "./country-flags/bi.svg"
   },
   {
@@ -200,6 +228,7 @@
     "country": "Cabo Verde",
     "capital": "Praia",
     "primaryLanguage": "Portuguese",
+    "continent": "Africa",
     "flagSvg": "./country-flags/cv.svg"
   },
   {
@@ -207,6 +236,7 @@
     "country": "Cambodia",
     "capital": "Phnom Penh",
     "primaryLanguage": "Khmer",
+    "continent": "Asia",
     "flagSvg": "./country-flags/kh.svg"
   },
   {
@@ -214,6 +244,7 @@
     "country": "Cameroon",
     "capital": "Yaoundé",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/cm.svg"
   },
   {
@@ -221,6 +252,7 @@
     "country": "Canada",
     "capital": "Ottawa",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/ca.svg"
   },
   {
@@ -228,6 +260,7 @@
     "country": "Central African Republic",
     "capital": "Bangui",
     "primaryLanguage": "Sango",
+    "continent": "Africa",
     "flagSvg": "./country-flags/cf.svg"
   },
   {
@@ -235,6 +268,7 @@
     "country": "Chad",
     "capital": "N'Djamena",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/td.svg"
   },
   {
@@ -242,6 +276,7 @@
     "country": "Chile",
     "capital": "Santiago",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/cl.svg"
   },
   {
@@ -249,6 +284,7 @@
     "country": "China",
     "capital": "Beijing",
     "primaryLanguage": "Mandarin",
+    "continent": "Asia",
     "flagSvg": "./country-flags/cn.svg"
   },
   {
@@ -256,6 +292,7 @@
     "country": "Colombia",
     "capital": "Bogotá",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/co.svg"
   },
   {
@@ -263,6 +300,7 @@
     "country": "Comoros",
     "capital": "Moroni",
     "primaryLanguage": "Comorian",
+    "continent": "Africa",
     "flagSvg": "./country-flags/km.svg"
   },
   {
@@ -270,6 +308,7 @@
     "country": "Congo",
     "capital": "Brazzaville",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/cg.svg"
   },
   {
@@ -277,6 +316,7 @@
     "country": "Congo (Democratic Republic of the)",
     "capital": "Kinshasa",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/cd.svg"
   },
   {
@@ -284,6 +324,7 @@
     "country": "Costa Rica",
     "capital": "San José",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/cr.svg"
   },
   {
@@ -291,6 +332,7 @@
     "country": "Côte d'Ivoire",
     "capital": "Yamoussoukro",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ci.svg"
   },
   {
@@ -298,6 +340,7 @@
     "country": "Croatia",
     "capital": "Zagreb",
     "primaryLanguage": "Croatian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/hr.svg"
   },
   {
@@ -305,6 +348,7 @@
     "country": "Cuba",
     "capital": "Havana",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/cu.svg"
   },
   {
@@ -312,6 +356,7 @@
     "country": "Cyprus",
     "capital": "Nicosia",
     "primaryLanguage": "Greek",
+    "continent": "Asia",
     "flagSvg": "./country-flags/cy.svg"
   },
   {
@@ -319,6 +364,7 @@
     "country": "Czechia",
     "capital": "Prague",
     "primaryLanguage": "Czech",
+    "continent": "Europe",
     "flagSvg": "./country-flags/cz.svg"
   },
   {
@@ -326,6 +372,7 @@
     "country": "Denmark",
     "capital": "Copenhagen",
     "primaryLanguage": "Danish",
+    "continent": "Europe",
     "flagSvg": "./country-flags/dk.svg"
   },
   {
@@ -333,6 +380,7 @@
     "country": "Djibouti",
     "capital": "Djibouti",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/dj.svg"
   },
   {
@@ -340,6 +388,7 @@
     "country": "Dominica",
     "capital": "Roseau",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/dm.svg"
   },
   {
@@ -347,6 +396,7 @@
     "country": "Dominican Republic",
     "capital": "Santo Domingo",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/do.svg"
   },
   {
@@ -354,6 +404,7 @@
     "country": "Ecuador",
     "capital": "Quito",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/ec.svg"
   },
   {
@@ -361,6 +412,7 @@
     "country": "Egypt",
     "capital": "Cairo",
     "primaryLanguage": "Arabic",
+    "continent": "Africa",
     "flagSvg": "./country-flags/eg.svg"
   },
   {
@@ -368,6 +420,7 @@
     "country": "El Salvador",
     "capital": "San Salvador",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/sv.svg"
   },
   {
@@ -375,6 +428,7 @@
     "country": "Equatorial Guinea",
     "capital": "Malabo",
     "primaryLanguage": "Spanish",
+    "continent": "Africa",
     "flagSvg": "./country-flags/gq.svg"
   },
   {
@@ -382,6 +436,7 @@
     "country": "Eritrea",
     "capital": "Asmara",
     "primaryLanguage": "Tigrinya",
+    "continent": "Africa",
     "flagSvg": "./country-flags/er.svg"
   },
   {
@@ -389,6 +444,7 @@
     "country": "Estonia",
     "capital": "Tallinn",
     "primaryLanguage": "Estonian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/ee.svg"
   },
   {
@@ -396,6 +452,7 @@
     "country": "Eswatini",
     "capital": "Mbabane",
     "primaryLanguage": "Swati",
+    "continent": "Africa",
     "flagSvg": "./country-flags/sz.svg"
   },
   {
@@ -403,6 +460,7 @@
     "country": "Ethiopia",
     "capital": "Addis Ababa",
     "primaryLanguage": "Amharic",
+    "continent": "Africa",
     "flagSvg": "./country-flags/et.svg"
   },
   {
@@ -410,6 +468,7 @@
     "country": "Fiji",
     "capital": "Suva",
     "primaryLanguage": "English",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/fj.svg"
   },
   {
@@ -417,6 +476,7 @@
     "country": "Finland",
     "capital": "Helsinki",
     "primaryLanguage": "Finnish",
+    "continent": "Europe",
     "flagSvg": "./country-flags/fi.svg"
   },
   {
@@ -424,6 +484,7 @@
     "country": "France",
     "capital": "Paris",
     "primaryLanguage": "French",
+    "continent": "Europe",
     "flagSvg": "./country-flags/fr.svg"
   },
   {
@@ -431,6 +492,7 @@
     "country": "Gabon",
     "capital": "Libreville",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ga.svg"
   },
   {
@@ -438,6 +500,7 @@
     "country": "Gambia",
     "capital": "Banjul",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/gm.svg"
   },
   {
@@ -445,6 +508,7 @@
     "country": "Georgia",
     "capital": "Tbilisi",
     "primaryLanguage": "Georgian",
+    "continent": "Asia",
     "flagSvg": "./country-flags/ge.svg"
   },
   {
@@ -452,6 +516,7 @@
     "country": "Germany",
     "capital": "Berlin",
     "primaryLanguage": "German",
+    "continent": "Europe",
     "flagSvg": "./country-flags/de.svg"
   },
   {
@@ -459,6 +524,7 @@
     "country": "Ghana",
     "capital": "Accra",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/gh.svg"
   },
   {
@@ -466,6 +532,7 @@
     "country": "Greece",
     "capital": "Athens",
     "primaryLanguage": "Greek",
+    "continent": "Europe",
     "flagSvg": "./country-flags/gr.svg"
   },
   {
@@ -473,6 +540,7 @@
     "country": "Grenada",
     "capital": "Saint George's",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/gd.svg"
   },
   {
@@ -480,6 +548,7 @@
     "country": "Guatemala",
     "capital": "Guatemala City",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/gt.svg"
   },
   {
@@ -487,6 +556,7 @@
     "country": "Guinea",
     "capital": "Conakry",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/gn.svg"
   },
   {
@@ -494,6 +564,7 @@
     "country": "Guinea-Bissau",
     "capital": "Bissau",
     "primaryLanguage": "Portuguese",
+    "continent": "Africa",
     "flagSvg": "./country-flags/gw.svg"
   },
   {
@@ -501,6 +572,7 @@
     "country": "Guyana",
     "capital": "Georgetown",
     "primaryLanguage": "English",
+    "continent": "South America",
     "flagSvg": "./country-flags/gy.svg"
   },
   {
@@ -508,6 +580,7 @@
     "country": "Haiti",
     "capital": "Port-au-Prince",
     "primaryLanguage": "Haitian Creole",
+    "continent": "North America",
     "flagSvg": "./country-flags/ht.svg"
   },
   {
@@ -515,6 +588,7 @@
     "country": "Holy See",
     "capital": "Vatican City",
     "primaryLanguage": "Italian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/va.svg"
   },
   {
@@ -522,6 +596,7 @@
     "country": "Honduras",
     "capital": "Tegucigalpa",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/hn.svg"
   },
   {
@@ -529,6 +604,7 @@
     "country": "Hungary",
     "capital": "Budapest",
     "primaryLanguage": "Hungarian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/hu.svg"
   },
   {
@@ -536,6 +612,7 @@
     "country": "Iceland",
     "capital": "Reykjavík",
     "primaryLanguage": "Icelandic",
+    "continent": "Europe",
     "flagSvg": "./country-flags/is.svg"
   },
   {
@@ -543,6 +620,7 @@
     "country": "India",
     "capital": "New Delhi",
     "primaryLanguage": "Hindi",
+    "continent": "Asia",
     "flagSvg": "./country-flags/in.svg"
   },
   {
@@ -550,6 +628,7 @@
     "country": "Indonesia",
     "capital": "Jakarta",
     "primaryLanguage": "Indonesian",
+    "continent": "Asia",
     "flagSvg": "./country-flags/id.svg"
   },
   {
@@ -557,6 +636,7 @@
     "country": "Iran",
     "capital": "Tehran",
     "primaryLanguage": "Persian",
+    "continent": "Asia",
     "flagSvg": "./country-flags/ir.svg"
   },
   {
@@ -564,6 +644,7 @@
     "country": "Iraq",
     "capital": "Baghdad",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/iq.svg"
   },
   {
@@ -571,6 +652,7 @@
     "country": "Ireland",
     "capital": "Dublin",
     "primaryLanguage": "English",
+    "continent": "Europe",
     "flagSvg": "./country-flags/ie.svg"
   },
   {
@@ -578,6 +660,7 @@
     "country": "Israel",
     "capital": "Jerusalem",
     "primaryLanguage": "Hebrew",
+    "continent": "Asia",
     "flagSvg": "./country-flags/il.svg"
   },
   {
@@ -585,6 +668,7 @@
     "country": "Italy",
     "capital": "Rome",
     "primaryLanguage": "Italian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/it.svg"
   },
   {
@@ -592,6 +676,7 @@
     "country": "Jamaica",
     "capital": "Kingston",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/jm.svg"
   },
   {
@@ -599,6 +684,7 @@
     "country": "Japan",
     "capital": "Tokyo",
     "primaryLanguage": "Japanese",
+    "continent": "Asia",
     "flagSvg": "./country-flags/jp.svg"
   },
   {
@@ -606,6 +692,7 @@
     "country": "Jordan",
     "capital": "Amman",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/jo.svg"
   },
   {
@@ -613,6 +700,7 @@
     "country": "Kazakhstan",
     "capital": "Astana",
     "primaryLanguage": "Kazakh",
+    "continent": "Asia",
     "flagSvg": "./country-flags/kz.svg"
   },
   {
@@ -620,6 +708,7 @@
     "country": "Kenya",
     "capital": "Nairobi",
     "primaryLanguage": "Swahili",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ke.svg"
   },
   {
@@ -627,6 +716,7 @@
     "country": "Kiribati",
     "capital": "Tarawa",
     "primaryLanguage": "English",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/ki.svg"
   },
   {
@@ -634,6 +724,7 @@
     "country": "Korea (North)",
     "capital": "Pyongyang",
     "primaryLanguage": "Korean",
+    "continent": "Asia",
     "flagSvg": "./country-flags/kp.svg"
   },
   {
@@ -641,6 +732,7 @@
     "country": "Korea (South)",
     "capital": "Seoul",
     "primaryLanguage": "Korean",
+    "continent": "Asia",
     "flagSvg": "./country-flags/kr.svg"
   },
   {
@@ -648,6 +740,7 @@
     "country": "Kuwait",
     "capital": "Kuwait City",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/kw.svg"
   },
   {
@@ -655,6 +748,7 @@
     "country": "Kyrgyzstan",
     "capital": "Bishkek",
     "primaryLanguage": "Kyrgyz",
+    "continent": "Asia",
     "flagSvg": "./country-flags/kg.svg"
   },
   {
@@ -662,6 +756,7 @@
     "country": "Laos",
     "capital": "Vientiane",
     "primaryLanguage": "Lao",
+    "continent": "Asia",
     "flagSvg": "./country-flags/la.svg"
   },
   {
@@ -669,6 +764,7 @@
     "country": "Latvia",
     "capital": "Riga",
     "primaryLanguage": "Latvian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/lv.svg"
   },
   {
@@ -676,6 +772,7 @@
     "country": "Lebanon",
     "capital": "Beirut",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/lb.svg"
   },
   {
@@ -683,6 +780,7 @@
     "country": "Lesotho",
     "capital": "Maseru",
     "primaryLanguage": "Sesotho",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ls.svg"
   },
   {
@@ -690,6 +788,7 @@
     "country": "Liberia",
     "capital": "Monrovia",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/lr.svg"
   },
   {
@@ -697,6 +796,7 @@
     "country": "Libya",
     "capital": "Tripoli",
     "primaryLanguage": "Arabic",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ly.svg"
   },
   {
@@ -704,6 +804,7 @@
     "country": "Liechtenstein",
     "capital": "Vaduz",
     "primaryLanguage": "German",
+    "continent": "Europe",
     "flagSvg": "./country-flags/li.svg"
   },
   {
@@ -711,6 +812,7 @@
     "country": "Lithuania",
     "capital": "Vilnius",
     "primaryLanguage": "Lithuanian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/lt.svg"
   },
   {
@@ -718,6 +820,7 @@
     "country": "Luxembourg",
     "capital": "Luxembourg",
     "primaryLanguage": "Luxembourgish",
+    "continent": "Europe",
     "flagSvg": "./country-flags/lu.svg"
   },
   {
@@ -725,6 +828,7 @@
     "country": "Madagascar",
     "capital": "Antananarivo",
     "primaryLanguage": "Malagasy",
+    "continent": "Africa",
     "flagSvg": "./country-flags/mg.svg"
   },
   {
@@ -732,6 +836,7 @@
     "country": "Malawi",
     "capital": "Lilongwe",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/mw.svg"
   },
   {
@@ -739,6 +844,7 @@
     "country": "Malaysia",
     "capital": "Kuala Lumpur",
     "primaryLanguage": "Malay",
+    "continent": "Asia",
     "flagSvg": "./country-flags/my.svg"
   },
   {
@@ -746,6 +852,7 @@
     "country": "Maldives",
     "capital": "Malé",
     "primaryLanguage": "Dhivehi",
+    "continent": "Asia",
     "flagSvg": "./country-flags/mv.svg"
   },
   {
@@ -753,6 +860,7 @@
     "country": "Mali",
     "capital": "Bamako",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ml.svg"
   },
   {
@@ -760,6 +868,7 @@
     "country": "Malta",
     "capital": "Valletta",
     "primaryLanguage": "Maltese",
+    "continent": "Europe",
     "flagSvg": "./country-flags/mt.svg"
   },
   {
@@ -767,6 +876,7 @@
     "country": "Marshall Islands",
     "capital": "Majuro",
     "primaryLanguage": "Marshallese",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/mh.svg"
   },
   {
@@ -774,6 +884,7 @@
     "country": "Mauritania",
     "capital": "Nouakchott",
     "primaryLanguage": "Arabic",
+    "continent": "Africa",
     "flagSvg": "./country-flags/mr.svg"
   },
   {
@@ -781,6 +892,7 @@
     "country": "Mauritius",
     "capital": "Port Louis",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/mu.svg"
   },
   {
@@ -788,6 +900,7 @@
     "country": "Mexico",
     "capital": "Mexico City",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/mx.svg"
   },
   {
@@ -795,6 +908,7 @@
     "country": "Micronesia",
     "capital": "Palikir",
     "primaryLanguage": "English",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/fm.svg"
   },
   {
@@ -802,6 +916,7 @@
     "country": "Moldova",
     "capital": "Chișinău",
     "primaryLanguage": "Romanian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/md.svg"
   },
   {
@@ -809,6 +924,7 @@
     "country": "Monaco",
     "capital": "Monaco",
     "primaryLanguage": "French",
+    "continent": "Europe",
     "flagSvg": "./country-flags/mc.svg"
   },
   {
@@ -816,6 +932,7 @@
     "country": "Mongolia",
     "capital": "Ulaanbaatar",
     "primaryLanguage": "Mongolian",
+    "continent": "Asia",
     "flagSvg": "./country-flags/mn.svg"
   },
   {
@@ -823,6 +940,7 @@
     "country": "Montenegro",
     "capital": "Podgorica",
     "primaryLanguage": "Montenegrin",
+    "continent": "Europe",
     "flagSvg": "./country-flags/me.svg"
   },
   {
@@ -830,6 +948,7 @@
     "country": "Morocco",
     "capital": "Rabat",
     "primaryLanguage": "Arabic",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ma.svg"
   },
   {
@@ -837,6 +956,7 @@
     "country": "Mozambique",
     "capital": "Maputo",
     "primaryLanguage": "Portuguese",
+    "continent": "Africa",
     "flagSvg": "./country-flags/mz.svg"
   },
   {
@@ -844,6 +964,7 @@
     "country": "Myanmar",
     "capital": "Naypyidaw",
     "primaryLanguage": "Burmese",
+    "continent": "Asia",
     "flagSvg": "./country-flags/mm.svg"
   },
   {
@@ -851,6 +972,7 @@
     "country": "Namibia",
     "capital": "Windhoek",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/na.svg"
   },
   {
@@ -858,6 +980,7 @@
     "country": "Nauru",
     "capital": "Yaren",
     "primaryLanguage": "Nauruan",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/nr.svg"
   },
   {
@@ -865,6 +988,7 @@
     "country": "Nepal",
     "capital": "Kathmandu",
     "primaryLanguage": "Nepali",
+    "continent": "Asia",
     "flagSvg": "./country-flags/np.svg"
   },
   {
@@ -872,6 +996,7 @@
     "country": "Netherlands",
     "capital": "Amsterdam",
     "primaryLanguage": "Dutch",
+    "continent": "Europe",
     "flagSvg": "./country-flags/nl.svg"
   },
   {
@@ -879,6 +1004,7 @@
     "country": "New Zealand",
     "capital": "Wellington",
     "primaryLanguage": "English",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/nz.svg"
   },
   {
@@ -886,6 +1012,7 @@
     "country": "Nicaragua",
     "capital": "Managua",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/ni.svg"
   },
   {
@@ -893,6 +1020,7 @@
     "country": "Niger",
     "capital": "Niamey",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ne.svg"
   },
   {
@@ -900,6 +1028,7 @@
     "country": "Nigeria",
     "capital": "Abuja",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ng.svg"
   },
   {
@@ -907,6 +1036,7 @@
     "country": "North Macedonia",
     "capital": "Skopje",
     "primaryLanguage": "Macedonian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/mk.svg"
   },
   {
@@ -914,6 +1044,7 @@
     "country": "Norway",
     "capital": "Oslo",
     "primaryLanguage": "Norwegian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/no.svg"
   },
   {
@@ -921,6 +1052,7 @@
     "country": "Oman",
     "capital": "Muscat",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/om.svg"
   },
   {
@@ -928,6 +1060,7 @@
     "country": "Pakistan",
     "capital": "Islamabad",
     "primaryLanguage": "Urdu",
+    "continent": "Asia",
     "flagSvg": "./country-flags/pk.svg"
   },
   {
@@ -935,6 +1068,7 @@
     "country": "Palau",
     "capital": "Ngerulmud",
     "primaryLanguage": "Palauan",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/pw.svg"
   },
   {
@@ -942,6 +1076,7 @@
     "country": "Palestine",
     "capital": "Ramallah",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/ps.svg"
   },
   {
@@ -949,6 +1084,7 @@
     "country": "Panama",
     "capital": "Panama City",
     "primaryLanguage": "Spanish",
+    "continent": "North America",
     "flagSvg": "./country-flags/pa.svg"
   },
   {
@@ -956,6 +1092,7 @@
     "country": "Papua New Guinea",
     "capital": "Port Moresby",
     "primaryLanguage": "Tok Pisin",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/pg.svg"
   },
   {
@@ -963,6 +1100,7 @@
     "country": "Paraguay",
     "capital": "Asunción",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/py.svg"
   },
   {
@@ -970,6 +1108,7 @@
     "country": "Peru",
     "capital": "Lima",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/pe.svg"
   },
   {
@@ -977,6 +1116,7 @@
     "country": "Philippines",
     "capital": "Manila",
     "primaryLanguage": "Filipino",
+    "continent": "Asia",
     "flagSvg": "./country-flags/ph.svg"
   },
   {
@@ -984,6 +1124,7 @@
     "country": "Poland",
     "capital": "Warsaw",
     "primaryLanguage": "Polish",
+    "continent": "Europe",
     "flagSvg": "./country-flags/pl.svg"
   },
   {
@@ -991,6 +1132,7 @@
     "country": "Portugal",
     "capital": "Lisbon",
     "primaryLanguage": "Portuguese",
+    "continent": "Europe",
     "flagSvg": "./country-flags/pt.svg"
   },
   {
@@ -998,6 +1140,7 @@
     "country": "Qatar",
     "capital": "Doha",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/qa.svg"
   },
   {
@@ -1005,6 +1148,7 @@
     "country": "Romania",
     "capital": "Bucharest",
     "primaryLanguage": "Romanian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/ro.svg"
   },
   {
@@ -1012,6 +1156,7 @@
     "country": "Russia",
     "capital": "Moscow",
     "primaryLanguage": "Russian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/ru.svg"
   },
   {
@@ -1019,6 +1164,7 @@
     "country": "Rwanda",
     "capital": "Kigali",
     "primaryLanguage": "Kinyarwanda",
+    "continent": "Africa",
     "flagSvg": "./country-flags/rw.svg"
   },
   {
@@ -1026,6 +1172,7 @@
     "country": "Saint Kitts and Nevis",
     "capital": "Basseterre",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/kn.svg"
   },
   {
@@ -1033,6 +1180,7 @@
     "country": "Saint Lucia",
     "capital": "Castries",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/lc.svg"
   },
   {
@@ -1040,6 +1188,7 @@
     "country": "Saint Vincent and the Grenadines",
     "capital": "Kingstown",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/vc.svg"
   },
   {
@@ -1047,6 +1196,7 @@
     "country": "Samoa",
     "capital": "Apia",
     "primaryLanguage": "Samoan",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/ws.svg"
   },
   {
@@ -1054,6 +1204,7 @@
     "country": "San Marino",
     "capital": "San Marino",
     "primaryLanguage": "Italian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/sm.svg"
   },
   {
@@ -1061,6 +1212,7 @@
     "country": "São Tomé and Príncipe",
     "capital": "São Tomé",
     "primaryLanguage": "Portuguese",
+    "continent": "Africa",
     "flagSvg": "./country-flags/st.svg"
   },
   {
@@ -1068,6 +1220,7 @@
     "country": "Saudi Arabia",
     "capital": "Riyadh",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/sa.svg"
   },
   {
@@ -1075,6 +1228,7 @@
     "country": "Senegal",
     "capital": "Dakar",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/sn.svg"
   },
   {
@@ -1082,6 +1236,7 @@
     "country": "Serbia",
     "capital": "Belgrade",
     "primaryLanguage": "Serbian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/rs.svg"
   },
   {
@@ -1089,6 +1244,7 @@
     "country": "Seychelles",
     "capital": "Victoria",
     "primaryLanguage": "Seychellois Creole",
+    "continent": "Africa",
     "flagSvg": "./country-flags/sc.svg"
   },
   {
@@ -1096,6 +1252,7 @@
     "country": "Sierra Leone",
     "capital": "Freetown",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/sl.svg"
   },
   {
@@ -1103,6 +1260,7 @@
     "country": "Singapore",
     "capital": "Singapore",
     "primaryLanguage": "English",
+    "continent": "Asia",
     "flagSvg": "./country-flags/sg.svg"
   },
   {
@@ -1110,6 +1268,7 @@
     "country": "Slovakia",
     "capital": "Bratislava",
     "primaryLanguage": "Slovak",
+    "continent": "Europe",
     "flagSvg": "./country-flags/sk.svg"
   },
   {
@@ -1117,6 +1276,7 @@
     "country": "Slovenia",
     "capital": "Ljubljana",
     "primaryLanguage": "Slovenian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/si.svg"
   },
   {
@@ -1124,6 +1284,7 @@
     "country": "Solomon Islands",
     "capital": "Honiara",
     "primaryLanguage": "English",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/sb.svg"
   },
   {
@@ -1131,6 +1292,7 @@
     "country": "Somalia",
     "capital": "Mogadishu",
     "primaryLanguage": "Somali",
+    "continent": "Africa",
     "flagSvg": "./country-flags/so.svg"
   },
   {
@@ -1138,6 +1300,7 @@
     "country": "South Africa",
     "capital": "Pretoria",
     "primaryLanguage": "Zulu",
+    "continent": "Africa",
     "flagSvg": "./country-flags/za.svg"
   },
   {
@@ -1145,6 +1308,7 @@
     "country": "South Sudan",
     "capital": "Juba",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ss.svg"
   },
   {
@@ -1152,6 +1316,7 @@
     "country": "Spain",
     "capital": "Madrid",
     "primaryLanguage": "Spanish",
+    "continent": "Europe",
     "flagSvg": "./country-flags/es.svg"
   },
   {
@@ -1159,6 +1324,7 @@
     "country": "Sri Lanka",
     "capital": "Sri Jayawardenepura Kotte",
     "primaryLanguage": "Sinhala",
+    "continent": "Asia",
     "flagSvg": "./country-flags/lk.svg"
   },
   {
@@ -1166,6 +1332,7 @@
     "country": "Sudan",
     "capital": "Khartoum",
     "primaryLanguage": "Arabic",
+    "continent": "Africa",
     "flagSvg": "./country-flags/sd.svg"
   },
   {
@@ -1173,6 +1340,7 @@
     "country": "Suriname",
     "capital": "Paramaribo",
     "primaryLanguage": "Dutch",
+    "continent": "South America",
     "flagSvg": "./country-flags/sr.svg"
   },
   {
@@ -1180,6 +1348,7 @@
     "country": "Sweden",
     "capital": "Stockholm",
     "primaryLanguage": "Swedish",
+    "continent": "Europe",
     "flagSvg": "./country-flags/se.svg"
   },
   {
@@ -1187,6 +1356,7 @@
     "country": "Switzerland",
     "capital": "Bern",
     "primaryLanguage": "German",
+    "continent": "Europe",
     "flagSvg": "./country-flags/ch.svg"
   },
   {
@@ -1194,6 +1364,7 @@
     "country": "Syria",
     "capital": "Damascus",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/sy.svg"
   },
   {
@@ -1201,6 +1372,7 @@
     "country": "Tajikistan",
     "capital": "Dushanbe",
     "primaryLanguage": "Tajik",
+    "continent": "Asia",
     "flagSvg": "./country-flags/tj.svg"
   },
   {
@@ -1208,6 +1380,7 @@
     "country": "Tanzania",
     "capital": "Dodoma",
     "primaryLanguage": "Swahili",
+    "continent": "Africa",
     "flagSvg": "./country-flags/tz.svg"
   },
   {
@@ -1215,6 +1388,7 @@
     "country": "Thailand",
     "capital": "Bangkok",
     "primaryLanguage": "Thai",
+    "continent": "Asia",
     "flagSvg": "./country-flags/th.svg"
   },
   {
@@ -1222,6 +1396,7 @@
     "country": "Timor-Leste",
     "capital": "Dili",
     "primaryLanguage": "Tetum",
+    "continent": "Asia",
     "flagSvg": "./country-flags/tl.svg"
   },
   {
@@ -1229,6 +1404,7 @@
     "country": "Togo",
     "capital": "Lomé",
     "primaryLanguage": "French",
+    "continent": "Africa",
     "flagSvg": "./country-flags/tg.svg"
   },
   {
@@ -1236,6 +1412,7 @@
     "country": "Tonga",
     "capital": "Nukuʻalofa",
     "primaryLanguage": "Tongan",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/to.svg"
   },
   {
@@ -1243,6 +1420,7 @@
     "country": "Trinidad and Tobago",
     "capital": "Port of Spain",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/tt.svg"
   },
   {
@@ -1250,6 +1428,7 @@
     "country": "Tunisia",
     "capital": "Tunis",
     "primaryLanguage": "Arabic",
+    "continent": "Africa",
     "flagSvg": "./country-flags/tn.svg"
   },
   {
@@ -1257,6 +1436,7 @@
     "country": "Turkey",
     "capital": "Ankara",
     "primaryLanguage": "Turkish",
+    "continent": "Asia",
     "flagSvg": "./country-flags/tr.svg"
   },
   {
@@ -1264,6 +1444,7 @@
     "country": "Turkmenistan",
     "capital": "Ashgabat",
     "primaryLanguage": "Turkmen",
+    "continent": "Asia",
     "flagSvg": "./country-flags/tm.svg"
   },
   {
@@ -1271,6 +1452,7 @@
     "country": "Tuvalu",
     "capital": "Funafuti",
     "primaryLanguage": "Tuvaluan",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/tv.svg"
   },
   {
@@ -1278,6 +1460,7 @@
     "country": "Uganda",
     "capital": "Kampala",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/ug.svg"
   },
   {
@@ -1285,6 +1468,7 @@
     "country": "Ukraine",
     "capital": "Kyiv",
     "primaryLanguage": "Ukrainian",
+    "continent": "Europe",
     "flagSvg": "./country-flags/ua.svg"
   },
   {
@@ -1292,6 +1476,7 @@
     "country": "United Arab Emirates",
     "capital": "Abu Dhabi",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/ae.svg"
   },
   {
@@ -1299,6 +1484,7 @@
     "country": "United Kingdom",
     "capital": "London",
     "primaryLanguage": "English",
+    "continent": "Europe",
     "flagSvg": "./country-flags/gb.svg"
   },
   {
@@ -1306,6 +1492,7 @@
     "country": "United States",
     "capital": "Washington, D.C.",
     "primaryLanguage": "English",
+    "continent": "North America",
     "flagSvg": "./country-flags/us.svg"
   },
   {
@@ -1313,6 +1500,7 @@
     "country": "Uruguay",
     "capital": "Montevideo",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/uy.svg"
   },
   {
@@ -1320,6 +1508,7 @@
     "country": "Uzbekistan",
     "capital": "Tashkent",
     "primaryLanguage": "Uzbek",
+    "continent": "Asia",
     "flagSvg": "./country-flags/uz.svg"
   },
   {
@@ -1327,6 +1516,7 @@
     "country": "Vanuatu",
     "capital": "Port Vila",
     "primaryLanguage": "Bislama",
+    "continent": "Oceania",
     "flagSvg": "./country-flags/vu.svg"
   },
   {
@@ -1334,6 +1524,7 @@
     "country": "Venezuela",
     "capital": "Caracas",
     "primaryLanguage": "Spanish",
+    "continent": "South America",
     "flagSvg": "./country-flags/ve.svg"
   },
   {
@@ -1341,6 +1532,7 @@
     "country": "Vietnam",
     "capital": "Hanoi",
     "primaryLanguage": "Vietnamese",
+    "continent": "Asia",
     "flagSvg": "./country-flags/vn.svg"
   },
   {
@@ -1348,6 +1540,7 @@
     "country": "Yemen",
     "capital": "Sana'a",
     "primaryLanguage": "Arabic",
+    "continent": "Asia",
     "flagSvg": "./country-flags/ye.svg"
   },
   {
@@ -1355,6 +1548,7 @@
     "country": "Zambia",
     "capital": "Lusaka",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/zm.svg"
   },
   {
@@ -1362,6 +1556,7 @@
     "country": "Zimbabwe",
     "capital": "Harare",
     "primaryLanguage": "English",
+    "continent": "Africa",
     "flagSvg": "./country-flags/zw.svg"
   }
 ]

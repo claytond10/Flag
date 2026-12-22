@@ -1,176 +1,193 @@
 // js/viewer.js
-import { DATASETS, loadActiveItems } from './data.js';
-import { renderContinentBanner } from './continents.js';
+import { loadActiveItems } from './data.js';
 
-const state = {
-  dataset: DATASETS.countries,
-  items: [],
-  selectedContinent: 'all',
-  filterText: '',
-  selectedId: null,
-  error: null,
-};
+const continentBanner = document.getElementById('continent-banner');
+const detailPanel = document.getElementById('detail-panel');
+const countLabel = document.getElementById('count-label');
+const searchInput = document.getElementById('search-input');
+const errorBox = document.getElementById('error-box');
+const flagGrid = document.getElementById('flag-grid');
 
-const els = {
-  continentBanner: document.getElementById('continent-banner'),
-  detailPanel: document.getElementById('detail-panel'),
-  countLabel: document.getElementById('count-label'),
-  searchInput: document.getElementById('search-input'),
-  errorBox: document.getElementById('error-box'),
-  flagGrid: document.getElementById('flag-grid'),
-};
+let activeDataset = null;
+let allItems = [];
+let selectedContinent = 'all';
+let selectedItemId = null;
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+function getAvailableContinents(items) {
+  const seen = new Set();
+  for (const item of items) {
+    const continent = String(item.continent ?? '').trim();
+    if (continent) seen.add(continent);
+  }
+  return ['all', ...Array.from(seen).sort((a, b) => a.localeCompare(b))];
+}
 
 function getFilteredItems() {
-  const q = state.filterText.trim().toLowerCase();
-  return state.items.filter((item) => {
-    const matchesContinent =
-      state.selectedContinent === 'all' ||
-      !state.dataset.hasLanguage ||
-      item.continent === state.selectedContinent;
+  const query = String(searchInput?.value ?? '').trim().toLowerCase();
+  const continentTarget = selectedContinent.toLowerCase();
 
-    if (!matchesContinent) return false;
-    if (!q) return true;
+  return allItems.filter((item) => {
+    if (activeDataset?.key === 'countries' && continentTarget !== 'all') {
+      const itemContinent = String(item.continent ?? '').trim().toLowerCase();
+      if (itemContinent !== continentTarget) return false;
+    }
 
-    return (
-      item.name.toLowerCase().includes(q) ||
-      item.capital.toLowerCase().includes(q) ||
-      item.primaryLanguage.toLowerCase().includes(q) ||
-      item.stateFlower.toLowerCase().includes(q) ||
-      item.stateBird.toLowerCase().includes(q) ||
-      item.continent.toLowerCase().includes(q) ||
-      item.id.toLowerCase().includes(q)
-    );
+    if (!query) return true;
+
+    const haystack = [
+      item.name,
+      item.capital,
+      item.continent,
+      item.primaryLanguage,
+      item.stateFlower,
+      item.stateBird,
+    ]
+      .join(' ')
+      .toLowerCase();
+
+    return haystack.includes(query);
   });
 }
 
-function appendFact(container, label, value) {
-  if (!value) return;
-  const span = document.createElement('span');
-  const strong = document.createElement('strong');
-  strong.textContent = `${label}: `;
-  span.append(strong, value);
-  container.append(span);
-}
+function renderContinentBanner() {
+  if (!continentBanner) return;
 
-function renderDetail() {
-  const selected = state.items.find((item) => item.id === state.selectedId);
-  els.detailPanel.replaceChildren();
-
-  if (!selected) {
-    const p = document.createElement('p');
-    p.className = 'detail-placeholder';
-    const extras = state.dataset.hasLanguage
-      ? ' and primary language'
-      : state.dataset.hasStateSymbols
-        ? ', state flower, and state bird'
-        : '';
-    p.textContent = `Click any ${state.dataset.singular} flag card below to view its capital${extras}.`;
-    els.detailPanel.append(p);
+  if (activeDataset?.key !== 'countries') {
+    continentBanner.hidden = true;
+    continentBanner.innerHTML = '';
     return;
   }
 
-  const wrap = document.createElement('div');
-  wrap.className = 'detail-content';
+  const continents = getAvailableContinents(allItems);
+  continentBanner.hidden = continents.length <= 1;
+  continentBanner.innerHTML = '';
 
-  const img = document.createElement('img');
-  img.className = 'detail-flag';
-  img.src = selected.flagSvg;
-  img.alt = `${selected.name} flag`;
+  for (const continent of continents) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'continent-btn';
+    btn.dataset.continent = continent;
+    btn.textContent = continent === 'all' ? 'All Continents' : continent;
 
-  const meta = document.createElement('div');
-  meta.className = 'detail-meta';
+    const isActive = continent.toLowerCase() === selectedContinent.toLowerCase();
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
 
-  const title = document.createElement('h2');
-  title.textContent = selected.name;
+    continentBanner.appendChild(btn);
+  }
+}
 
-  const facts = document.createElement('div');
-  facts.className = 'detail-facts';
+function renderDetailPanel(item) {
+  if (!detailPanel) return;
 
-  appendFact(facts, 'Capital', selected.capital);
-
-  if (state.dataset.hasLanguage) {
-    appendFact(facts, 'Primary Language', selected.primaryLanguage);
+  if (!item) {
+    detailPanel.innerHTML =
+      '<p class="detail-placeholder">Click any flag card below to view its capital and details.</p>';
+    return;
   }
 
-  if (state.dataset.hasStateSymbols) {
-    appendFact(facts, 'State Flower', selected.stateFlower);
-    appendFact(facts, 'State Bird', selected.stateBird);
-  }
+  const extraRow = activeDataset?.hasStateSymbols
+    ? `
+      <p><strong>State Flower:</strong> ${escapeHtml(item.stateFlower || 'Unknown')}</p>
+      <p><strong>State Bird:</strong> ${escapeHtml(item.stateBird || 'Unknown')}</p>
+    `
+    : `
+      <p><strong>Continent:</strong> ${escapeHtml(item.continent || 'Unknown')}</p>
+      <p><strong>Language:</strong> ${escapeHtml(item.primaryLanguage || 'Unknown')}</p>
+    `;
 
-  meta.append(title, facts);
-  wrap.append(img, meta);
-  els.detailPanel.append(wrap);
+  detailPanel.innerHTML = `
+    <div class="detail-card">
+      <div class="detail-media">
+        <img src="${escapeHtml(item.flagSvg)}" alt="Flag of ${escapeHtml(item.name)}" />
+        <img src="${escapeHtml(item.outlineSvg)}" alt="Outline of ${escapeHtml(item.name)}" />
+      </div>
+      <div class="detail-meta">
+        <h2>${escapeHtml(item.name)}</h2>
+        <p><strong>Capital:</strong> ${escapeHtml(item.capital || 'Unknown')}</p>
+        ${extraRow}
+      </div>
+    </div>
+  `;
 }
 
 function renderGrid() {
-  const visible = getFilteredItems();
-  els.countLabel.textContent = `${visible.length} of ${state.items.length} ${state.dataset.plural} (${state.dataset.label})`;
+  if (!flagGrid || !countLabel) return;
 
-  if (state.error) {
-    els.errorBox.textContent = state.error;
-    els.errorBox.hidden = false;
-  } else {
-    els.errorBox.textContent = '';
-    els.errorBox.hidden = true;
-  }
+  const filtered = getFilteredItems();
+  const unit = filtered.length === 1 ? activeDataset.singular : activeDataset.plural;
+  countLabel.textContent = `${filtered.length} ${unit}`;
 
-  els.flagGrid.replaceChildren();
-  for (const item of visible) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'country-card';
-    btn.classList.toggle('selected', item.id === state.selectedId);
-    btn.setAttribute('aria-pressed', String(item.id === state.selectedId));
-    btn.addEventListener('click', () => {
-      state.selectedId = item.id;
-      renderDetail();
-      renderGrid();
+  flagGrid.innerHTML = '';
+
+  for (const item of filtered) {
+    const card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'flag-card';
+    card.dataset.itemId = item.id;
+    card.classList.toggle('is-selected', item.id === selectedItemId);
+
+    card.innerHTML = `
+      <img src="${escapeHtml(item.flagSvg)}" alt="Flag of ${escapeHtml(item.name)}" loading="lazy" />
+      <span class="flag-card-name">${escapeHtml(item.name)}</span>
+    `;
+
+    card.addEventListener('click', () => {
+      selectedItemId = item.id;
+      flagGrid.querySelectorAll('.flag-card').forEach((el) => {
+        el.classList.toggle('is-selected', el.dataset.itemId === selectedItemId);
+      });
+      renderDetailPanel(item);
     });
 
-    const img = document.createElement('img');
-    img.src = item.flagSvg;
-    img.alt = `${item.name} flag`;
-
-    const name = document.createElement('span');
-    name.className = 'country-name';
-    name.textContent = item.name;
-
-    btn.append(img, name);
-    els.flagGrid.append(btn);
+    flagGrid.appendChild(card);
   }
 }
 
-function updateContinentBanner() {
-  const isCountries = state.dataset.key === 'countries';
-  els.continentBanner.hidden = !isCountries;
-  if (!isCountries) return;
+function bindEvents() {
+  continentBanner?.addEventListener('click', (event) => {
+    const btn = event.target.closest('button[data-continent]');
+    if (!btn) return;
+    selectedContinent = btn.dataset.continent || 'all';
+    selectedItemId = null;
+    renderContinentBanner();
+    renderDetailPanel(null);
+    renderGrid();
+  });
 
-  renderContinentBanner(els.continentBanner, state.selectedContinent, (nextKey) => {
-    state.selectedContinent = nextKey;
-    updateContinentBanner();
+  searchInput?.addEventListener('input', () => {
     renderGrid();
   });
 }
 
-els.searchInput.addEventListener('input', (event) => {
-  state.filterText = event.target.value;
-  renderGrid();
-});
+async function init() {
+  bindEvents();
 
-loadActiveItems()
-  .then(({ dataset, items }) => {
-    state.dataset = dataset;
-    state.items = items;
-    state.selectedContinent = 'all';
-    document.title = `Flag Viewer — ${dataset.label}`;
-    els.searchInput.placeholder = dataset.hasLanguage
-      ? 'Filter by country, capital, or language...'
-      : 'Filter by state, capital, flower, or bird...';
-    updateContinentBanner();
-    renderDetail();
+  try {
+    const { dataset, items } = await loadActiveItems();
+    activeDataset = dataset;
+    allItems = items;
+    selectedContinent = 'all';
+
+    if (errorBox) errorBox.hidden = true;
+    renderContinentBanner();
+    renderDetailPanel(null);
     renderGrid();
-  })
-  .catch((err) => {
-    state.error = `Could not load ${state.dataset.jsonPath} (${err.message}).`;
-    renderGrid();
-  });
+  } catch (err) {
+    if (errorBox) {
+      errorBox.hidden = false;
+      errorBox.textContent = `Could not load data: ${err.message}`;
+    }
+  }
+}
+
+init();
