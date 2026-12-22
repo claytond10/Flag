@@ -1,0 +1,1367 @@
+[
+  {
+    "id": "af",
+    "country": "Afghanistan",
+    "capital": "Kabul",
+    "primaryLanguage": "Pashto",
+    "flagSvg": "./flags/af.svg"
+  },
+  {
+    "id": "al",
+    "country": "Albania",
+    "capital": "Tirana",
+    "primaryLanguage": "Albanian",
+    "flagSvg": "./flags/al.svg"
+  },
+  {
+    "id": "dz",
+    "country": "Algeria",
+    "capital": "Algiers",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/dz.svg"
+  },
+  {
+    "id": "ad",
+    "country": "Andorra",
+    "capital": "Andorra la Vella",
+    "primaryLanguage": "Catalan",
+    "flagSvg": "./flags/ad.svg"
+  },
+  {
+    "id": "ao",
+    "country": "Angola",
+    "capital": "Luanda",
+    "primaryLanguage": "Portuguese",
+    "flagSvg": "./flags/ao.svg"
+  },
+  {
+    "id": "ag",
+    "country": "Antigua and Barbuda",
+    "capital": "Saint John's",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/ag.svg"
+  },
+  {
+    "id": "ar",
+    "country": "Argentina",
+    "capital": "Buenos Aires",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/ar.svg"
+  },
+  {
+    "id": "am",
+    "country": "Armenia",
+    "capital": "Yerevan",
+    "primaryLanguage": "Armenian",
+    "flagSvg": "./flags/am.svg"
+  },
+  {
+    "id": "au",
+    "country": "Australia",
+    "capital": "Canberra",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/au.svg"
+  },
+  {
+    "id": "at",
+    "country": "Austria",
+    "capital": "Vienna",
+    "primaryLanguage": "German",
+    "flagSvg": "./flags/at.svg"
+  },
+  {
+    "id": "az",
+    "country": "Azerbaijan",
+    "capital": "Baku",
+    "primaryLanguage": "Azerbaijani",
+    "flagSvg": "./flags/az.svg"
+  },
+  {
+    "id": "bs",
+    "country": "Bahamas",
+    "capital": "Nassau",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/bs.svg"
+  },
+  {
+    "id": "bh",
+    "country": "Bahrain",
+    "capital": "Manama",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/bh.svg"
+  },
+  {
+    "id": "bd",
+    "country": "Bangladesh",
+    "capital": "Dhaka",
+    "primaryLanguage": "Bengali",
+    "flagSvg": "./flags/bd.svg"
+  },
+  {
+    "id": "bb",
+    "country": "Barbados",
+    "capital": "Bridgetown",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/bb.svg"
+  },
+  {
+    "id": "by",
+    "country": "Belarus",
+    "capital": "Minsk",
+    "primaryLanguage": "Belarusian",
+    "flagSvg": "./flags/by.svg"
+  },
+  {
+    "id": "be",
+    "country": "Belgium",
+    "capital": "Brussels",
+    "primaryLanguage": "Dutch",
+    "flagSvg": "./flags/be.svg"
+  },
+  {
+    "id": "bz",
+    "country": "Belize",
+    "capital": "Belmopan",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/bz.svg"
+  },
+  {
+    "id": "bj",
+    "country": "Benin",
+    "capital": "Porto-Novo",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/bj.svg"
+  },
+  {
+    "id": "bt",
+    "country": "Bhutan",
+    "capital": "Thimphu",
+    "primaryLanguage": "Dzongkha",
+    "flagSvg": "./flags/bt.svg"
+  },
+  {
+    "id": "bo",
+    "country": "Bolivia",
+    "capital": "Sucre",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/bo.svg"
+  },
+  {
+    "id": "ba",
+    "country": "Bosnia and Herzegovina",
+    "capital": "Sarajevo",
+    "primaryLanguage": "Bosnian",
+    "flagSvg": "./flags/ba.svg"
+  },
+  {
+    "id": "bw",
+    "country": "Botswana",
+    "capital": "Gaborone",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/bw.svg"
+  },
+  {
+    "id": "br",
+    "country": "Brazil",
+    "capital": "Brasília",
+    "primaryLanguage": "Portuguese",
+    "flagSvg": "./flags/br.svg"
+  },
+  {
+    "id": "bn",
+    "country": "Brunei",
+    "capital": "Bandar Seri Begawan",
+    "primaryLanguage": "Malay",
+    "flagSvg": "./flags/bn.svg"
+  },
+  {
+    "id": "bg",
+    "country": "Bulgaria",
+    "capital": "Sofia",
+    "primaryLanguage": "Bulgarian",
+    "flagSvg": "./flags/bg.svg"
+  },
+  {
+    "id": "bf",
+    "country": "Burkina Faso",
+    "capital": "Ouagadougou",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/bf.svg"
+  },
+  {
+    "id": "bi",
+    "country": "Burundi",
+    "capital": "Gitega",
+    "primaryLanguage": "Kirundi",
+    "flagSvg": "./flags/bi.svg"
+  },
+  {
+    "id": "cv",
+    "country": "Cabo Verde",
+    "capital": "Praia",
+    "primaryLanguage": "Portuguese",
+    "flagSvg": "./flags/cv.svg"
+  },
+  {
+    "id": "kh",
+    "country": "Cambodia",
+    "capital": "Phnom Penh",
+    "primaryLanguage": "Khmer",
+    "flagSvg": "./flags/kh.svg"
+  },
+  {
+    "id": "cm",
+    "country": "Cameroon",
+    "capital": "Yaoundé",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/cm.svg"
+  },
+  {
+    "id": "ca",
+    "country": "Canada",
+    "capital": "Ottawa",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/ca.svg"
+  },
+  {
+    "id": "cf",
+    "country": "Central African Republic",
+    "capital": "Bangui",
+    "primaryLanguage": "Sango",
+    "flagSvg": "./flags/cf.svg"
+  },
+  {
+    "id": "td",
+    "country": "Chad",
+    "capital": "N'Djamena",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/td.svg"
+  },
+  {
+    "id": "cl",
+    "country": "Chile",
+    "capital": "Santiago",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/cl.svg"
+  },
+  {
+    "id": "cn",
+    "country": "China",
+    "capital": "Beijing",
+    "primaryLanguage": "Mandarin",
+    "flagSvg": "./flags/cn.svg"
+  },
+  {
+    "id": "co",
+    "country": "Colombia",
+    "capital": "Bogotá",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/co.svg"
+  },
+  {
+    "id": "km",
+    "country": "Comoros",
+    "capital": "Moroni",
+    "primaryLanguage": "Comorian",
+    "flagSvg": "./flags/km.svg"
+  },
+  {
+    "id": "cg",
+    "country": "Congo",
+    "capital": "Brazzaville",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/cg.svg"
+  },
+  {
+    "id": "cd",
+    "country": "Congo (Democratic Republic of the)",
+    "capital": "Kinshasa",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/cd.svg"
+  },
+  {
+    "id": "cr",
+    "country": "Costa Rica",
+    "capital": "San José",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/cr.svg"
+  },
+  {
+    "id": "ci",
+    "country": "Côte d'Ivoire",
+    "capital": "Yamoussoukro",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/ci.svg"
+  },
+  {
+    "id": "hr",
+    "country": "Croatia",
+    "capital": "Zagreb",
+    "primaryLanguage": "Croatian",
+    "flagSvg": "./flags/hr.svg"
+  },
+  {
+    "id": "cu",
+    "country": "Cuba",
+    "capital": "Havana",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/cu.svg"
+  },
+  {
+    "id": "cy",
+    "country": "Cyprus",
+    "capital": "Nicosia",
+    "primaryLanguage": "Greek",
+    "flagSvg": "./flags/cy.svg"
+  },
+  {
+    "id": "cz",
+    "country": "Czechia",
+    "capital": "Prague",
+    "primaryLanguage": "Czech",
+    "flagSvg": "./flags/cz.svg"
+  },
+  {
+    "id": "dk",
+    "country": "Denmark",
+    "capital": "Copenhagen",
+    "primaryLanguage": "Danish",
+    "flagSvg": "./flags/dk.svg"
+  },
+  {
+    "id": "dj",
+    "country": "Djibouti",
+    "capital": "Djibouti",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/dj.svg"
+  },
+  {
+    "id": "dm",
+    "country": "Dominica",
+    "capital": "Roseau",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/dm.svg"
+  },
+  {
+    "id": "do",
+    "country": "Dominican Republic",
+    "capital": "Santo Domingo",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/do.svg"
+  },
+  {
+    "id": "ec",
+    "country": "Ecuador",
+    "capital": "Quito",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/ec.svg"
+  },
+  {
+    "id": "eg",
+    "country": "Egypt",
+    "capital": "Cairo",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/eg.svg"
+  },
+  {
+    "id": "sv",
+    "country": "El Salvador",
+    "capital": "San Salvador",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/sv.svg"
+  },
+  {
+    "id": "gq",
+    "country": "Equatorial Guinea",
+    "capital": "Malabo",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/gq.svg"
+  },
+  {
+    "id": "er",
+    "country": "Eritrea",
+    "capital": "Asmara",
+    "primaryLanguage": "Tigrinya",
+    "flagSvg": "./flags/er.svg"
+  },
+  {
+    "id": "ee",
+    "country": "Estonia",
+    "capital": "Tallinn",
+    "primaryLanguage": "Estonian",
+    "flagSvg": "./flags/ee.svg"
+  },
+  {
+    "id": "sz",
+    "country": "Eswatini",
+    "capital": "Mbabane",
+    "primaryLanguage": "Swati",
+    "flagSvg": "./flags/sz.svg"
+  },
+  {
+    "id": "et",
+    "country": "Ethiopia",
+    "capital": "Addis Ababa",
+    "primaryLanguage": "Amharic",
+    "flagSvg": "./flags/et.svg"
+  },
+  {
+    "id": "fj",
+    "country": "Fiji",
+    "capital": "Suva",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/fj.svg"
+  },
+  {
+    "id": "fi",
+    "country": "Finland",
+    "capital": "Helsinki",
+    "primaryLanguage": "Finnish",
+    "flagSvg": "./flags/fi.svg"
+  },
+  {
+    "id": "fr",
+    "country": "France",
+    "capital": "Paris",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/fr.svg"
+  },
+  {
+    "id": "ga",
+    "country": "Gabon",
+    "capital": "Libreville",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/ga.svg"
+  },
+  {
+    "id": "gm",
+    "country": "Gambia",
+    "capital": "Banjul",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/gm.svg"
+  },
+  {
+    "id": "ge",
+    "country": "Georgia",
+    "capital": "Tbilisi",
+    "primaryLanguage": "Georgian",
+    "flagSvg": "./flags/ge.svg"
+  },
+  {
+    "id": "de",
+    "country": "Germany",
+    "capital": "Berlin",
+    "primaryLanguage": "German",
+    "flagSvg": "./flags/de.svg"
+  },
+  {
+    "id": "gh",
+    "country": "Ghana",
+    "capital": "Accra",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/gh.svg"
+  },
+  {
+    "id": "gr",
+    "country": "Greece",
+    "capital": "Athens",
+    "primaryLanguage": "Greek",
+    "flagSvg": "./flags/gr.svg"
+  },
+  {
+    "id": "gd",
+    "country": "Grenada",
+    "capital": "Saint George's",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/gd.svg"
+  },
+  {
+    "id": "gt",
+    "country": "Guatemala",
+    "capital": "Guatemala City",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/gt.svg"
+  },
+  {
+    "id": "gn",
+    "country": "Guinea",
+    "capital": "Conakry",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/gn.svg"
+  },
+  {
+    "id": "gw",
+    "country": "Guinea-Bissau",
+    "capital": "Bissau",
+    "primaryLanguage": "Portuguese",
+    "flagSvg": "./flags/gw.svg"
+  },
+  {
+    "id": "gy",
+    "country": "Guyana",
+    "capital": "Georgetown",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/gy.svg"
+  },
+  {
+    "id": "ht",
+    "country": "Haiti",
+    "capital": "Port-au-Prince",
+    "primaryLanguage": "Haitian Creole",
+    "flagSvg": "./flags/ht.svg"
+  },
+  {
+    "id": "va",
+    "country": "Holy See",
+    "capital": "Vatican City",
+    "primaryLanguage": "Italian",
+    "flagSvg": "./flags/va.svg"
+  },
+  {
+    "id": "hn",
+    "country": "Honduras",
+    "capital": "Tegucigalpa",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/hn.svg"
+  },
+  {
+    "id": "hu",
+    "country": "Hungary",
+    "capital": "Budapest",
+    "primaryLanguage": "Hungarian",
+    "flagSvg": "./flags/hu.svg"
+  },
+  {
+    "id": "is",
+    "country": "Iceland",
+    "capital": "Reykjavík",
+    "primaryLanguage": "Icelandic",
+    "flagSvg": "./flags/is.svg"
+  },
+  {
+    "id": "in",
+    "country": "India",
+    "capital": "New Delhi",
+    "primaryLanguage": "Hindi",
+    "flagSvg": "./flags/in.svg"
+  },
+  {
+    "id": "id",
+    "country": "Indonesia",
+    "capital": "Jakarta",
+    "primaryLanguage": "Indonesian",
+    "flagSvg": "./flags/id.svg"
+  },
+  {
+    "id": "ir",
+    "country": "Iran",
+    "capital": "Tehran",
+    "primaryLanguage": "Persian",
+    "flagSvg": "./flags/ir.svg"
+  },
+  {
+    "id": "iq",
+    "country": "Iraq",
+    "capital": "Baghdad",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/iq.svg"
+  },
+  {
+    "id": "ie",
+    "country": "Ireland",
+    "capital": "Dublin",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/ie.svg"
+  },
+  {
+    "id": "il",
+    "country": "Israel",
+    "capital": "Jerusalem",
+    "primaryLanguage": "Hebrew",
+    "flagSvg": "./flags/il.svg"
+  },
+  {
+    "id": "it",
+    "country": "Italy",
+    "capital": "Rome",
+    "primaryLanguage": "Italian",
+    "flagSvg": "./flags/it.svg"
+  },
+  {
+    "id": "jm",
+    "country": "Jamaica",
+    "capital": "Kingston",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/jm.svg"
+  },
+  {
+    "id": "jp",
+    "country": "Japan",
+    "capital": "Tokyo",
+    "primaryLanguage": "Japanese",
+    "flagSvg": "./flags/jp.svg"
+  },
+  {
+    "id": "jo",
+    "country": "Jordan",
+    "capital": "Amman",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/jo.svg"
+  },
+  {
+    "id": "kz",
+    "country": "Kazakhstan",
+    "capital": "Astana",
+    "primaryLanguage": "Kazakh",
+    "flagSvg": "./flags/kz.svg"
+  },
+  {
+    "id": "ke",
+    "country": "Kenya",
+    "capital": "Nairobi",
+    "primaryLanguage": "Swahili",
+    "flagSvg": "./flags/ke.svg"
+  },
+  {
+    "id": "ki",
+    "country": "Kiribati",
+    "capital": "Tarawa",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/ki.svg"
+  },
+  {
+    "id": "kp",
+    "country": "Korea (North)",
+    "capital": "Pyongyang",
+    "primaryLanguage": "Korean",
+    "flagSvg": "./flags/kp.svg"
+  },
+  {
+    "id": "kr",
+    "country": "Korea (South)",
+    "capital": "Seoul",
+    "primaryLanguage": "Korean",
+    "flagSvg": "./flags/kr.svg"
+  },
+  {
+    "id": "kw",
+    "country": "Kuwait",
+    "capital": "Kuwait City",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/kw.svg"
+  },
+  {
+    "id": "kg",
+    "country": "Kyrgyzstan",
+    "capital": "Bishkek",
+    "primaryLanguage": "Kyrgyz",
+    "flagSvg": "./flags/kg.svg"
+  },
+  {
+    "id": "la",
+    "country": "Laos",
+    "capital": "Vientiane",
+    "primaryLanguage": "Lao",
+    "flagSvg": "./flags/la.svg"
+  },
+  {
+    "id": "lv",
+    "country": "Latvia",
+    "capital": "Riga",
+    "primaryLanguage": "Latvian",
+    "flagSvg": "./flags/lv.svg"
+  },
+  {
+    "id": "lb",
+    "country": "Lebanon",
+    "capital": "Beirut",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/lb.svg"
+  },
+  {
+    "id": "ls",
+    "country": "Lesotho",
+    "capital": "Maseru",
+    "primaryLanguage": "Sesotho",
+    "flagSvg": "./flags/ls.svg"
+  },
+  {
+    "id": "lr",
+    "country": "Liberia",
+    "capital": "Monrovia",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/lr.svg"
+  },
+  {
+    "id": "ly",
+    "country": "Libya",
+    "capital": "Tripoli",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/ly.svg"
+  },
+  {
+    "id": "li",
+    "country": "Liechtenstein",
+    "capital": "Vaduz",
+    "primaryLanguage": "German",
+    "flagSvg": "./flags/li.svg"
+  },
+  {
+    "id": "lt",
+    "country": "Lithuania",
+    "capital": "Vilnius",
+    "primaryLanguage": "Lithuanian",
+    "flagSvg": "./flags/lt.svg"
+  },
+  {
+    "id": "lu",
+    "country": "Luxembourg",
+    "capital": "Luxembourg",
+    "primaryLanguage": "Luxembourgish",
+    "flagSvg": "./flags/lu.svg"
+  },
+  {
+    "id": "mg",
+    "country": "Madagascar",
+    "capital": "Antananarivo",
+    "primaryLanguage": "Malagasy",
+    "flagSvg": "./flags/mg.svg"
+  },
+  {
+    "id": "mw",
+    "country": "Malawi",
+    "capital": "Lilongwe",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/mw.svg"
+  },
+  {
+    "id": "my",
+    "country": "Malaysia",
+    "capital": "Kuala Lumpur",
+    "primaryLanguage": "Malay",
+    "flagSvg": "./flags/my.svg"
+  },
+  {
+    "id": "mv",
+    "country": "Maldives",
+    "capital": "Malé",
+    "primaryLanguage": "Dhivehi",
+    "flagSvg": "./flags/mv.svg"
+  },
+  {
+    "id": "ml",
+    "country": "Mali",
+    "capital": "Bamako",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/ml.svg"
+  },
+  {
+    "id": "mt",
+    "country": "Malta",
+    "capital": "Valletta",
+    "primaryLanguage": "Maltese",
+    "flagSvg": "./flags/mt.svg"
+  },
+  {
+    "id": "mh",
+    "country": "Marshall Islands",
+    "capital": "Majuro",
+    "primaryLanguage": "Marshallese",
+    "flagSvg": "./flags/mh.svg"
+  },
+  {
+    "id": "mr",
+    "country": "Mauritania",
+    "capital": "Nouakchott",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/mr.svg"
+  },
+  {
+    "id": "mu",
+    "country": "Mauritius",
+    "capital": "Port Louis",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/mu.svg"
+  },
+  {
+    "id": "mx",
+    "country": "Mexico",
+    "capital": "Mexico City",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/mx.svg"
+  },
+  {
+    "id": "fm",
+    "country": "Micronesia",
+    "capital": "Palikir",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/fm.svg"
+  },
+  {
+    "id": "md",
+    "country": "Moldova",
+    "capital": "Chișinău",
+    "primaryLanguage": "Romanian",
+    "flagSvg": "./flags/md.svg"
+  },
+  {
+    "id": "mc",
+    "country": "Monaco",
+    "capital": "Monaco",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/mc.svg"
+  },
+  {
+    "id": "mn",
+    "country": "Mongolia",
+    "capital": "Ulaanbaatar",
+    "primaryLanguage": "Mongolian",
+    "flagSvg": "./flags/mn.svg"
+  },
+  {
+    "id": "me",
+    "country": "Montenegro",
+    "capital": "Podgorica",
+    "primaryLanguage": "Montenegrin",
+    "flagSvg": "./flags/me.svg"
+  },
+  {
+    "id": "ma",
+    "country": "Morocco",
+    "capital": "Rabat",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/ma.svg"
+  },
+  {
+    "id": "mz",
+    "country": "Mozambique",
+    "capital": "Maputo",
+    "primaryLanguage": "Portuguese",
+    "flagSvg": "./flags/mz.svg"
+  },
+  {
+    "id": "mm",
+    "country": "Myanmar",
+    "capital": "Naypyidaw",
+    "primaryLanguage": "Burmese",
+    "flagSvg": "./flags/mm.svg"
+  },
+  {
+    "id": "na",
+    "country": "Namibia",
+    "capital": "Windhoek",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/na.svg"
+  },
+  {
+    "id": "nr",
+    "country": "Nauru",
+    "capital": "Yaren",
+    "primaryLanguage": "Nauruan",
+    "flagSvg": "./flags/nr.svg"
+  },
+  {
+    "id": "np",
+    "country": "Nepal",
+    "capital": "Kathmandu",
+    "primaryLanguage": "Nepali",
+    "flagSvg": "./flags/np.svg"
+  },
+  {
+    "id": "nl",
+    "country": "Netherlands",
+    "capital": "Amsterdam",
+    "primaryLanguage": "Dutch",
+    "flagSvg": "./flags/nl.svg"
+  },
+  {
+    "id": "nz",
+    "country": "New Zealand",
+    "capital": "Wellington",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/nz.svg"
+  },
+  {
+    "id": "ni",
+    "country": "Nicaragua",
+    "capital": "Managua",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/ni.svg"
+  },
+  {
+    "id": "ne",
+    "country": "Niger",
+    "capital": "Niamey",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/ne.svg"
+  },
+  {
+    "id": "ng",
+    "country": "Nigeria",
+    "capital": "Abuja",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/ng.svg"
+  },
+  {
+    "id": "mk",
+    "country": "North Macedonia",
+    "capital": "Skopje",
+    "primaryLanguage": "Macedonian",
+    "flagSvg": "./flags/mk.svg"
+  },
+  {
+    "id": "no",
+    "country": "Norway",
+    "capital": "Oslo",
+    "primaryLanguage": "Norwegian",
+    "flagSvg": "./flags/no.svg"
+  },
+  {
+    "id": "om",
+    "country": "Oman",
+    "capital": "Muscat",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/om.svg"
+  },
+  {
+    "id": "pk",
+    "country": "Pakistan",
+    "capital": "Islamabad",
+    "primaryLanguage": "Urdu",
+    "flagSvg": "./flags/pk.svg"
+  },
+  {
+    "id": "pw",
+    "country": "Palau",
+    "capital": "Ngerulmud",
+    "primaryLanguage": "Palauan",
+    "flagSvg": "./flags/pw.svg"
+  },
+  {
+    "id": "ps",
+    "country": "Palestine",
+    "capital": "Ramallah",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/ps.svg"
+  },
+  {
+    "id": "pa",
+    "country": "Panama",
+    "capital": "Panama City",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/pa.svg"
+  },
+  {
+    "id": "pg",
+    "country": "Papua New Guinea",
+    "capital": "Port Moresby",
+    "primaryLanguage": "Tok Pisin",
+    "flagSvg": "./flags/pg.svg"
+  },
+  {
+    "id": "py",
+    "country": "Paraguay",
+    "capital": "Asunción",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/py.svg"
+  },
+  {
+    "id": "pe",
+    "country": "Peru",
+    "capital": "Lima",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/pe.svg"
+  },
+  {
+    "id": "ph",
+    "country": "Philippines",
+    "capital": "Manila",
+    "primaryLanguage": "Filipino",
+    "flagSvg": "./flags/ph.svg"
+  },
+  {
+    "id": "pl",
+    "country": "Poland",
+    "capital": "Warsaw",
+    "primaryLanguage": "Polish",
+    "flagSvg": "./flags/pl.svg"
+  },
+  {
+    "id": "pt",
+    "country": "Portugal",
+    "capital": "Lisbon",
+    "primaryLanguage": "Portuguese",
+    "flagSvg": "./flags/pt.svg"
+  },
+  {
+    "id": "qa",
+    "country": "Qatar",
+    "capital": "Doha",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/qa.svg"
+  },
+  {
+    "id": "ro",
+    "country": "Romania",
+    "capital": "Bucharest",
+    "primaryLanguage": "Romanian",
+    "flagSvg": "./flags/ro.svg"
+  },
+  {
+    "id": "ru",
+    "country": "Russia",
+    "capital": "Moscow",
+    "primaryLanguage": "Russian",
+    "flagSvg": "./flags/ru.svg"
+  },
+  {
+    "id": "rw",
+    "country": "Rwanda",
+    "capital": "Kigali",
+    "primaryLanguage": "Kinyarwanda",
+    "flagSvg": "./flags/rw.svg"
+  },
+  {
+    "id": "kn",
+    "country": "Saint Kitts and Nevis",
+    "capital": "Basseterre",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/kn.svg"
+  },
+  {
+    "id": "lc",
+    "country": "Saint Lucia",
+    "capital": "Castries",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/lc.svg"
+  },
+  {
+    "id": "vc",
+    "country": "Saint Vincent and the Grenadines",
+    "capital": "Kingstown",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/vc.svg"
+  },
+  {
+    "id": "ws",
+    "country": "Samoa",
+    "capital": "Apia",
+    "primaryLanguage": "Samoan",
+    "flagSvg": "./flags/ws.svg"
+  },
+  {
+    "id": "sm",
+    "country": "San Marino",
+    "capital": "San Marino",
+    "primaryLanguage": "Italian",
+    "flagSvg": "./flags/sm.svg"
+  },
+  {
+    "id": "st",
+    "country": "São Tomé and Príncipe",
+    "capital": "São Tomé",
+    "primaryLanguage": "Portuguese",
+    "flagSvg": "./flags/st.svg"
+  },
+  {
+    "id": "sa",
+    "country": "Saudi Arabia",
+    "capital": "Riyadh",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/sa.svg"
+  },
+  {
+    "id": "sn",
+    "country": "Senegal",
+    "capital": "Dakar",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/sn.svg"
+  },
+  {
+    "id": "rs",
+    "country": "Serbia",
+    "capital": "Belgrade",
+    "primaryLanguage": "Serbian",
+    "flagSvg": "./flags/rs.svg"
+  },
+  {
+    "id": "sc",
+    "country": "Seychelles",
+    "capital": "Victoria",
+    "primaryLanguage": "Seychellois Creole",
+    "flagSvg": "./flags/sc.svg"
+  },
+  {
+    "id": "sl",
+    "country": "Sierra Leone",
+    "capital": "Freetown",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/sl.svg"
+  },
+  {
+    "id": "sg",
+    "country": "Singapore",
+    "capital": "Singapore",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/sg.svg"
+  },
+  {
+    "id": "sk",
+    "country": "Slovakia",
+    "capital": "Bratislava",
+    "primaryLanguage": "Slovak",
+    "flagSvg": "./flags/sk.svg"
+  },
+  {
+    "id": "si",
+    "country": "Slovenia",
+    "capital": "Ljubljana",
+    "primaryLanguage": "Slovenian",
+    "flagSvg": "./flags/si.svg"
+  },
+  {
+    "id": "sb",
+    "country": "Solomon Islands",
+    "capital": "Honiara",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/sb.svg"
+  },
+  {
+    "id": "so",
+    "country": "Somalia",
+    "capital": "Mogadishu",
+    "primaryLanguage": "Somali",
+    "flagSvg": "./flags/so.svg"
+  },
+  {
+    "id": "za",
+    "country": "South Africa",
+    "capital": "Pretoria",
+    "primaryLanguage": "Zulu",
+    "flagSvg": "./flags/za.svg"
+  },
+  {
+    "id": "ss",
+    "country": "South Sudan",
+    "capital": "Juba",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/ss.svg"
+  },
+  {
+    "id": "es",
+    "country": "Spain",
+    "capital": "Madrid",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/es.svg"
+  },
+  {
+    "id": "lk",
+    "country": "Sri Lanka",
+    "capital": "Sri Jayawardenepura Kotte",
+    "primaryLanguage": "Sinhala",
+    "flagSvg": "./flags/lk.svg"
+  },
+  {
+    "id": "sd",
+    "country": "Sudan",
+    "capital": "Khartoum",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/sd.svg"
+  },
+  {
+    "id": "sr",
+    "country": "Suriname",
+    "capital": "Paramaribo",
+    "primaryLanguage": "Dutch",
+    "flagSvg": "./flags/sr.svg"
+  },
+  {
+    "id": "se",
+    "country": "Sweden",
+    "capital": "Stockholm",
+    "primaryLanguage": "Swedish",
+    "flagSvg": "./flags/se.svg"
+  },
+  {
+    "id": "ch",
+    "country": "Switzerland",
+    "capital": "Bern",
+    "primaryLanguage": "German",
+    "flagSvg": "./flags/ch.svg"
+  },
+  {
+    "id": "sy",
+    "country": "Syria",
+    "capital": "Damascus",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/sy.svg"
+  },
+  {
+    "id": "tj",
+    "country": "Tajikistan",
+    "capital": "Dushanbe",
+    "primaryLanguage": "Tajik",
+    "flagSvg": "./flags/tj.svg"
+  },
+  {
+    "id": "tz",
+    "country": "Tanzania",
+    "capital": "Dodoma",
+    "primaryLanguage": "Swahili",
+    "flagSvg": "./flags/tz.svg"
+  },
+  {
+    "id": "th",
+    "country": "Thailand",
+    "capital": "Bangkok",
+    "primaryLanguage": "Thai",
+    "flagSvg": "./flags/th.svg"
+  },
+  {
+    "id": "tl",
+    "country": "Timor-Leste",
+    "capital": "Dili",
+    "primaryLanguage": "Tetum",
+    "flagSvg": "./flags/tl.svg"
+  },
+  {
+    "id": "tg",
+    "country": "Togo",
+    "capital": "Lomé",
+    "primaryLanguage": "French",
+    "flagSvg": "./flags/tg.svg"
+  },
+  {
+    "id": "to",
+    "country": "Tonga",
+    "capital": "Nukuʻalofa",
+    "primaryLanguage": "Tongan",
+    "flagSvg": "./flags/to.svg"
+  },
+  {
+    "id": "tt",
+    "country": "Trinidad and Tobago",
+    "capital": "Port of Spain",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/tt.svg"
+  },
+  {
+    "id": "tn",
+    "country": "Tunisia",
+    "capital": "Tunis",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/tn.svg"
+  },
+  {
+    "id": "tr",
+    "country": "Turkey",
+    "capital": "Ankara",
+    "primaryLanguage": "Turkish",
+    "flagSvg": "./flags/tr.svg"
+  },
+  {
+    "id": "tm",
+    "country": "Turkmenistan",
+    "capital": "Ashgabat",
+    "primaryLanguage": "Turkmen",
+    "flagSvg": "./flags/tm.svg"
+  },
+  {
+    "id": "tv",
+    "country": "Tuvalu",
+    "capital": "Funafuti",
+    "primaryLanguage": "Tuvaluan",
+    "flagSvg": "./flags/tv.svg"
+  },
+  {
+    "id": "ug",
+    "country": "Uganda",
+    "capital": "Kampala",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/ug.svg"
+  },
+  {
+    "id": "ua",
+    "country": "Ukraine",
+    "capital": "Kyiv",
+    "primaryLanguage": "Ukrainian",
+    "flagSvg": "./flags/ua.svg"
+  },
+  {
+    "id": "ae",
+    "country": "United Arab Emirates",
+    "capital": "Abu Dhabi",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/ae.svg"
+  },
+  {
+    "id": "gb",
+    "country": "United Kingdom",
+    "capital": "London",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/gb.svg"
+  },
+  {
+    "id": "us",
+    "country": "United States",
+    "capital": "Washington, D.C.",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/us.svg"
+  },
+  {
+    "id": "uy",
+    "country": "Uruguay",
+    "capital": "Montevideo",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/uy.svg"
+  },
+  {
+    "id": "uz",
+    "country": "Uzbekistan",
+    "capital": "Tashkent",
+    "primaryLanguage": "Uzbek",
+    "flagSvg": "./flags/uz.svg"
+  },
+  {
+    "id": "vu",
+    "country": "Vanuatu",
+    "capital": "Port Vila",
+    "primaryLanguage": "Bislama",
+    "flagSvg": "./flags/vu.svg"
+  },
+  {
+    "id": "ve",
+    "country": "Venezuela",
+    "capital": "Caracas",
+    "primaryLanguage": "Spanish",
+    "flagSvg": "./flags/ve.svg"
+  },
+  {
+    "id": "vn",
+    "country": "Vietnam",
+    "capital": "Hanoi",
+    "primaryLanguage": "Vietnamese",
+    "flagSvg": "./flags/vn.svg"
+  },
+  {
+    "id": "ye",
+    "country": "Yemen",
+    "capital": "Sana'a",
+    "primaryLanguage": "Arabic",
+    "flagSvg": "./flags/ye.svg"
+  },
+  {
+    "id": "zm",
+    "country": "Zambia",
+    "capital": "Lusaka",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/zm.svg"
+  },
+  {
+    "id": "zw",
+    "country": "Zimbabwe",
+    "capital": "Harare",
+    "primaryLanguage": "English",
+    "flagSvg": "./flags/zw.svg"
+  }
+]

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flag Viewer</title>
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/viewer.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <h1>Flag Viewer</h1>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./match.html">Flag Match</a>
+        <a href="./viewer.html" aria-current="page">Flag Viewer</a>
+        <a href="./quiz.html">Flag Quiz</a>
+      </nav>
+    </header>
+
+    <section id="detail-panel" class="detail-panel" aria-live="polite">
+      <p class="detail-placeholder">Click any flag card below to view its capital and details.</p>
+    </section>
+
+    <div class="viewer-toolbar">
+      <span id="count-label" class="count-label">0 entries</span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Filter by name, capital, or language..."
+        aria-label="Filter items"
+      />
+    </div>
+
+    <p id="error-box" class="error" hidden></p>
+
+    <section id="flag-grid" class="flag-grid" aria-label="All flags"></section>
+  </main>
+
+  <script type="module" src="./js/viewer.js"></script>
+</body>
+</html>

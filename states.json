@@ -1,0 +1,352 @@
+[
+  {
+    "id": "al",
+    "state": "Alabama",
+    "name": "Alabama",
+    "capital": "Montgomery",
+    "flagSvg": "./state-flags/al.svg"
+  },
+  {
+    "id": "ak",
+    "state": "Alaska",
+    "name": "Alaska",
+    "capital": "Juneau",
+    "flagSvg": "./state-flags/ak.svg"
+  },
+  {
+    "id": "az",
+    "state": "Arizona",
+    "name": "Arizona",
+    "capital": "Phoenix",
+    "flagSvg": "./state-flags/az.svg"
+  },
+  {
+    "id": "ar",
+    "state": "Arkansas",
+    "name": "Arkansas",
+    "capital": "Little Rock",
+    "flagSvg": "./state-flags/ar.svg"
+  },
+  {
+    "id": "ca",
+    "state": "California",
+    "name": "California",
+    "capital": "Sacramento",
+    "flagSvg": "./state-flags/ca.svg"
+  },
+  {
+    "id": "co",
+    "state": "Colorado",
+    "name": "Colorado",
+    "capital": "Denver",
+    "flagSvg": "./state-flags/co.svg"
+  },
+  {
+    "id": "ct",
+    "state": "Connecticut",
+    "name": "Connecticut",
+    "capital": "Hartford",
+    "flagSvg": "./state-flags/ct.svg"
+  },
+  {
+    "id": "de",
+    "state": "Delaware",
+    "name": "Delaware",
+    "capital": "Dover",
+    "flagSvg": "./state-flags/de.svg"
+  },
+  {
+    "id": "fl",
+    "state": "Florida",
+    "name": "Florida",
+    "capital": "Tallahassee",
+    "flagSvg": "./state-flags/fl.svg"
+  },
+  {
+    "id": "ga",
+    "state": "Georgia",
+    "name": "Georgia",
+    "capital": "Atlanta",
+    "flagSvg": "./state-flags/ga.svg"
+  },
+  {
+    "id": "hi",
+    "state": "Hawaii",
+    "name": "Hawaii",
+    "capital": "Honolulu",
+    "flagSvg": "./state-flags/hi.svg"
+  },
+  {
+    "id": "id",
+    "state": "Idaho",
+    "name": "Idaho",
+    "capital": "Boise",
+    "flagSvg": "./state-flags/id.svg"
+  },
+  {
+    "id": "il",
+    "state": "Illinois",
+    "name": "Illinois",
+    "capital": "Springfield",
+    "flagSvg": "./state-flags/il.svg"
+  },
+  {
+    "id": "in",
+    "state": "Indiana",
+    "name": "Indiana",
+    "capital": "Indianapolis",
+    "flagSvg": "./state-flags/in.svg"
+  },
+  {
+    "id": "ia",
+    "state": "Iowa",
+    "name": "Iowa",
+    "capital": "Des Moines",
+    "flagSvg": "./state-flags/ia.svg"
+  },
+  {
+    "id": "ks",
+    "state": "Kansas",
+    "name": "Kansas",
+    "capital": "Topeka",
+    "flagSvg": "./state-flags/ks.svg"
+  },
+  {
+    "id": "ky",
+    "state": "Kentucky",
+    "name": "Kentucky",
+    "capital": "Frankfort",
+    "flagSvg": "./state-flags/ky.svg"
+  },
+  {
+    "id": "la",
+    "state": "Louisiana",
+    "name": "Louisiana",
+    "capital": "Baton Rouge",
+    "flagSvg": "./state-flags/la.svg"
+  },
+  {
+    "id": "me",
+    "state": "Maine",
+    "name": "Maine",
+    "capital": "Augusta",
+    "flagSvg": "./state-flags/me.svg"
+  },
+  {
+    "id": "md",
+    "state": "Maryland",
+    "name": "Maryland",
+    "capital": "Annapolis",
+    "flagSvg": "./state-flags/md.svg"
+  },
+  {
+    "id": "ma",
+    "state": "Massachusetts",
+    "name": "Massachusetts",
+    "capital": "Boston",
+    "flagSvg": "./state-flags/ma.svg"
+  },
+  {
+    "id": "mi",
+    "state": "Michigan",
+    "name": "Michigan",
+    "capital": "Lansing",
+    "flagSvg": "./state-flags/mi.svg"
+  },
+  {
+    "id": "mn",
+    "state": "Minnesota",
+    "name": "Minnesota",
+    "capital": "Saint Paul",
+    "flagSvg": "./state-flags/mn.svg"
+  },
+  {
+    "id": "ms",
+    "state": "Mississippi",
+    "name": "Mississippi",
+    "capital": "Jackson",
+    "flagSvg": "./state-flags/ms.svg"
+  },
+  {
+    "id": "mo",
+    "state": "Missouri",
+    "name": "Missouri",
+    "capital": "Jefferson City",
+    "flagSvg": "./state-flags/mo.svg"
+  },
+  {
+    "id": "mt",
+    "state": "Montana",
+    "name": "Montana",
+    "capital": "Helena",
+    "flagSvg": "./state-flags/mt.svg"
+  },
+  {
+    "id": "ne",
+    "state": "Nebraska",
+    "name": "Nebraska",
+    "capital": "Lincoln",
+    "flagSvg": "./state-flags/ne.svg"
+  },
+  {
+    "id": "nv",
+    "state": "Nevada",
+    "name": "Nevada",
+    "capital": "Carson City",
+    "flagSvg": "./state-flags/nv.svg"
+  },
+  {
+    "id": "nh",
+    "state": "New Hampshire",
+    "name": "New Hampshire",
+    "capital": "Concord",
+    "flagSvg": "./state-flags/nh.svg"
+  },
+  {
+    "id": "nj",
+    "state": "New Jersey",
+    "name": "New Jersey",
+    "capital": "Trenton",
+    "flagSvg": "./state-flags/nj.svg"
+  },
+  {
+    "id": "nm",
+    "state": "New Mexico",
+    "name": "New Mexico",
+    "capital": "Santa Fe",
+    "flagSvg": "./state-flags/nm.svg"
+  },
+  {
+    "id": "ny",
+    "state": "New York",
+    "name": "New York",
+    "capital": "Albany",
+    "flagSvg": "./state-flags/ny.svg"
+  },
+  {
+    "id": "nc",
+    "state": "North Carolina",
+    "name": "North Carolina",
+    "capital": "Raleigh",
+    "flagSvg": "./state-flags/nc.svg"
+  },
+  {
+    "id": "nd",
+    "state": "North Dakota",
+    "name": "North Dakota",
+    "capital": "Bismarck",
+    "flagSvg": "./state-flags/nd.svg"
+  },
+  {
+    "id": "oh",
+    "state": "Ohio",
+    "name": "Ohio",
+    "capital": "Columbus",
+    "flagSvg": "./state-flags/oh.svg"
+  },
+  {
+    "id": "ok",
+    "state": "Oklahoma",
+    "name": "Oklahoma",
+    "capital": "Oklahoma City",
+    "flagSvg": "./state-flags/ok.svg"
+  },
+  {
+    "id": "or",
+    "state": "Oregon",
+    "name": "Oregon",
+    "capital": "Salem",
+    "flagSvg": "./state-flags/or.svg"
+  },
+  {
+    "id": "pa",
+    "state": "Pennsylvania",
+    "name": "Pennsylvania",
+    "capital": "Harrisburg",
+    "flagSvg": "./state-flags/pa.svg"
+  },
+  {
+    "id": "ri",
+    "state": "Rhode Island",
+    "name": "Rhode Island",
+    "capital": "Providence",
+    "flagSvg": "./state-flags/ri.svg"
+  },
+  {
+    "id": "sc",
+    "state": "South Carolina",
+    "name": "South Carolina",
+    "capital": "Columbia",
+    "flagSvg": "./state-flags/sc.svg"
+  },
+  {
+    "id": "sd",
+    "state": "South Dakota",
+    "name": "South Dakota",
+    "capital": "Pierre",
+    "flagSvg": "./state-flags/sd.svg"
+  },
+  {
+    "id": "tn",
+    "state": "Tennessee",
+    "name": "Tennessee",
+    "capital": "Nashville",
+    "flagSvg": "./state-flags/tn.svg"
+  },
+  {
+    "id": "tx",
+    "state": "Texas",
+    "name": "Texas",
+    "capital": "Austin",
+    "flagSvg": "./state-flags/tx.svg"
+  },
+  {
+    "id": "ut",
+    "state": "Utah",
+    "name": "Utah",
+    "capital": "Salt Lake City",
+    "flagSvg": "./state-flags/ut.svg"
+  },
+  {
+    "id": "vt",
+    "state": "Vermont",
+    "name": "Vermont",
+    "capital": "Montpelier",
+    "flagSvg": "./state-flags/vt.svg"
+  },
+  {
+    "id": "va",
+    "state": "Virginia",
+    "name": "Virginia",
+    "capital": "Richmond",
+    "flagSvg": "./state-flags/va.svg"
+  },
+  {
+    "id": "wa",
+    "state": "Washington",
+    "name": "Washington",
+    "capital": "Olympia",
+    "flagSvg": "./state-flags/wa.svg"
+  },
+  {
+    "id": "wv",
+    "state": "West Virginia",
+    "name": "West Virginia",
+    "capital": "Charleston",
+    "flagSvg": "./state-flags/wv.svg"
+  },
+  {
+    "id": "wi",
+    "state": "Wisconsin",
+    "name": "Wisconsin",
+    "capital": "Madison",
+    "flagSvg": "./state-flags/wi.svg"
+  },
+  {
+    "id": "wy",
+    "state": "Wyoming",
+    "name": "Wyoming",
+    "capital": "Cheyenne",
+    "flagSvg": "./state-flags/wy.svg"
+  }
+]

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home — Flags</title>
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/hub.css" />
+</head>
+<body>
+  <main class="page-shell hub-shell">
+    <header class="site-header">
+      <h1>Flags Home</h1>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html" aria-current="page">Home</a>
+        <a href="./match.html">Flag Match</a>
+        <a href="./viewer.html">Flag Viewer</a>
+        <a href="./quiz.html">Flag Quiz</a>
+      </nav>
+    </header>
+
+    <section class="dataset-banner" aria-label="Active dataset">
+      <div class="dataset-info">
+        <span class="dataset-label">Active Dataset</span>
+        <strong id="active-dataset-name">World Countries</strong>
+        <p id="dataset-help" class="dataset-help">
+          All pages will use World Countries (./countries.json).
+        </p>
+      </div>
+      <div id="dataset-switcher" class="dataset-switcher" role="group" aria-label="Choose dataset">
+        <button type="button" data-dataset="countries" class="active">World Countries</button>
+        <button type="button" data-dataset="states">US States</button>
+      </div>
+    </section>
+
+    <section class="theme-banner" aria-label="Color scheme">
+      <div class="theme-info">
+        <span class="theme-label">Color Scheme</span>
+        <strong id="active-theme-name">Ocean &amp; Teal</strong>
+        <p id="theme-help" class="theme-help">Cool sky, royal blue, and teal accents.</p>
+      </div>
+      <div id="theme-switcher" class="theme-switcher" role="group" aria-label="Choose color scheme">
+        <button type="button" data-theme-choice="ocean" class="active">
+          <span class="swatch swatch-ocean" aria-hidden="true"></span>
+          Ocean &amp; Teal
+        </button>
+        <button type="button" data-theme-choice="sunset">
+          <span class="swatch swatch-sunset" aria-hidden="true"></span>
+          Sunset &amp; Coral
+        </button>
+        <button type="button" data-theme-choice="meadow">
+          <span class="swatch swatch-meadow" aria-hidden="true"></span>
+          Meadow &amp; Lime
+        </button>
+        <button type="button" data-theme-choice="berry">
+          <span class="swatch swatch-berry" aria-hidden="true"></span>
+          Berry &amp; Plum
+        </button>
+      </div>
+    </section>
+
+    <section class="hub-bar">
+      <p class="hub-subtitle">Choose a page to open, or reorder cards to suit your workflow.</p>
+      <button type="button" id="reset-order-btn">Reset Order</button>
+    </section>
+
+    <section id="launcher-list" class="launcher-list" aria-label="Available pages and games"></section>
+  </main>
+
+  <script type="module" src="./js/hub.js"></script>
+</body>
+</html>

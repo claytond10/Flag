@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flag Quiz</title>
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/quiz.css" />
+</head>
+<body>
+  <main class="page-shell quiz-shell">
+    <header class="site-header">
+      <h1>Flag Quiz</h1>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./match.html">Flag Match</a>
+        <a href="./viewer.html">Flag Viewer</a>
+        <a href="./quiz.html" aria-current="page">Flag Quiz</a>
+      </nav>
+    </header>
+
+    <section class="quiz-controls" aria-label="Quiz settings">
+      <div id="mode-controls" class="mode-controls" role="group" aria-label="Question target">
+        <button type="button" data-mode="name" class="active">Guess Country</button>
+        <button type="button" data-mode="capital">Guess Capital</button>
+      </div>
+
+      <div class="quiz-stats">
+        <span id="score-stat">Score: 0</span>
+        <span id="streak-stat">Streak: 0</span>
+        <span id="question-stat">Question: 0 / 0</span>
+        <button type="button" id="new-quiz-btn">New Quiz</button>
+      </div>
+    </section>
+
+    <p id="error-box" class="error" hidden></p>
+
+    <section id="question-card" class="question-card" hidden>
+      <div class="flag-stage">
+        <img id="quiz-flag-img" src="" alt="" />
+      </div>
+
+      <p id="prompt-text" class="prompt-text"></p>
+
+      <div id="choices-grid" class="choices-grid" role="group" aria-label="Answer choices"></div>
+
+      <div id="feedback-bar" class="feedback-bar" aria-live="polite" hidden>
+        <span id="feedback-text" class="feedback-text"></span>
+        <button type="button" id="next-btn">Next Flag</button>
+      </div>
+    </section>
+
+    <section id="summary-card" class="summary-card" hidden>
+      <h2>Quiz Complete</h2>
+      <p id="summary-text"></p>
+      <button type="button" id="play-again-btn">Play Again</button>
+    </section>
+  </main>
+
+  <script type="module" src="./js/quiz.js"></script>
+</body>
+</html>
