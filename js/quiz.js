@@ -3,11 +3,12 @@ import { DATASETS, loadActiveItems } from './data.js';
 
 const QUESTIONS_PER_QUIZ = 10;
 const CHOICES_PER_QUESTION = 4;
+const STATE_ONLY_MODES = new Set(['flower', 'bird']);
 
 const state = {
   dataset: DATASETS.countries,
   allItems: [],
-  mode: 'name', // 'name' | 'capital'
+  mode: 'name', // 'name' | 'capital' | 'flower' | 'bird'
   questions: [],
   currentIndex: 0,
   score: 0,
@@ -46,8 +47,39 @@ function shuffle(items) {
   return copy;
 }
 
+function isModeAllowed(mode, dataset = state.dataset) {
+  if (STATE_ONLY_MODES.has(mode)) {
+    return Boolean(dataset.hasStateSymbols);
+  }
+  return mode === 'name' || mode === 'capital';
+}
+
 function getAnswerValue(item, mode = state.mode) {
-  return mode === 'capital' ? item.capital : item.name;
+  switch (mode) {
+    case 'capital':
+      return item.capital;
+    case 'flower':
+      return item.stateFlower;
+    case 'bird':
+      return item.stateBird;
+    case 'name':
+    default:
+      return item.name;
+  }
+}
+
+function getModeLabel(mode) {
+  switch (mode) {
+    case 'capital':
+      return 'capital';
+    case 'flower':
+      return 'state flower';
+    case 'bird':
+      return 'state bird';
+    case 'name':
+    default:
+      return state.dataset.singular;
+  }
 }
 
 function buildQuestions(pool, mode) {
@@ -56,7 +88,8 @@ function buildQuestions(pool, mode) {
     return Boolean(val && val.toLowerCase() !== 'unknown');
   });
 
-  if (validPool.length < CHOICES_PER_QUESTION) {
+  const uniqueValues = new Set(validPool.map((item) => getAnswerValue(item, mode).toLowerCase()));
+  if (validPool.length < CHOICES_PER_QUESTION || uniqueValues.size < CHOICES_PER_QUESTION) {
     return null;
   }
 
@@ -65,15 +98,18 @@ function buildQuestions(pool, mode) {
 
   return targets.map((target) => {
     const correctLabel = getAnswerValue(target, mode);
-    const distractors = shuffle(
-      validPool.filter(
-        (candidate) =>
-          candidate.id !== target.id &&
-          getAnswerValue(candidate, mode).toLowerCase() !== correctLabel.toLowerCase()
-      )
-    )
-      .slice(0, CHOICES_PER_QUESTION - 1)
-      .map((item) => getAnswerValue(item, mode));
+    const seenLabels = new Set([correctLabel.toLowerCase()]);
+    const distractors = [];
+
+    for (const candidate of shuffle(validPool)) {
+      if (candidate.id === target.id) continue;
+      const val = getAnswerValue(candidate, mode);
+      const key = val.toLowerCase();
+      if (seenLabels.has(key)) continue;
+      seenLabels.add(key);
+      distractors.push(val);
+      if (distractors.length === CHOICES_PER_QUESTION - 1) break;
+    }
 
     const choices = shuffle([correctLabel, ...distractors]);
 
@@ -86,6 +122,10 @@ function buildQuestions(pool, mode) {
 }
 
 function startQuiz() {
+  if (!isModeAllowed(state.mode)) {
+    state.mode = 'name';
+  }
+
   state.error = null;
   state.currentIndex = 0;
   state.score = 0;
@@ -96,7 +136,7 @@ function startQuiz() {
 
   const built = buildQuestions(state.allItems, state.mode);
   if (!built) {
-    state.error = `Need at least 4 ${state.dataset.plural} in ${state.dataset.jsonPath} to run the quiz.`;
+    state.error = `Need at least 4 distinct ${getModeLabel(state.mode)} answers in ${state.dataset.jsonPath} to run this quiz mode.`;
     state.questions = [];
     render();
     return;
@@ -135,18 +175,52 @@ function advanceQuestion() {
 }
 
 function syncModeButtons() {
-  const buttons = els.modeControls.querySelectorAll('button[data-mode]');
-  if (buttons[0]) {
-    buttons[0].dataset.mode = 'name';
-    buttons[0].textContent = `Guess ${state.dataset.singular === 'state' ? 'State' : 'Country'}`;
-  }
-  if (buttons[1]) {
-    buttons[1].dataset.mode = 'capital';
-    buttons[1].textContent = 'Guess Capital';
-  }
-  buttons.forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.mode === state.mode);
+  const showStateSymbols = Boolean(state.dataset.hasStateSymbols);
+
+  els.modeControls.querySelectorAll('button[data-mode]').forEach((btn) => {
+    const mode = btn.dataset.mode;
+    if (mode === 'name') {
+      btn.textContent = `Guess ${state.dataset.singular === 'state' ? 'State' : 'Country'}`;
+      btn.hidden = false;
+    } else if (mode === 'capital') {
+      btn.textContent = 'Guess Capital';
+      btn.hidden = false;
+    } else if (mode === 'flower') {
+      btn.textContent = 'Guess State Flower';
+      btn.hidden = !showStateSymbols;
+    } else if (mode === 'bird') {
+      btn.textContent = 'Guess State Bird';
+      btn.hidden = !showStateSymbols;
+    }
+
+    btn.classList.toggle('active', mode === state.mode);
   });
+}
+
+function getPromptText(target, mode) {
+  switch (mode) {
+    case 'capital':
+      return `Which city is the capital of ${target.name}?`;
+    case 'flower':
+      return `Which flower is the state flower of ${target.name}?`;
+    case 'bird':
+      return `Which bird is the state bird of ${target.name}?`;
+    case 'name':
+    default:
+      return `Which ${state.dataset.singular} does this flag belong to?`;
+  }
+}
+
+function formatFeedbackDetails(target) {
+  const parts = [`Capital: ${target.capital}`];
+  if (state.dataset.hasLanguage && target.primaryLanguage) {
+    parts.push(`Language: ${target.primaryLanguage}`);
+  }
+  if (state.dataset.hasStateSymbols) {
+    if (target.stateFlower) parts.push(`Flower: ${target.stateFlower}`);
+    if (target.stateBird) parts.push(`Bird: ${target.stateBird}`);
+  }
+  return parts.join(', ');
 }
 
 function render() {
@@ -188,11 +262,8 @@ function render() {
 
   const current = state.questions[state.currentIndex];
   els.flagImg.src = current.target.flagSvg;
-  els.flagImg.alt = `Mystery ${state.dataset.singular} flag to identify`;
-  els.promptText.textContent =
-    state.mode === 'capital'
-      ? `Which city is the capital of ${current.target.name}?`
-      : `Which ${state.dataset.singular} does this flag belong to?`;
+  els.flagImg.alt = `${current.target.name} flag`;
+  els.promptText.textContent = getPromptText(current.target, state.mode);
 
   els.choicesGrid.replaceChildren();
   for (const choice of current.choices) {
@@ -216,14 +287,11 @@ function render() {
 
   if (state.answered) {
     els.feedbackBar.hidden = false;
-    const extraLang =
-      state.dataset.hasLanguage && current.target.primaryLanguage
-        ? `, Language: ${current.target.primaryLanguage}`
-        : '';
+    const details = formatFeedbackDetails(current.target);
     if (state.isCorrect) {
-      els.feedbackText.textContent = `Correct! ${current.target.name} — Capital: ${current.target.capital}${extraLang}.`;
+      els.feedbackText.textContent = `Correct! ${current.target.name} — ${details}.`;
     } else {
-      els.feedbackText.textContent = `Not quite: ${current.target.name} — Capital: ${current.target.capital}${extraLang}.`;
+      els.feedbackText.textContent = `Not quite: ${current.target.name} — ${details}.`;
     }
     els.nextBtn.textContent =
       state.currentIndex + 1 >= total ? 'See Summary' : 'Next Flag';
@@ -237,7 +305,7 @@ els.modeControls.addEventListener('click', (event) => {
   const btn = event.target.closest('button[data-mode]');
   if (!btn) return;
   const nextMode = btn.dataset.mode;
-  if (nextMode !== 'name' && nextMode !== 'capital') return;
+  if (!isModeAllowed(nextMode)) return;
   state.mode = nextMode;
   startQuiz();
 });

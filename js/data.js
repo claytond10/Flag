@@ -65,6 +65,7 @@ export const DATASETS = {
     jsonPath: './countries.json',
     defaultFolder: './flags',
     hasLanguage: true,
+    hasStateSymbols: false,
   },
   states: {
     key: 'states',
@@ -74,6 +75,7 @@ export const DATASETS = {
     jsonPath: './states.json',
     defaultFolder: './state-flags',
     hasLanguage: false,
+    hasStateSymbols: true,
   },
 };
 
@@ -109,6 +111,8 @@ export function normalizeItem(item, index = 0, dataset = getActiveDataset()) {
   const capital = String(item.capital ?? 'Unknown').trim() || 'Unknown';
   const rawLang = item.primaryLanguage ?? item.language ?? '';
   const primaryLanguage = String(rawLang).trim();
+  const stateFlower = String(item.stateFlower ?? item.flower ?? '').trim();
+  const stateBird = String(item.stateBird ?? item.bird ?? '').trim();
   const flagSvg = String(
     item.flagSvg ?? `${dataset.defaultFolder}/${id.toLowerCase()}.svg`
   ).trim();
@@ -118,6 +122,8 @@ export function normalizeItem(item, index = 0, dataset = getActiveDataset()) {
     name,
     capital,
     primaryLanguage,
+    stateFlower,
+    stateBird,
     flagSvg,
   };
 }

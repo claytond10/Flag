@@ -25,8 +25,19 @@ function getFilteredItems() {
       item.name.toLowerCase().includes(q) ||
       item.capital.toLowerCase().includes(q) ||
       item.primaryLanguage.toLowerCase().includes(q) ||
+      item.stateFlower.toLowerCase().includes(q) ||
+      item.stateBird.toLowerCase().includes(q) ||
       item.id.toLowerCase().includes(q)
   );
+}
+
+function appendFact(container, label, value) {
+  if (!value) return;
+  const span = document.createElement('span');
+  const strong = document.createElement('strong');
+  strong.textContent = `${label}: `;
+  span.append(strong, value);
+  container.append(span);
 }
 
 function renderDetail() {
@@ -36,9 +47,12 @@ function renderDetail() {
   if (!selected) {
     const p = document.createElement('p');
     p.className = 'detail-placeholder';
-    p.textContent = `Click any ${state.dataset.singular} flag card below to view its capital${
-      state.dataset.hasLanguage ? ' and primary language' : ''
-    }.`;
+    const extras = state.dataset.hasLanguage
+      ? ' and primary language'
+      : state.dataset.hasStateSymbols
+        ? ', state flower, and state bird'
+        : '';
+    p.textContent = `Click any ${state.dataset.singular} flag card below to view its capital${extras}.`;
     els.detailPanel.append(p);
     return;
   }
@@ -60,18 +74,15 @@ function renderDetail() {
   const facts = document.createElement('div');
   facts.className = 'detail-facts';
 
-  const capSpan = document.createElement('span');
-  const capStrong = document.createElement('strong');
-  capStrong.textContent = 'Capital: ';
-  capSpan.append(capStrong, selected.capital);
-  facts.append(capSpan);
+  appendFact(facts, 'Capital', selected.capital);
 
-  if (state.dataset.hasLanguage && selected.primaryLanguage) {
-    const langSpan = document.createElement('span');
-    const langStrong = document.createElement('strong');
-    langStrong.textContent = 'Primary Language: ';
-    langSpan.append(langStrong, selected.primaryLanguage);
-    facts.append(langSpan);
+  if (state.dataset.hasLanguage) {
+    appendFact(facts, 'Primary Language', selected.primaryLanguage);
+  }
+
+  if (state.dataset.hasStateSymbols) {
+    appendFact(facts, 'State Flower', selected.stateFlower);
+    appendFact(facts, 'State Bird', selected.stateBird);
   }
 
   meta.append(title, facts);
@@ -129,7 +140,7 @@ loadActiveItems()
     document.title = `Flag Viewer — ${dataset.label}`;
     els.searchInput.placeholder = dataset.hasLanguage
       ? 'Filter by country, capital, or language...'
-      : 'Filter by state or capital...';
+      : 'Filter by state, capital, flower, or bird...';
     renderDetail();
     renderGrid();
   })

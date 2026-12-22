@@ -54,6 +54,16 @@
   color: var(--accent-2-ink);
 }
 
+.detail-facts span:nth-child(2) {
+  background: var(--accent-soft-bg);
+  color: var(--accent-soft-ink);
+}
+
+.detail-facts span:nth-child(3) {
+  background: var(--accent-3-bg);
+  color: var(--accent-3-ink);
+}
+
 .viewer-toolbar {
   display: flex;
   flex-wrap: wrap;
