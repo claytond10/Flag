@@ -224,3 +224,295 @@ button:disabled {
   color: #7f1d1d;
   font-weight: 600;
 }
+
+.continent-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-bottom: 0.9rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid var(--panel-border);
+  border-radius: 12px;
+  background: var(--panel-grad);
+  box-shadow: 0 2px 8px var(--header-shadow);
+}
+
+.continent-banner[hidden] {
+  display: none;
+}
+
+.continent-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 84px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.continent-chip:hover:not(:disabled) {
+  background: var(--nav-bg);
+  border-color: var(--focus-border);
+}
+
+.continent-chip.active {
+  background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.continent-icon {
+  display: flex;
+  width: 44px;
+  height: 28px;
+}
+
+.continent-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.continent-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+```[cite: 17]
+
+### `viewer.html`
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flag Viewer</title>
+  <link rel="stylesheet" href="./css/shared.css" />
+  <link rel="stylesheet" href="./css/viewer.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <header class="site-header">
+      <h1>Flag Viewer</h1>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="./index.html">Home</a>
+        <a href="./match.html">Flag Match</a>
+        <a href="./viewer.html" aria-current="page">Flag Viewer</a>
+        <a href="./quiz.html">Flag Quiz</a>
+      </nav>
+    </header>
+
+    <section id="continent-banner" class="continent-banner" role="group" aria-label="Filter by continent" hidden></section>
+
+    <section id="detail-panel" class="detail-panel" aria-live="polite">
+      <p class="detail-placeholder">Click any flag card below to view its capital and details.</p>
+    </section>
+
+    <div class="viewer-toolbar">
+      <span id="count-label" class="count-label">0 entries</span>
+      <input
+        type="search"
+        id="search-input"
+        class="search-input"
+        placeholder="Filter by name, capital, or language..."
+        aria-label="Filter items"
+      />
+    </div>
+
+    <p id="error-box" class="error" hidden></p>
+
+    <section id="flag-grid" class="flag-grid" aria-label="All flags"></section>
+  </main>
+
+  <script type="module" src="./js/viewer.js"></script>
+</body>
+</html>
+```[cite: 8]
+
+### `js/viewer.js`
+
+```javascript
+// js/viewer.js
+import { DATASETS, loadActiveItems } from './data.js';
+import { renderContinentBanner } from './continents.js';
+
+const state = {
+  dataset: DATASETS.countries,
+  items: [],
+  selectedContinent: 'all',
+  filterText: '',
+  selectedId: null,
+  error: null,
+};
+
+const els = {
+  continentBanner: document.getElementById('continent-banner'),
+  detailPanel: document.getElementById('detail-panel'),
+  countLabel: document.getElementById('count-label'),
+  searchInput: document.getElementById('search-input'),
+  errorBox: document.getElementById('error-box'),
+  flagGrid: document.getElementById('flag-grid'),
+};
+
+function getFilteredItems() {
+  const q = state.filterText.trim().toLowerCase();
+  return state.items.filter((item) => {
+    const matchesContinent =
+      state.selectedContinent === 'all' ||
+      !state.dataset.hasLanguage ||
+      item.continent === state.selectedContinent;
+
+    if (!matchesContinent) return false;
+    if (!q) return true;
+
+    return (
+      item.name.toLowerCase().includes(q) ||
+      item.capital.toLowerCase().includes(q) ||
+      item.primaryLanguage.toLowerCase().includes(q) ||
+      item.stateFlower.toLowerCase().includes(q) ||
+      item.stateBird.toLowerCase().includes(q) ||
+      item.continent.toLowerCase().includes(q) ||
+      item.id.toLowerCase().includes(q)
+    );
+  });
+}
+
+function appendFact(container, label, value) {
+  if (!value) return;
+  const span = document.createElement('span');
+  const strong = document.createElement('strong');
+  strong.textContent = `${label}: `;
+  span.append(strong, value);
+  container.append(span);
+}
+
+function renderDetail() {
+  const selected = state.items.find((item) => item.id === state.selectedId);
+  els.detailPanel.replaceChildren();
+
+  if (!selected) {
+    const p = document.createElement('p');
+    p.className = 'detail-placeholder';
+    const extras = state.dataset.hasLanguage
+      ? ' and primary language'
+      : state.dataset.hasStateSymbols
+        ? ', state flower, and state bird'
+        : '';
+    p.textContent = `Click any ${state.dataset.singular} flag card below to view its capital${extras}.`;
+    els.detailPanel.append(p);
+    return;
+  }
+
+  const wrap = document.createElement('div');
+  wrap.className = 'detail-content';
+
+  const img = document.createElement('img');
+  img.className = 'detail-flag';
+  img.src = selected.flagSvg;
+  img.alt = `${selected.name} flag`;
+
+  const meta = document.createElement('div');
+  meta.className = 'detail-meta';
+
+  const title = document.createElement('h2');
+  title.textContent = selected.name;
+
+  const facts = document.createElement('div');
+  facts.className = 'detail-facts';
+
+  appendFact(facts, 'Capital', selected.capital);
+
+  if (state.dataset.hasLanguage) {
+    appendFact(facts, 'Primary Language', selected.primaryLanguage);
+  }
+
+  if (state.dataset.hasStateSymbols) {
+    appendFact(facts, 'State Flower', selected.stateFlower);
+    appendFact(facts, 'State Bird', selected.stateBird);
+  }
+
+  meta.append(title, facts);
+  wrap.append(img, meta);
+  els.detailPanel.append(wrap);
+}
+
+function renderGrid() {
+  const visible = getFilteredItems();
+  els.countLabel.textContent = `${visible.length} of ${state.items.length} ${state.dataset.plural} (${state.dataset.label})`;
+
+  if (state.error) {
+    els.errorBox.textContent = state.error;
+    els.errorBox.hidden = false;
+  } else {
+    els.errorBox.textContent = '';
+    els.errorBox.hidden = true;
+  }
+
+  els.flagGrid.replaceChildren();
+  for (const item of visible) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'country-card';
+    btn.classList.toggle('selected', item.id === state.selectedId);
+    btn.setAttribute('aria-pressed', String(item.id === state.selectedId));
+    btn.addEventListener('click', () => {
+      state.selectedId = item.id;
+      renderDetail();
+      renderGrid();
+    });
+
+    const img = document.createElement('img');
+    img.src = item.flagSvg;
+    img.alt = `${item.name} flag`;
+
+    const name = document.createElement('span');
+    name.className = 'country-name';
+    name.textContent = item.name;
+
+    btn.append(img, name);
+    els.flagGrid.append(btn);
+  }
+}
+
+function updateContinentBanner() {
+  const isCountries = state.dataset.key === 'countries';
+  els.continentBanner.hidden = !isCountries;
+  if (!isCountries) return;
+
+  renderContinentBanner(els.continentBanner, state.selectedContinent, (nextKey) => {
+    state.selectedContinent = nextKey;
+    updateContinentBanner();
+    renderGrid();
+  });
+}
+
+els.searchInput.addEventListener('input', (event) => {
+  state.filterText = event.target.value;
+  renderGrid();
+});
+
+loadActiveItems()
+  .then(({ dataset, items }) => {
+    state.dataset = dataset;
+    state.items = items;
+    state.selectedContinent = 'all';
+    document.title = `Flag Viewer — ${dataset.label}`;
+    els.searchInput.placeholder = dataset.hasLanguage
+      ? 'Filter by country, capital, or language...'
+      : 'Filter by state, capital, flower, or bird...';
+    updateContinentBanner();
+    renderDetail();
+    renderGrid();
+  })
+  .catch((err) => {
+    state.error = `Could not load ${state.dataset.jsonPath} (${err.message}).`;
+    renderGrid();
+  });

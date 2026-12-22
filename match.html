@@ -17,6 +17,9 @@
         <a href="./viewer.html">Flag Viewer</a>
         <a href="./quiz.html">Flag Quiz</a>
       </nav>
+      <section id="continent-banner" class="continent-banner" role="group" aria-label="Filter by continent" hidden>
+        
+      </section>
     </header>
 
     <section class="toolbar" aria-label="Game controls">
@@ -25,6 +28,11 @@
         <button type="button" data-size="6">6 × 6 (18 pairs)</button>
         <button type="button" data-size="8">8 × 8 (32 pairs)</button>
         <button type="button" data-size="10">10 × 10 (50 pairs)</button>
+      </div>
+
+      <div id="pair-mode-controls" class="grid-controls" role="group" aria-label="Match mode">
+        <button type="button" data-pair-mode="flag" class="active">Flag ↔ Flag</button>
+        <button type="button" data-pair-mode="outline">Flag ↔ Outline</button>
       </div>
 
       <div class="stats">

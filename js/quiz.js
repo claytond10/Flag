@@ -1,5 +1,6 @@
 // js/quiz.js
 import { DATASETS, loadActiveItems } from './data.js';
+import { renderContinentBanner } from './continents.js';
 
 const QUESTIONS_PER_QUIZ = 10;
 const CHOICES_PER_QUESTION = 4;
@@ -8,6 +9,7 @@ const STATE_ONLY_MODES = new Set(['flower', 'bird']);
 const state = {
   dataset: DATASETS.countries,
   allItems: [],
+  selectedContinent: 'all',
   mode: 'name', // 'name' | 'capital' | 'flower' | 'bird'
   questions: [],
   currentIndex: 0,
@@ -20,6 +22,7 @@ const state = {
 };
 
 const els = {
+  continentBanner: document.getElementById('continent-banner'),
   modeControls: document.getElementById('mode-controls'),
   scoreStat: document.getElementById('score-stat'),
   streakStat: document.getElementById('streak-stat'),
@@ -45,6 +48,13 @@ function shuffle(items) {
     [copy[i], copy[j]] = [copy[j], copy[i]];
   }
   return copy;
+}
+
+function getScopedItems() {
+  if (state.dataset.key === 'countries' && state.selectedContinent !== 'all') {
+    return state.allItems.filter((item) => item.continent === state.selectedContinent);
+  }
+  return state.allItems;
 }
 
 function isModeAllowed(mode, dataset = state.dataset) {
@@ -134,9 +144,14 @@ function startQuiz() {
   state.selectedChoice = null;
   state.isCorrect = false;
 
-  const built = buildQuestions(state.allItems, state.mode);
+  const scopedItems = getScopedItems();
+  const built = buildQuestions(scopedItems, state.mode);
   if (!built) {
-    state.error = `Need at least 4 distinct ${getModeLabel(state.mode)} answers in ${state.dataset.jsonPath} to run this quiz mode.`;
+    const scopeText =
+      state.dataset.key === 'countries' && state.selectedContinent !== 'all'
+        ? `${state.selectedContinent} in ${state.dataset.jsonPath}`
+        : state.dataset.jsonPath;
+    state.error = `Need at least 4 distinct ${getModeLabel(state.mode)} answers in ${scopeText} to run this quiz mode.`;
     state.questions = [];
     render();
     return;
@@ -172,6 +187,18 @@ function advanceQuestion() {
   state.selectedChoice = null;
   state.isCorrect = false;
   render();
+}
+
+function updateContinentBanner() {
+  const isCountries = state.dataset.key === 'countries';
+  els.continentBanner.hidden = !isCountries;
+  if (!isCountries) return;
+
+  renderContinentBanner(els.continentBanner, state.selectedContinent, (nextKey) => {
+    state.selectedContinent = nextKey;
+    updateContinentBanner();
+    startQuiz();
+  });
 }
 
 function syncModeButtons() {
@@ -253,7 +280,11 @@ function render() {
   if (isFinished) {
     els.questionCard.hidden = true;
     els.summaryCard.hidden = false;
-    els.summaryText.textContent = `You scored ${state.score} out of ${total} (${state.dataset.label}).`;
+    const scopeLabel =
+      state.dataset.key === 'countries' && state.selectedContinent !== 'all'
+        ? `${state.dataset.label} — ${state.selectedContinent}`
+        : state.dataset.label;
+    els.summaryText.textContent = `You scored ${state.score} out of ${total} (${scopeLabel}).`;
     return;
   }
 
@@ -318,7 +349,9 @@ loadActiveItems()
   .then(({ dataset, items }) => {
     state.dataset = dataset;
     state.allItems = items;
+    state.selectedContinent = 'all';
     document.title = `Flag Quiz — ${dataset.label}`;
+    updateContinentBanner();
     startQuiz();
   })
   .catch((err) => {

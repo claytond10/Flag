@@ -1,15 +1,18 @@
 // js/viewer.js
 import { DATASETS, loadActiveItems } from './data.js';
+import { renderContinentBanner } from './continents.js';
 
 const state = {
   dataset: DATASETS.countries,
   items: [],
+  selectedContinent: 'all',
   filterText: '',
   selectedId: null,
   error: null,
 };
 
 const els = {
+  continentBanner: document.getElementById('continent-banner'),
   detailPanel: document.getElementById('detail-panel'),
   countLabel: document.getElementById('count-label'),
   searchInput: document.getElementById('search-input'),
@@ -19,16 +22,25 @@ const els = {
 
 function getFilteredItems() {
   const q = state.filterText.trim().toLowerCase();
-  if (!q) return state.items;
-  return state.items.filter(
-    (item) =>
+  return state.items.filter((item) => {
+    const matchesContinent =
+      state.selectedContinent === 'all' ||
+      !state.dataset.hasLanguage ||
+      item.continent === state.selectedContinent;
+
+    if (!matchesContinent) return false;
+    if (!q) return true;
+
+    return (
       item.name.toLowerCase().includes(q) ||
       item.capital.toLowerCase().includes(q) ||
       item.primaryLanguage.toLowerCase().includes(q) ||
       item.stateFlower.toLowerCase().includes(q) ||
       item.stateBird.toLowerCase().includes(q) ||
+      item.continent.toLowerCase().includes(q) ||
       item.id.toLowerCase().includes(q)
-  );
+    );
+  });
 }
 
 function appendFact(container, label, value) {
@@ -128,6 +140,18 @@ function renderGrid() {
   }
 }
 
+function updateContinentBanner() {
+  const isCountries = state.dataset.key === 'countries';
+  els.continentBanner.hidden = !isCountries;
+  if (!isCountries) return;
+
+  renderContinentBanner(els.continentBanner, state.selectedContinent, (nextKey) => {
+    state.selectedContinent = nextKey;
+    updateContinentBanner();
+    renderGrid();
+  });
+}
+
 els.searchInput.addEventListener('input', (event) => {
   state.filterText = event.target.value;
   renderGrid();
@@ -137,10 +161,12 @@ loadActiveItems()
   .then(({ dataset, items }) => {
     state.dataset = dataset;
     state.items = items;
+    state.selectedContinent = 'all';
     document.title = `Flag Viewer — ${dataset.label}`;
     els.searchInput.placeholder = dataset.hasLanguage
       ? 'Filter by country, capital, or language...'
       : 'Filter by state, capital, flower, or bird...';
+    updateContinentBanner();
     renderDetail();
     renderGrid();
   })

@@ -1,61 +1,4 @@
 // js/data.js
-const DATASET_STORAGE_KEY = 'flag_app_dataset_v1';
-const THEME_STORAGE_KEY = 'flag_app_theme_v1';
-
-export const THEMES = {
-  ocean: {
-    key: 'ocean',
-    label: 'Ocean & Teal',
-    description: 'Cool sky, royal blue, and teal accents.',
-  },
-  sunset: {
-    key: 'sunset',
-    label: 'Sunset & Coral',
-    description: 'Warm amber, coral, and rose tones.',
-  },
-  meadow: {
-    key: 'meadow',
-    label: 'Meadow & Lime',
-    description: 'Fresh emerald, mint, and citrus highlights.',
-  },
-  berry: {
-    key: 'berry',
-    label: 'Berry & Plum',
-    description: 'Rich violet, magenta, and soft lavender.',
-  },
-};
-
-export function getActiveThemeKey() {
-  try {
-    const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved && Object.prototype.hasOwnProperty.call(THEMES, saved)) {
-      return saved;
-    }
-  } catch {
-    // Ignore storage errors
-  }
-  return 'ocean';
-}
-
-export function setActiveThemeKey(key) {
-  const validKey = Object.prototype.hasOwnProperty.call(THEMES, key) ? key : 'ocean';
-  try {
-    localStorage.setItem(THEME_STORAGE_KEY, validKey);
-  } catch {
-    // Ignore storage errors
-  }
-  applyTheme(validKey);
-  return validKey;
-}
-
-export function applyTheme(key = getActiveThemeKey()) {
-  const validKey = Object.prototype.hasOwnProperty.call(THEMES, key) ? key : 'ocean';
-  document.documentElement.setAttribute('data-theme', validKey);
-  return validKey;
-}
-
-applyTheme();
-
 export const DATASETS = {
   countries: {
     key: 'countries',
@@ -63,9 +6,10 @@ export const DATASETS = {
     singular: 'country',
     plural: 'countries',
     jsonPath: './countries.json',
-    defaultFolder: './flags',
-    hasLanguage: true,
+    flagDir: './country-flags',
+    outlineDir: './country-outlines',
     hasStateSymbols: false,
+    hasLanguage: true,
   },
   states: {
     key: 'states',
@@ -73,75 +17,55 @@ export const DATASETS = {
     singular: 'state',
     plural: 'states',
     jsonPath: './states.json',
-    defaultFolder: './state-flags',
-    hasLanguage: false,
+    flagDir: './state-flags',
+    outlineDir: './state-outlines',
     hasStateSymbols: true,
+    hasLanguage: false,
   },
 };
 
+function normalizeItem(raw, dataset) {
+  const id = String(raw.id ?? '').trim().toLowerCase();
+  const name = String(raw.country ?? raw.state ?? raw.name ?? '').trim();
+
+  return {
+    ...raw,
+    id,
+    name,
+    capital: String(raw.capital ?? 'Unknown').trim(),
+    continent: String(raw.continent ?? '').trim(),
+    primaryLanguage: String(raw.primaryLanguage ?? raw.language ?? '').trim(),
+    stateFlower: String(raw.stateFlower ?? '').trim(),
+    stateBird: String(raw.stateBird ?? '').trim(),
+    flagSvg: String(raw.flagSvg ?? `${dataset.flagDir}/${id}.svg`)
+      .replace('./flags/', './country-flags/')
+      .trim(),
+    outlineSvg: String(raw.outlineSvg ?? `${dataset.outlineDir}/${id}.svg`).trim(),
+  };
+}
+
 export function getActiveDatasetKey() {
-  try {
-    const saved = localStorage.getItem(DATASET_STORAGE_KEY);
-    if (saved && Object.prototype.hasOwnProperty.call(DATASETS, saved)) {
-      return saved;
-    }
-  } catch {
-    // Ignore storage errors
+  const params = new URLSearchParams(window.location.search);
+  const requested = (params.get('dataset') || '').toLowerCase();
+  if (requested === 'states' || requested === 'state') {
+    return 'states';
   }
   return 'countries';
 }
 
-export function setActiveDatasetKey(key) {
-  const validKey = Object.prototype.hasOwnProperty.call(DATASETS, key) ? key : 'countries';
-  try {
-    localStorage.setItem(DATASET_STORAGE_KEY, validKey);
-  } catch {
-    // Ignore storage errors
+export async function loadActiveItems() {
+  const key = getActiveDatasetKey();
+  const dataset = DATASETS[key];
+  const res = await fetch(dataset.jsonPath, { cache: 'no-store' });
+  if (!res.ok) {
+    throw new Error(`HTTP ${res.status} loading ${dataset.jsonPath}`);
   }
-  return validKey;
-}
-
-export function getActiveDataset() {
-  return DATASETS[getActiveDatasetKey()];
-}
-
-export function normalizeItem(item, index = 0, dataset = getActiveDataset()) {
-  const id = String(item.id ?? item.code ?? index).trim();
-  const name = String(item.state ?? item.country ?? item.name ?? id).trim();
-  const capital = String(item.capital ?? 'Unknown').trim() || 'Unknown';
-  const rawLang = item.primaryLanguage ?? item.language ?? '';
-  const primaryLanguage = String(rawLang).trim();
-  const stateFlower = String(item.stateFlower ?? item.flower ?? '').trim();
-  const stateBird = String(item.stateBird ?? item.bird ?? '').trim();
-  const flagSvg = String(
-    item.flagSvg ?? `${dataset.defaultFolder}/${id.toLowerCase()}.svg`
-  ).trim();
-
-  return {
-    id,
-    name,
-    capital,
-    primaryLanguage,
-    stateFlower,
-    stateBird,
-    flagSvg,
-  };
-}
-
-export async function loadActiveItems(overrideKey = null) {
-  const dataset = overrideKey ? DATASETS[overrideKey] ?? DATASETS.countries : getActiveDataset();
-  const response = await fetch(`${dataset.jsonPath}?t=${Date.now()}`, {
-    cache: 'no-store',
-  });
-  if (!response.ok) {
-    throw new Error(`HTTP ${response.status} loading ${dataset.jsonPath}`);
-  }
-  const raw = await response.json();
-  if (!Array.isArray(raw)) {
-    throw new Error(`${dataset.jsonPath} must contain a JSON array`);
+  const data = await res.json();
+  if (!Array.isArray(data)) {
+    throw new Error(`${dataset.jsonPath} did not return an array`);
   }
   return {
     dataset,
-    items: raw.map((item, idx) => normalizeItem(item, idx, dataset)),
+    items: data.map((row) => normalizeItem(row, dataset)),
   };
 }

@@ -1,0 +1,4 @@
+add country outline to info about country
+same for state
+fix svg files in country-outlines to work in image viewers
+
