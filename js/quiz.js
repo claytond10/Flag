@@ -1,360 +1,227 @@
 // js/quiz.js
-import { DATASETS, loadActiveItems } from './data.js';
-import { renderContinentBanner } from './continents.js';
+import { loadActiveItems } from './data.js';
+import {
+  getAvailableContinents,
+  filterByContinent,
+  populateContinentSelect,
+} from './continent-filter.js';
 
-const QUESTIONS_PER_QUIZ = 10;
-const CHOICES_PER_QUESTION = 4;
-const STATE_ONLY_MODES = new Set(['flower', 'bird']);
+const continentSelect = document.getElementById('continent-filter');
+const continentBanner = document.getElementById('continent-banner');
+const datasetBadge = document.getElementById('dataset-badge');
+const promptImg = document.getElementById('quiz-flag-img');
+const promptTitle = document.getElementById('quiz-prompt');
+const optionsContainer = document.getElementById('quiz-options');
+const feedbackEl = document.getElementById('quiz-feedback');
+const scoreEl = document.getElementById('quiz-score');
+const streakEl = document.getElementById('quiz-streak');
+const nextBtn = document.getElementById('next-question-btn');
+const errorBox = document.getElementById('error-box');
 
-const state = {
-  dataset: DATASETS.countries,
-  allItems: [],
-  selectedContinent: 'all',
-  mode: 'name', // 'name' | 'capital' | 'flower' | 'bird'
-  questions: [],
-  currentIndex: 0,
-  score: 0,
-  streak: 0,
-  answered: false,
-  selectedChoice: null,
-  isCorrect: false,
-  error: null,
+let activeDataset = {
+  key: 'countries',
+  label: 'World Countries',
+  flagDir: './country-flags',
+  outlineDir: './country-outlines',
 };
+let allItems = [];
+let selectedContinent = 'all';
+let currentAnswer = null;
+let answered = false;
+let score = 0;
+let totalAsked = 0;
+let streak = 0;
+let bestStreak = 0;
 
-const els = {
-  continentBanner: document.getElementById('continent-banner'),
-  modeControls: document.getElementById('mode-controls'),
-  scoreStat: document.getElementById('score-stat'),
-  streakStat: document.getElementById('streak-stat'),
-  questionStat: document.getElementById('question-stat'),
-  newQuizBtn: document.getElementById('new-quiz-btn'),
-  errorBox: document.getElementById('error-box'),
-  questionCard: document.getElementById('question-card'),
-  flagImg: document.getElementById('quiz-flag-img'),
-  promptText: document.getElementById('prompt-text'),
-  choicesGrid: document.getElementById('choices-grid'),
-  feedbackBar: document.getElementById('feedback-bar'),
-  feedbackText: document.getElementById('feedback-text'),
-  nextBtn: document.getElementById('next-btn'),
-  summaryCard: document.getElementById('summary-card'),
-  summaryText: document.getElementById('summary-text'),
-  playAgainBtn: document.getElementById('play-again-btn'),
-};
+function showError(message) {
+  if (!errorBox) return;
+  errorBox.hidden = false;
+  errorBox.style.display = 'block';
+  errorBox.textContent = message;
+}
 
-function shuffle(items) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
+function clearError() {
+  if (!errorBox) return;
+  errorBox.hidden = true;
+  errorBox.style.display = 'none';
+  errorBox.textContent = '';
+}
+
+function shuffle(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+    [arr[i], arr[j]] = [arr[j], arr[i]];
   }
-  return copy;
+  return arr;
 }
 
-function getScopedItems() {
-  if (state.dataset.key === 'countries' && state.selectedContinent !== 'all') {
-    return state.allItems.filter((item) => item.continent === state.selectedContinent);
-  }
-  return state.allItems;
+function getItemName(item) {
+  return String(item?.name ?? item?.country ?? item?.state ?? item?.id ?? '').trim();
 }
 
-function isModeAllowed(mode, dataset = state.dataset) {
-  if (STATE_ONLY_MODES.has(mode)) {
-    return Boolean(dataset.hasStateSymbols);
-  }
-  return mode === 'name' || mode === 'capital';
+function getPool() {
+  const filtered = filterByContinent(allItems, selectedContinent, activeDataset?.key);
+  return filtered.length >= 4 ? filtered : allItems;
 }
 
-function getAnswerValue(item, mode = state.mode) {
-  switch (mode) {
-    case 'capital':
-      return item.capital;
-    case 'flower':
-      return item.stateFlower;
-    case 'bird':
-      return item.stateBird;
-    case 'name':
-    default:
-      return item.name;
+function updateScore() {
+  if (scoreEl) {
+    scoreEl.textContent = `Score: ${score} / ${totalAsked}`;
+  }
+  if (streakEl) {
+    streakEl.textContent = `Streak: ${streak} (Best: ${bestStreak})`;
   }
 }
 
-function getModeLabel(mode) {
-  switch (mode) {
-    case 'capital':
-      return 'capital';
-    case 'flower':
-      return 'state flower';
-    case 'bird':
-      return 'state bird';
-    case 'name':
-    default:
-      return state.dataset.singular;
-  }
+function setFeedback(text, isCorrect = null) {
+  if (!feedbackEl) return;
+  feedbackEl.textContent = text;
+  feedbackEl.classList.toggle('is-correct', isCorrect === true);
+  feedbackEl.classList.toggle('is-wrong', isCorrect === false);
 }
 
-function buildQuestions(pool, mode) {
-  const validPool = pool.filter((item) => {
-    const val = getAnswerValue(item, mode);
-    return Boolean(val && val.toLowerCase() !== 'unknown');
-  });
+function renderContinentControls() {
+  const showContinents = activeDataset?.key === 'countries';
+  const continents = getAvailableContinents(allItems);
 
-  const uniqueValues = new Set(validPool.map((item) => getAnswerValue(item, mode).toLowerCase()));
-  if (validPool.length < CHOICES_PER_QUESTION || uniqueValues.size < CHOICES_PER_QUESTION) {
-    return null;
-  }
-
-  const count = Math.min(QUESTIONS_PER_QUIZ, validPool.length);
-  const targets = shuffle(validPool).slice(0, count);
-
-  return targets.map((target) => {
-    const correctLabel = getAnswerValue(target, mode);
-    const seenLabels = new Set([correctLabel.toLowerCase()]);
-    const distractors = [];
-
-    for (const candidate of shuffle(validPool)) {
-      if (candidate.id === target.id) continue;
-      const val = getAnswerValue(candidate, mode);
-      const key = val.toLowerCase();
-      if (seenLabels.has(key)) continue;
-      seenLabels.add(key);
-      distractors.push(val);
-      if (distractors.length === CHOICES_PER_QUESTION - 1) break;
+  if (continentSelect) {
+    if (!showContinents || continents.length <= 1) {
+      continentSelect.hidden = true;
+    } else {
+      continentSelect.hidden = false;
+      populateContinentSelect(continentSelect, allItems, selectedContinent);
     }
-
-    const choices = shuffle([correctLabel, ...distractors]);
-
-    return {
-      target,
-      correctLabel,
-      choices,
-    };
-  });
-}
-
-function startQuiz() {
-  if (!isModeAllowed(state.mode)) {
-    state.mode = 'name';
   }
 
-  state.error = null;
-  state.currentIndex = 0;
-  state.score = 0;
-  state.streak = 0;
-  state.answered = false;
-  state.selectedChoice = null;
-  state.isCorrect = false;
-
-  const scopedItems = getScopedItems();
-  const built = buildQuestions(scopedItems, state.mode);
-  if (!built) {
-    const scopeText =
-      state.dataset.key === 'countries' && state.selectedContinent !== 'all'
-        ? `${state.selectedContinent} in ${state.dataset.jsonPath}`
-        : state.dataset.jsonPath;
-    state.error = `Need at least 4 distinct ${getModeLabel(state.mode)} answers in ${scopeText} to run this quiz mode.`;
-    state.questions = [];
-    render();
-    return;
-  }
-
-  state.questions = built;
-  render();
-}
-
-function handleAnswer(choiceLabel) {
-  if (state.answered) return;
-  const current = state.questions[state.currentIndex];
-  if (!current) return;
-
-  state.answered = true;
-  state.selectedChoice = choiceLabel;
-  state.isCorrect = choiceLabel === current.correctLabel;
-
-  if (state.isCorrect) {
-    state.score += 1;
-    state.streak += 1;
-  } else {
-    state.streak = 0;
-  }
-
-  render();
-}
-
-function advanceQuestion() {
-  if (!state.answered) return;
-  state.currentIndex += 1;
-  state.answered = false;
-  state.selectedChoice = null;
-  state.isCorrect = false;
-  render();
-}
-
-function updateContinentBanner() {
-  const isCountries = state.dataset.key === 'countries';
-  els.continentBanner.hidden = !isCountries;
-  if (!isCountries) return;
-
-  renderContinentBanner(els.continentBanner, state.selectedContinent, (nextKey) => {
-    state.selectedContinent = nextKey;
-    updateContinentBanner();
-    startQuiz();
-  });
-}
-
-function syncModeButtons() {
-  const showStateSymbols = Boolean(state.dataset.hasStateSymbols);
-
-  els.modeControls.querySelectorAll('button[data-mode]').forEach((btn) => {
-    const mode = btn.dataset.mode;
-    if (mode === 'name') {
-      btn.textContent = `Guess ${state.dataset.singular === 'state' ? 'State' : 'Country'}`;
-      btn.hidden = false;
-    } else if (mode === 'capital') {
-      btn.textContent = 'Guess Capital';
-      btn.hidden = false;
-    } else if (mode === 'flower') {
-      btn.textContent = 'Guess State Flower';
-      btn.hidden = !showStateSymbols;
-    } else if (mode === 'bird') {
-      btn.textContent = 'Guess State Bird';
-      btn.hidden = !showStateSymbols;
-    }
-
-    btn.classList.toggle('active', mode === state.mode);
-  });
-}
-
-function getPromptText(target, mode) {
-  switch (mode) {
-    case 'capital':
-      return `Which city is the capital of ${target.name}?`;
-    case 'flower':
-      return `Which flower is the state flower of ${target.name}?`;
-    case 'bird':
-      return `Which bird is the state bird of ${target.name}?`;
-    case 'name':
-    default:
-      return `Which ${state.dataset.singular} does this flag belong to?`;
-  }
-}
-
-function formatFeedbackDetails(target) {
-  const parts = [`Capital: ${target.capital}`];
-  if (state.dataset.hasLanguage && target.primaryLanguage) {
-    parts.push(`Language: ${target.primaryLanguage}`);
-  }
-  if (state.dataset.hasStateSymbols) {
-    if (target.stateFlower) parts.push(`Flower: ${target.stateFlower}`);
-    if (target.stateBird) parts.push(`Bird: ${target.stateBird}`);
-  }
-  return parts.join(', ');
-}
-
-function render() {
-  const total = state.questions.length;
-  const isFinished = total > 0 && state.currentIndex >= total;
-  const displayQuestionNum = total === 0 ? 0 : Math.min(state.currentIndex + 1, total);
-
-  els.scoreStat.textContent = `Score: ${state.score}`;
-  els.streakStat.textContent = `Streak: ${state.streak}`;
-  els.questionStat.textContent = `Question: ${displayQuestionNum} / ${total}`;
-  syncModeButtons();
-
-  if (state.error) {
-    els.errorBox.textContent = state.error;
-    els.errorBox.hidden = false;
-    els.questionCard.hidden = true;
-    els.summaryCard.hidden = true;
-    return;
-  }
-
-  els.errorBox.textContent = '';
-  els.errorBox.hidden = true;
-
-  if (total === 0) {
-    els.questionCard.hidden = true;
-    els.summaryCard.hidden = true;
-    return;
-  }
-
-  if (isFinished) {
-    els.questionCard.hidden = true;
-    els.summaryCard.hidden = false;
-    const scopeLabel =
-      state.dataset.key === 'countries' && state.selectedContinent !== 'all'
-        ? `${state.dataset.label} — ${state.selectedContinent}`
-        : state.dataset.label;
-    els.summaryText.textContent = `You scored ${state.score} out of ${total} (${scopeLabel}).`;
-    return;
-  }
-
-  els.summaryCard.hidden = true;
-  els.questionCard.hidden = false;
-
-  const current = state.questions[state.currentIndex];
-  els.flagImg.src = current.target.flagSvg;
-  els.flagImg.alt = `${current.target.name} flag`;
-  els.promptText.textContent = getPromptText(current.target, state.mode);
-
-  els.choicesGrid.replaceChildren();
-  for (const choice of current.choices) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'choice-btn';
-    btn.textContent = choice;
-    btn.disabled = state.answered;
-
-    if (state.answered) {
-      if (choice === current.correctLabel) {
-        btn.classList.add('correct');
-      } else if (choice === state.selectedChoice) {
-        btn.classList.add('wrong');
+  if (continentBanner) {
+    if (!showContinents || continents.length <= 1) {
+      continentBanner.hidden = true;
+      continentBanner.innerHTML = '';
+    } else {
+      continentBanner.hidden = false;
+      continentBanner.innerHTML = '';
+      for (const continent of continents) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'continent-btn';
+        btn.dataset.continent = continent;
+        btn.textContent = continent === 'all' ? 'All Continents' : continent;
+        const isActive = continent.toLowerCase() === selectedContinent.toLowerCase();
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+        continentBanner.appendChild(btn);
       }
     }
-
-    btn.addEventListener('click', () => handleAnswer(choice));
-    els.choicesGrid.append(btn);
-  }
-
-  if (state.answered) {
-    els.feedbackBar.hidden = false;
-    const details = formatFeedbackDetails(current.target);
-    if (state.isCorrect) {
-      els.feedbackText.textContent = `Correct! ${current.target.name} — ${details}.`;
-    } else {
-      els.feedbackText.textContent = `Not quite: ${current.target.name} — ${details}.`;
-    }
-    els.nextBtn.textContent =
-      state.currentIndex + 1 >= total ? 'See Summary' : 'Next Flag';
-  } else {
-    els.feedbackBar.hidden = true;
-    els.feedbackText.textContent = '';
   }
 }
 
-els.modeControls.addEventListener('click', (event) => {
-  const btn = event.target.closest('button[data-mode]');
-  if (!btn) return;
-  const nextMode = btn.dataset.mode;
-  if (!isModeAllowed(nextMode)) return;
-  state.mode = nextMode;
-  startQuiz();
-});
+function handleChoiceClick(chosenItem, btn) {
+  if (answered || !currentAnswer) return;
+  answered = true;
+  totalAsked += 1;
 
-els.newQuizBtn.addEventListener('click', startQuiz);
-els.nextBtn.addEventListener('click', advanceQuestion);
-els.playAgainBtn.addEventListener('click', startQuiz);
+  const isRight = chosenItem.id === currentAnswer.id;
+  if (isRight) {
+    score += 1;
+    streak += 1;
+    if (streak > bestStreak) {
+      bestStreak = streak;
+    }
+    btn.classList.add('is-correct');
+    setFeedback(`Correct — that is ${getItemName(currentAnswer)}.`, true);
+  } else {
+    streak = 0;
+    btn.classList.add('is-wrong');
+    optionsContainer?.querySelectorAll('.quiz-option-btn').forEach((el) => {
+      if (el.dataset.id === currentAnswer.id) {
+        el.classList.add('is-correct');
+      }
+    });
+    setFeedback(`Not quite — that flag belongs to ${getItemName(currentAnswer)}.`, false);
+  }
 
-loadActiveItems()
-  .then(({ dataset, items }) => {
-    state.dataset = dataset;
-    state.allItems = items;
-    state.selectedContinent = 'all';
-    document.title = `Flag Quiz — ${dataset.label}`;
-    updateContinentBanner();
-    startQuiz();
-  })
-  .catch((err) => {
-    state.error = `Could not load ${state.dataset.jsonPath} (${err.message}). Make sure you opened http://localhost:8000/.`;
-    render();
+  optionsContainer?.querySelectorAll('.quiz-option-btn').forEach((el) => {
+    el.disabled = true;
   });
+
+  updateScore();
+}
+
+function nextQuestion() {
+  const pool = getPool();
+  if (pool.length === 0) return;
+
+  answered = false;
+  setFeedback('');
+
+  const shuffled = shuffle(pool);
+  currentAnswer = shuffled[0];
+  const choices = shuffle(shuffled.slice(0, Math.min(4, shuffled.length)));
+
+  if (promptTitle) {
+    promptTitle.textContent = `Which ${activeDataset.singular || 'place'} does this flag belong to?`;
+  }
+
+  if (promptImg) {
+    promptImg.src = currentAnswer.flagSvg;
+    promptImg.alt = `${getItemName(currentAnswer)} flag`;
+  }
+
+  if (optionsContainer) {
+    optionsContainer.innerHTML = '';
+    for (const choice of choices) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-option-btn';
+      btn.dataset.id = choice.id;
+      btn.textContent = getItemName(choice);
+      btn.addEventListener('click', () => handleChoiceClick(choice, btn));
+      optionsContainer.appendChild(btn);
+    }
+  }
+}
+
+function bindEvents() {
+  continentSelect?.addEventListener('change', () => {
+    selectedContinent = continentSelect.value || 'all';
+    renderContinentControls();
+    nextQuestion();
+  });
+
+  continentBanner?.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-continent]');
+    if (!btn) return;
+    selectedContinent = btn.dataset.continent || 'all';
+    renderContinentControls();
+    nextQuestion();
+  });
+
+  nextBtn?.addEventListener('click', () => {
+    nextQuestion();
+  });
+}
+
+async function init() {
+  clearError();
+  bindEvents();
+  updateScore();
+
+  try {
+    const loaded = await loadActiveItems();
+    if (loaded?.dataset) activeDataset = loaded.dataset;
+    allItems = Array.isArray(loaded?.items) ? loaded.items : Array.isArray(loaded) ? loaded : [];
+    selectedContinent = 'all';
+
+    if (datasetBadge && activeDataset?.label) {
+      datasetBadge.textContent = activeDataset.label;
+    }
+
+    renderContinentControls();
+    nextQuestion();
+  } catch (err) {
+    showError(`Could not load quiz items: ${err?.message || err}`);
+  }
+}
+
+init();

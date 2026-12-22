@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="./css/match.css" />
 </head>
 <body>
-  <main class="game-shell">
+  <main class="page-shell">
     <header class="site-header">
       <h1>Flag Match</h1>
       <nav class="site-nav" aria-label="Primary">
@@ -17,88 +17,58 @@
         <a href="./viewer.html">Flag Viewer</a>
         <a href="./quiz.html">Flag Quiz</a>
       </nav>
-      <section id="continent-banner" class="continent-banner" role="group" aria-label="Filter by continent" hidden>
-        
-      </section>
     </header>
 
-    <section class="toolbar" aria-label="Game controls">
-      <div id="grid-controls" class="grid-controls" role="group" aria-label="Grid size">
-        <button type="button" data-size="4" class="active">4 × 4 (8 pairs)</button>
-        <button type="button" data-size="6">6 × 6 (18 pairs)</button>
-        <button type="button" data-size="8">8 × 8 (32 pairs)</button>
-        <button type="button" data-size="10">10 × 10 (50 pairs)</button>
+    <section class="match-toolbar" aria-label="Game controls">
+      <div class="mode-selector" role="group" aria-label="Matching mode">
+        <span class="toolbar-label">Mode:</span>
+        <button type="button" class="mode-btn active" data-mode="outline-to-flag" aria-pressed="true">
+          Outline → Flag
+        </button>
+        <button type="button" class="mode-btn" data-mode="flag-to-flag" aria-pressed="false">
+          Flag → Flag
+        </button>
       </div>
 
-      <div id="pair-mode-controls" class="grid-controls" role="group" aria-label="Match mode">
-        <button type="button" data-pair-mode="flag" class="active">Flag ↔ Flag</button>
-        <button type="button" data-pair-mode="outline">Flag ↔ Outline</button>
+      <div class="row-selector" role="group" aria-label="Board size">
+        <span id="size-label" class="toolbar-label">Rows:</span>
+        <button type="button" class="row-btn active" data-size="4" aria-pressed="true">4</button>
+        <button type="button" class="row-btn" data-size="6" aria-pressed="false">6</button>
+        <button type="button" class="row-btn" data-size="8" aria-pressed="false">8</button>
+        <button type="button" class="row-btn" data-size="10" aria-pressed="false">10</button>
       </div>
 
-      <div class="stats">
-        <span id="moves-stat">Moves: 0</span>
-        <span id="pairs-stat">Pairs: 0 / 8</span>
-        <button type="button" id="restart-btn">New Round</button>
+      <div class="match-stats">
+        <span id="dataset-badge" class="dataset-badge">World Countries</span>
+        <span id="progress-label" class="progress-label">0 / 4 matched</span>
+        <button type="button" id="new-round-btn">New Round</button>
       </div>
     </section>
 
-    <section class="back-picker-panel" aria-label="Card back selector">
-      <h2 class="back-picker-heading">Card Back</h2>
-      <div id="card-back-thumbs" class="back-thumbs" role="radiogroup" aria-label="Select a card back design">
-        <button type="button" class="back-thumb active" data-back="./cards/back-01.svg" aria-pressed="true" title="Back 01">
-          <img src="./cards/back-01.svg" alt="Card back 01" />
-          <span>01</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-02.svg" aria-pressed="false" title="Back 02">
-          <img src="./cards/back-02.svg" alt="Card back 02" />
-          <span>02</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-03.svg" aria-pressed="false" title="Back 03">
-          <img src="./cards/back-03.svg" alt="Card back 03" />
-          <span>03</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-04.svg" aria-pressed="false" title="Back 04">
-          <img src="./cards/back-04.svg" alt="Card back 04" />
-          <span>04</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-05.svg" aria-pressed="false" title="Back 05">
-          <img src="./cards/back-05.svg" alt="Card back 05" />
-          <span>05</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-06.svg" aria-pressed="false" title="Back 06">
-          <img src="./cards/back-06.svg" alt="Card back 06" />
-          <span>06</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-07.svg" aria-pressed="false" title="Back 07">
-          <img src="./cards/back-07.svg" alt="Card back 07" />
-          <span>07</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-08.svg" aria-pressed="false" title="Back 08">
-          <img src="./cards/back-08.svg" alt="Card back 08" />
-          <span>08</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-09.svg" aria-pressed="false" title="Back 09">
-          <img src="./cards/back-09.svg" alt="Card back 09" />
-          <span>09</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-10.svg" aria-pressed="false" title="Back 10">
-          <img src="./cards/back-10.svg" alt="Card back 10" />
-          <span>10</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-11.svg" aria-pressed="false" title="Back 11">
-          <img src="./cards/back-11.svg" alt="Card back 11" />
-          <span>11</span>
-        </button>
-        <button type="button" class="back-thumb" data-back="./cards/back-12.svg" aria-pressed="false" title="Back 12">
-          <img src="./cards/back-12.svg" alt="Card back 12" />
-          <span>12</span>
-        </button>
-      </div>
+    <section id="back-selector" class="back-selector" aria-label="Card back selector">
+      <span class="toolbar-label">Card Back:</span>
+      <div id="back-options" class="back-options" role="group" aria-label="Choose a card back"></div>
     </section>
+
+    <section id="continent-banner" class="continent-banner" role="group" aria-label="Filter by continent" hidden></section>
+
+    <p id="match-status" class="match-status" aria-live="polite">
+      Pick an outline on the left, then click its matching flag on the right.
+    </p>
 
     <p id="error-box" class="error" hidden></p>
 
-    <section id="board" class="board" style="--cols: 4;" aria-label="Flag matching grid"></section>
+    <section class="match-board mode-outline-to-flag" data-size="4" aria-label="Match pairs">
+      <div class="match-column">
+        <h2 id="left-heading" class="column-heading">Outlines</h2>
+        <div id="left-column" class="card-stack"></div>
+      </div>
+
+      <div class="match-column">
+        <h2 id="right-heading" class="column-heading">Flags</h2>
+        <div id="right-column" class="card-stack"></div>
+      </div>
+    </section>
   </main>
 
   <script type="module" src="./js/match.js"></script>

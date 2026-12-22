@@ -1,17 +1,42 @@
 // js/viewer.js
 import { loadActiveItems } from './data.js';
+import {
+  getAvailableContinents,
+  filterByContinent,
+  populateContinentSelect,
+} from './continent-filter.js';
 
+const gridEl = document.getElementById('viewer-grid') || document.querySelector('.viewer-grid');
+const continentSelect = document.getElementById('continent-filter');
 const continentBanner = document.getElementById('continent-banner');
-const detailPanel = document.getElementById('detail-panel');
-const countLabel = document.getElementById('count-label');
 const searchInput = document.getElementById('search-input');
+const datasetBadge = document.getElementById('dataset-badge');
+const countLabel = document.getElementById('viewer-count');
 const errorBox = document.getElementById('error-box');
-const flagGrid = document.getElementById('flag-grid');
 
-let activeDataset = null;
+let activeDataset = {
+  key: 'countries',
+  label: 'World Countries',
+  flagDir: './country-flags',
+  outlineDir: './country-outlines',
+};
 let allItems = [];
 let selectedContinent = 'all';
-let selectedItemId = null;
+let searchQuery = '';
+
+function showError(message) {
+  if (!errorBox) return;
+  errorBox.hidden = false;
+  errorBox.style.display = 'block';
+  errorBox.textContent = message;
+}
+
+function clearError() {
+  if (!errorBox) return;
+  errorBox.hidden = true;
+  errorBox.style.display = 'none';
+  errorBox.textContent = '';
+}
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -22,171 +47,128 @@ function escapeHtml(value) {
     .replaceAll("'", '&#39;');
 }
 
-function getAvailableContinents(items) {
-  const seen = new Set();
-  for (const item of items) {
-    const continent = String(item.continent ?? '').trim();
-    if (continent) seen.add(continent);
-  }
-  return ['all', ...Array.from(seen).sort((a, b) => a.localeCompare(b))];
-}
-
 function getFilteredItems() {
-  const query = String(searchInput?.value ?? '').trim().toLowerCase();
-  const continentTarget = selectedContinent.toLowerCase();
+  const byContinent = filterByContinent(allItems, selectedContinent, activeDataset?.key);
+  const q = searchQuery.trim().toLowerCase();
+  if (!q) return byContinent;
 
-  return allItems.filter((item) => {
-    if (activeDataset?.key === 'countries' && continentTarget !== 'all') {
-      const itemContinent = String(item.continent ?? '').trim().toLowerCase();
-      if (itemContinent !== continentTarget) return false;
-    }
-
-    if (!query) return true;
-
-    const haystack = [
-      item.name,
-      item.capital,
-      item.continent,
-      item.primaryLanguage,
-      item.stateFlower,
-      item.stateBird,
-    ]
-      .join(' ')
-      .toLowerCase();
-
-    return haystack.includes(query);
+  return byContinent.filter((item) => {
+    const name = String(item.name ?? item.country ?? item.state ?? '').toLowerCase();
+    const capital = String(item.capital ?? '').toLowerCase();
+    const continent = String(item.continent ?? '').toLowerCase();
+    return name.includes(q) || capital.includes(q) || continent.includes(q);
   });
 }
 
-function renderContinentBanner() {
-  if (!continentBanner) return;
-
-  if (activeDataset?.key !== 'countries') {
-    continentBanner.hidden = true;
-    continentBanner.innerHTML = '';
-    return;
-  }
-
+function renderContinentControls() {
+  const showContinents = activeDataset?.key === 'countries';
   const continents = getAvailableContinents(allItems);
-  continentBanner.hidden = continents.length <= 1;
-  continentBanner.innerHTML = '';
 
-  for (const continent of continents) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'continent-btn';
-    btn.dataset.continent = continent;
-    btn.textContent = continent === 'all' ? 'All Continents' : continent;
+  if (continentSelect) {
+    if (!showContinents || continents.length <= 1) {
+      continentSelect.hidden = true;
+    } else {
+      continentSelect.hidden = false;
+      populateContinentSelect(continentSelect, allItems, selectedContinent);
+    }
+  }
 
-    const isActive = continent.toLowerCase() === selectedContinent.toLowerCase();
-    btn.classList.toggle('active', isActive);
-    btn.setAttribute('aria-pressed', String(isActive));
-
-    continentBanner.appendChild(btn);
+  if (continentBanner) {
+    if (!showContinents || continents.length <= 1) {
+      continentBanner.hidden = true;
+      continentBanner.innerHTML = '';
+    } else {
+      continentBanner.hidden = false;
+      continentBanner.innerHTML = '';
+      for (const continent of continents) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'continent-btn';
+        btn.dataset.continent = continent;
+        btn.textContent = continent === 'all' ? 'All Continents' : continent;
+        const isActive = continent.toLowerCase() === selectedContinent.toLowerCase();
+        btn.classList.toggle('active', isActive);
+        btn.setAttribute('aria-pressed', String(isActive));
+        continentBanner.appendChild(btn);
+      }
+    }
   }
 }
 
-function renderDetailPanel(item) {
-  if (!detailPanel) return;
+function renderCards() {
+  if (!gridEl) return;
+  const items = getFilteredItems();
+  gridEl.innerHTML = '';
 
-  if (!item) {
-    detailPanel.innerHTML =
-      '<p class="detail-placeholder">Click any flag card below to view its capital and details.</p>';
+  if (countLabel) {
+    countLabel.textContent = `${items.length} ${items.length === 1 ? activeDataset.singular : activeDataset.plural}`;
+  }
+
+  if (items.length === 0) {
+    gridEl.innerHTML = '<p class="empty-state">No matching entries found.</p>';
     return;
   }
 
-  const extraRow = activeDataset?.hasStateSymbols
-    ? `
-      <p><strong>State Flower:</strong> ${escapeHtml(item.stateFlower || 'Unknown')}</p>
-      <p><strong>State Bird:</strong> ${escapeHtml(item.stateBird || 'Unknown')}</p>
-    `
-    : `
-      <p><strong>Continent:</strong> ${escapeHtml(item.continent || 'Unknown')}</p>
-      <p><strong>Language:</strong> ${escapeHtml(item.primaryLanguage || 'Unknown')}</p>
-    `;
-
-  detailPanel.innerHTML = `
-    <div class="detail-card">
-      <div class="detail-media">
-        <img src="${escapeHtml(item.flagSvg)}" alt="Flag of ${escapeHtml(item.name)}" />
-        <img src="${escapeHtml(item.outlineSvg)}" alt="Outline of ${escapeHtml(item.name)}" />
-      </div>
-      <div class="detail-meta">
-        <h2>${escapeHtml(item.name)}</h2>
-        <p><strong>Capital:</strong> ${escapeHtml(item.capital || 'Unknown')}</p>
-        ${extraRow}
-      </div>
-    </div>
-  `;
-}
-
-function renderGrid() {
-  if (!flagGrid || !countLabel) return;
-
-  const filtered = getFilteredItems();
-  const unit = filtered.length === 1 ? activeDataset.singular : activeDataset.plural;
-  countLabel.textContent = `${filtered.length} ${unit}`;
-
-  flagGrid.innerHTML = '';
-
-  for (const item of filtered) {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'flag-card';
-    card.dataset.itemId = item.id;
-    card.classList.toggle('is-selected', item.id === selectedItemId);
-
+  for (const item of items) {
+    const label = item.name || item.country || item.state || item.id;
+    const card = document.createElement('article');
+    card.className = 'viewer-card';
     card.innerHTML = `
-      <img src="${escapeHtml(item.flagSvg)}" alt="Flag of ${escapeHtml(item.name)}" loading="lazy" />
-      <span class="flag-card-name">${escapeHtml(item.name)}</span>
+      <img
+        src="${escapeHtml(item.flagSvg)}"
+        alt="${escapeHtml(label)} flag"
+        loading="lazy"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'flag-fallback', textContent: '${escapeHtml(label)}' }))"
+      />
+      <div class="viewer-card-body">
+        <h2 class="viewer-card-title">${escapeHtml(label)}</h2>
+        ${item.capital ? `<p class="viewer-card-meta">Capital: ${escapeHtml(item.capital)}</p>` : ''}
+        ${item.continent ? `<p class="viewer-card-meta">${escapeHtml(item.continent)}</p>` : ''}
+      </div>
     `;
-
-    card.addEventListener('click', () => {
-      selectedItemId = item.id;
-      flagGrid.querySelectorAll('.flag-card').forEach((el) => {
-        el.classList.toggle('is-selected', el.dataset.itemId === selectedItemId);
-      });
-      renderDetailPanel(item);
-    });
-
-    flagGrid.appendChild(card);
+    gridEl.appendChild(card);
   }
 }
 
 function bindEvents() {
+  continentSelect?.addEventListener('change', () => {
+    selectedContinent = continentSelect.value || 'all';
+    renderContinentControls();
+    renderCards();
+  });
+
   continentBanner?.addEventListener('click', (event) => {
-    const btn = event.target.closest('button[data-continent]');
+    const btn = event.target.closest('[data-continent]');
     if (!btn) return;
     selectedContinent = btn.dataset.continent || 'all';
-    selectedItemId = null;
-    renderContinentBanner();
-    renderDetailPanel(null);
-    renderGrid();
+    renderContinentControls();
+    renderCards();
   });
 
   searchInput?.addEventListener('input', () => {
-    renderGrid();
+    searchQuery = searchInput.value || '';
+    renderCards();
   });
 }
 
 async function init() {
+  clearError();
   bindEvents();
 
   try {
-    const { dataset, items } = await loadActiveItems();
-    activeDataset = dataset;
-    allItems = items;
+    const loaded = await loadActiveItems();
+    if (loaded?.dataset) activeDataset = loaded.dataset;
+    allItems = Array.isArray(loaded?.items) ? loaded.items : Array.isArray(loaded) ? loaded : [];
     selectedContinent = 'all';
 
-    if (errorBox) errorBox.hidden = true;
-    renderContinentBanner();
-    renderDetailPanel(null);
-    renderGrid();
-  } catch (err) {
-    if (errorBox) {
-      errorBox.hidden = false;
-      errorBox.textContent = `Could not load data: ${err.message}`;
+    if (datasetBadge && activeDataset?.label) {
+      datasetBadge.textContent = activeDataset.label;
     }
+
+    renderContinentControls();
+    renderCards();
+  } catch (err) {
+    showError(`Could not load viewer items: ${err?.message || err}`);
   }
 }
 

@@ -1,296 +1,626 @@
 // js/match.js
-import { DATASETS, loadActiveItems } from './data.js';
-import { renderContinentBanner } from './continents.js';
+import { loadActiveItems } from './data.js';
+import { getAvailableContinents, filterByContinent } from './continent-filter.js';
 
-const ALLOWED_SIZES = new Set([4, 6, 8, 10]);
-const ALLOWED_PAIR_MODES = new Set(['flag', 'outline']);
-const CARD_BACKS = Array.from({ length: 12 }, (_, idx) => {
-  const num = String(idx + 1).padStart(2, '0');
-  return `./cards/back-${num}.svg`;
-});
+const CARD_BACKS = Array.from(
+  { length: 12 },
+  (_, i) => {
+    const num = String(i + 1).padStart(2, '0');
+    return {
+      id: `back-${num}`,
+      label: `Back ${num}`,
+      src: `./cards/back-${num}.svg`,
+    };
+  }
+);
 
-const state = {
-  dataset: DATASETS.countries,
-  allItems: [],
-  selectedContinent: 'all',
-  gridSize: 4,
-  pairMode: 'flag', // 'flag' | 'outline'
-  cardBack: CARD_BACKS[0],
-  tiles: [],
-  selectedUids: [],
-  moves: 0,
-  isChecking: false,
-  error: null,
+const CONTINENT_OUTLINE_DIR = './continent-outlines';
+
+const matchBoard = document.querySelector('.match-board');
+const leftColumn = document.getElementById('left-column');
+const rightColumn = document.getElementById('right-column');
+const leftHeading = document.getElementById('left-heading');
+const rightHeading = document.getElementById('right-heading');
+const sizeLabel = document.getElementById('size-label');
+const backOptionsEl = document.getElementById('back-options');
+const continentBanner = document.getElementById('continent-banner');
+const progressLabel = document.getElementById('progress-label');
+const statusEl = document.getElementById('match-status');
+const datasetBadge = document.getElementById('dataset-badge');
+const errorBox = document.getElementById('error-box');
+const newRoundBtn = document.getElementById('new-round-btn');
+const sizeButtons = Array.from(document.querySelectorAll('.row-btn[data-size]'));
+const modeButtons = Array.from(document.querySelectorAll('.mode-btn[data-mode]'));
+
+let activeDataset = {
+  key: 'countries',
+  label: 'World Countries',
+  flagDir: './country-flags',
+  outlineDir: './country-outlines',
 };
+let allItems = [];
+let gameMode = 'outline-to-flag'; // 'outline-to-flag' | 'flag-to-flag'
+let selectedContinent = 'all';
+let boardSize = 4; // 4, 6, 8, or 10 -> rows in outline-to-flag, NxN grid in flag-to-flag
+let roundItems = [];
+let totalPairsInRound = 0;
+let matchedIds = new Set();
 
-const els = {
-  continentBanner: document.getElementById('continent-banner'),
-  gridControls: document.getElementById('grid-controls'),
-  pairModeControls: document.getElementById('pair-mode-controls'),
-  cardBackThumbs: document.getElementById('card-back-thumbs'),
-  movesStat: document.getElementById('moves-stat'),
-  pairsStat: document.getElementById('pairs-stat'),
-  restartBtn: document.getElementById('restart-btn'),
-  errorBox: document.getElementById('error-box'),
-  board: document.getElementById('board'),
-};
+// Two-column mode state
+let selectedLeftId = null;
+let selectedRightId = null;
 
-function shuffle(items) {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
+// Flag-to-flag NxN grid state
+let gridTiles = [];
+let firstFlippedKey = null;
+let selectedBack = CARD_BACKS[0];
+let isLocked = false;
+
+function showError(message) {
+  if (!errorBox) return;
+  errorBox.hidden = false;
+  errorBox.style.display = 'block';
+  errorBox.textContent = message;
+}
+
+function clearError() {
+  if (!errorBox) return;
+  errorBox.hidden = true;
+  errorBox.style.display = 'none';
+  errorBox.textContent = '';
+}
+
+function shuffle(list) {
+  const arr = [...list];
+  for (let i = arr.length - 1; i > 0; i -= 1) {
     const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
+    [arr[i], arr[j]] = [arr[j], arr[i]];
   }
-  return copy;
+  return arr;
 }
 
-function getScopedItems() {
-  if (state.dataset.key === 'countries' && state.selectedContinent !== 'all') {
-    return state.allItems.filter((item) => item.continent === state.selectedContinent);
-  }
-  return state.allItems;
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
 }
 
-function buildRound(size = state.gridSize, pairMode = state.pairMode) {
-  if (!ALLOWED_SIZES.has(size)) {
-    state.error = 'Grid size must be 4, 6, 8, or 10.';
-    state.tiles = [];
-    render();
-    return;
-  }
-
-  state.gridSize = size;
-  state.pairMode = ALLOWED_PAIR_MODES.has(pairMode) ? pairMode : 'flag';
-  state.error = null;
-  state.selectedUids = [];
-  state.moves = 0;
-  state.isChecking = false;
-  state.tiles = [];
-
-  const pool = getScopedItems();
-  const pairCount = (size * size) / 2;
-
-  if (pool.length < pairCount) {
-    const scopeLabel =
-      state.dataset.key === 'countries' && state.selectedContinent !== 'all'
-        ? `${state.selectedContinent} (${pool.length} ${state.dataset.plural} available)`
-        : `${state.dataset.jsonPath}`;
-    state.error = `Need at least ${pairCount} ${state.dataset.plural} in ${scopeLabel} for a ${size}×${size} grid. Try a smaller grid or "All".`;
-    state.tiles = [];
-    render();
-    return;
-  }
-
-  const picked = shuffle(pool).slice(0, pairCount);
-  const isOutlineMatch = state.pairMode === 'outline';
-
-  const pairedTiles = picked.flatMap((item, pairIndex) => {
-    const firstKind = 'flag';
-    const secondKind = isOutlineMatch ? 'outline' : 'flag';
-
-    return [
-      {
-        uid: `${pairIndex}-0-${item.id}`,
-        itemId: item.id,
-        itemName: item.name,
-        kind: firstKind,
-        svgUrl: item.flagSvg,
-        flipped: false,
-        matched: false,
-      },
-      {
-        uid: `${pairIndex}-1-${item.id}`,
-        itemId: item.id,
-        itemName: item.name,
-        kind: secondKind,
-        svgUrl: secondKind === 'outline' ? item.outlineSvg : item.flagSvg,
-        flipped: false,
-        matched: false,
-      },
-    ];
-  });
-
-  state.tiles = shuffle(pairedTiles);
-  render();
+function toLowerSlug(value) {
+  return String(value ?? '')
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
 }
 
-async function initGame() {
-  state.error = null;
-  state.tiles = [];
-  render();
-
-  let loaded;
-  try {
-    loaded = await loadActiveItems();
-  } catch (err) {
-    state.error = `Could not load ${state.dataset.jsonPath} (${err.message}). Make sure you opened http://localhost:8000/.`;
-    state.tiles = [];
-    render();
-    return;
-  }
-
-  state.dataset = loaded.dataset;
-  state.allItems = loaded.items;
-  state.selectedContinent = 'all';
-  document.title = `Flag Match — ${state.dataset.label}`;
-  updateContinentBanner();
-  buildRound(state.gridSize, state.pairMode);
+function getContinentOutlinePaths(continent) {
+  const slug = toLowerSlug(continent);
+  const compact = slug.replace(/-/g, '');
+  const primary = slug ? `${CONTINENT_OUTLINE_DIR}/${slug}.svg` : '';
+  const fallback = compact && compact !== slug ? `${CONTINENT_OUTLINE_DIR}/${compact}.svg` : '';
+  return { primary, fallback };
 }
 
-function selectTile(uid) {
-  if (state.isChecking) return;
+function normalizeRow(raw) {
+  const id = String(raw?.id ?? '').trim().toLowerCase();
+  const name = String(raw?.name ?? raw?.country ?? raw?.state ?? id).trim();
+  const flagDir = activeDataset?.flagDir || './country-flags';
+  const outlineDir = activeDataset?.outlineDir || './country-outlines';
 
-  const tile = state.tiles.find((t) => t.uid === uid);
-  if (!tile || tile.flipped || tile.matched) return;
-
-  tile.flipped = true;
-  state.selectedUids.push(uid);
-
-  if (state.selectedUids.length === 2) {
-    state.moves += 1;
-    evaluatePair(state.selectedUids[0], state.selectedUids[1]);
-  }
-
-  render();
+  return {
+    ...raw,
+    id,
+    name,
+    continent: String(raw?.continent ?? '').trim(),
+    flagSvg: String(raw?.flagSvg || `${flagDir}/${id}.svg`).trim(),
+    outlineSvg: String(raw?.outlineSvg || `${outlineDir}/${id}.svg`).trim(),
+  };
 }
 
-function evaluatePair(firstUid, secondUid) {
-  const first = state.tiles.find((t) => t.uid === firstUid);
-  const second = state.tiles.find((t) => t.uid === secondUid);
-  if (!first || !second) return;
-
-  if (first.itemId === second.itemId) {
-    first.matched = true;
-    second.matched = true;
-    state.selectedUids = [];
-    return;
-  }
-
-  state.isChecking = true;
-  setTimeout(() => {
-    first.flipped = false;
-    second.flipped = false;
-    state.selectedUids = [];
-    state.isChecking = false;
-    render();
-  }, 750);
+function getPoolItems() {
+  return filterByContinent(allItems, selectedContinent, activeDataset?.key);
 }
 
-function updateContinentBanner() {
-  const isCountries = state.dataset.key === 'countries';
-  els.continentBanner.hidden = !isCountries;
-  if (!isCountries) return;
+function renderBackSelector() {
+  if (!backOptionsEl) return;
+  backOptionsEl.innerHTML = '';
 
-  renderContinentBanner(els.continentBanner, state.selectedContinent, (nextKey) => {
-    state.selectedContinent = nextKey;
-    updateContinentBanner();
-    buildRound(state.gridSize, state.pairMode);
-  });
-}
-
-function renderBackPickerState() {
-  els.cardBackThumbs.querySelectorAll('button[data-back]').forEach((btn) => {
-    const isSelected = btn.dataset.back === state.cardBack;
-    btn.classList.toggle('active', isSelected);
-    btn.setAttribute('aria-pressed', String(isSelected));
-  });
-}
-
-function renderPairModeState() {
-  els.pairModeControls.querySelectorAll('button[data-pair-mode]').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.pairMode === state.pairMode);
-  });
-}
-
-function render() {
-  const totalPairs = (state.gridSize * state.gridSize) / 2;
-  const matchedPairs = state.tiles.filter((t) => t.matched).length / 2;
-
-  els.movesStat.textContent = `Moves: ${state.moves}`;
-  els.pairsStat.textContent = `Pairs: ${matchedPairs} / ${totalPairs}`;
-  els.board.style.setProperty('--cols', String(state.gridSize));
-  renderBackPickerState();
-  renderPairModeState();
-
-  if (state.error) {
-    els.errorBox.textContent = state.error;
-    els.errorBox.hidden = false;
-  } else {
-    els.errorBox.textContent = '';
-    els.errorBox.hidden = true;
-  }
-
-  els.board.replaceChildren();
-  for (const tile of state.tiles) {
-    const revealed = tile.flipped || tile.matched;
-    const kindWord = tile.kind === 'outline' ? 'outline' : 'flag';
+  for (const back of CARD_BACKS) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'tile';
-    btn.classList.toggle('revealed', revealed);
-    btn.classList.toggle('matched', tile.matched);
-    btn.classList.toggle('outline-tile', revealed && tile.kind === 'outline');
-    btn.disabled = tile.matched || state.isChecking;
-    btn.setAttribute('aria-label', revealed ? `${tile.itemName} ${kindWord}` : 'Hidden tile');
-    btn.addEventListener('click', () => selectTile(tile.uid));
+    btn.className = 'back-btn';
+    btn.dataset.backId = back.id;
+    btn.title = back.label;
+    btn.setAttribute('aria-label', back.label);
 
-    if (revealed) {
-      const img = document.createElement('img');
-      img.src = tile.svgUrl;
-      img.alt = `${tile.itemName} ${kindWord}`;
+    const isActive = selectedBack?.id === back.id;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
 
-      const label = document.createElement('span');
-      label.className = 'label';
-      label.textContent = tile.itemName;
+    const numText = back.id.replace('back-', '');
+    btn.innerHTML = `
+      <img
+        src="${escapeHtml(back.src)}"
+        alt="${escapeHtml(back.label)}"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'back-fallback-label', textContent: '${escapeHtml(numText)}' }))"
+      />
+    `;
 
-      btn.append(img, label);
-    } else {
-      const backImg = document.createElement('img');
-      backImg.className = 'card-back-img';
-      backImg.src = state.cardBack;
-      backImg.alt = 'Card back';
-      btn.append(backImg);
-    }
+    btn.addEventListener('click', () => {
+      selectedBack = back;
+      renderBackSelector();
+      if (gameMode === 'flag-to-flag') {
+        refreshFaceDownGridTiles();
+      }
+    });
 
-    els.board.append(btn);
+    backOptionsEl.appendChild(btn);
   }
 }
 
-els.gridControls.addEventListener('click', (event) => {
-  const btn = event.target.closest('button[data-size]');
-  if (!btn) return;
+function renderContinentBanner() {
+  if (!continentBanner) return;
 
-  const size = Number(btn.dataset.size);
-  if (!ALLOWED_SIZES.has(size)) return;
-
-  els.gridControls
-    .querySelectorAll('button')
-    .forEach((b) => b.classList.toggle('active', b === btn));
-
-  buildRound(size, state.pairMode);
-});
-
-els.pairModeControls.addEventListener('click', (event) => {
-  const btn = event.target.closest('button[data-pair-mode]');
-  if (!btn) return;
-
-  const nextMode = btn.dataset.pairMode;
-  if (!ALLOWED_PAIR_MODES.has(nextMode)) return;
-
-  buildRound(state.gridSize, nextMode);
-});
-
-els.cardBackThumbs.addEventListener('click', (event) => {
-  const btn = event.target.closest('button[data-back]');
-  if (!btn) return;
-
-  const nextBack = btn.dataset.back;
-  if (CARD_BACKS.includes(nextBack)) {
-    state.cardBack = nextBack;
-    render();
+  if (activeDataset?.key !== 'countries') {
+    continentBanner.hidden = true;
+    continentBanner.innerHTML = '';
+    return;
   }
-});
 
-els.restartBtn.addEventListener('click', () => buildRound(state.gridSize, state.pairMode));
+  const continents = getAvailableContinents(allItems);
+  if (continents.length <= 1) {
+    continentBanner.hidden = true;
+    continentBanner.innerHTML = '';
+    return;
+  }
 
-void initGame();
+  continentBanner.hidden = false;
+  continentBanner.innerHTML = '';
+
+  for (const continent of continents) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'continent-btn';
+    btn.dataset.continent = continent;
+
+    const isActive = continent.toLowerCase() === selectedContinent.toLowerCase();
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+
+    if (continent === 'all') {
+      btn.textContent = 'All Continents';
+    } else {
+      const { primary, fallback } = getContinentOutlinePaths(continent);
+      const onErrorCode = fallback
+        ? `if (!this.dataset.triedFallback) { this.dataset.triedFallback = '1'; this.src = '${escapeHtml(fallback)}'; } else { this.remove(); }`
+        : `this.remove();`;
+      btn.innerHTML = `
+        <img
+          class="continent-outline-icon"
+          src="${escapeHtml(primary)}"
+          alt="${escapeHtml(continent)} outline"
+          onerror="${onErrorCode}"
+        />
+        <span>${escapeHtml(continent)}</span>
+      `;
+    }
+
+    continentBanner.appendChild(btn);
+  }
+}
+
+function updateProgress() {
+  if (!progressLabel) return;
+  progressLabel.textContent = `${matchedIds.size} / ${totalPairsInRound} matched`;
+}
+
+function setStatus(message) {
+  if (statusEl) {
+    statusEl.textContent = message;
+  }
+}
+
+function updateToolbarAndBoardClasses() {
+  for (const btn of sizeButtons) {
+    const n = Number(btn.dataset.size);
+    const isActive = n === boardSize;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+    btn.textContent = gameMode === 'flag-to-flag' ? `${n}x${n}` : String(n);
+  }
+
+  for (const btn of modeButtons) {
+    const isActive = btn.dataset.mode === gameMode;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', String(isActive));
+  }
+
+  if (sizeLabel) {
+    sizeLabel.textContent = gameMode === 'flag-to-flag' ? 'Grid:' : 'Rows:';
+  }
+
+  if (matchBoard) {
+    matchBoard.dataset.size = String(boardSize);
+    matchBoard.classList.toggle('mode-outline-to-flag', gameMode === 'outline-to-flag');
+    matchBoard.classList.toggle('mode-flag-to-flag', gameMode === 'flag-to-flag');
+  }
+
+  if (leftHeading) {
+    leftHeading.textContent = 'Outlines';
+  }
+  if (rightHeading) {
+    rightHeading.textContent = 'Flags';
+  }
+}
+
+function createCardImgHtml(item, side) {
+  const isOutline = side === 'left';
+  const src = isOutline ? item.outlineSvg : item.flagSvg;
+  const alt = isOutline ? `${item.name} outline` : `${item.name} flag`;
+  const fallbackClass = isOutline ? 'outline-missing-badge' : 'match-card-label';
+  const fallbackText = isOutline ? `No outline (${item.id})` : item.name;
+
+  return `
+    <img
+      src="${escapeHtml(src)}"
+      alt="${escapeHtml(alt)}"
+      onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: '${fallbackClass}', title: '${escapeHtml(src)}', textContent: '${escapeHtml(fallbackText)}' }))"
+    />
+  `;
+}
+
+function createTwoColCard(item, side) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'match-card';
+  btn.dataset.id = item.id;
+  btn.dataset.side = side;
+
+  const isMatched = matchedIds.has(item.id);
+  const imgHtml = createCardImgHtml(item, side);
+
+  if (isMatched) {
+    btn.classList.add('is-matched');
+    btn.disabled = true;
+    btn.innerHTML = `
+      ${imgHtml}
+      <span class="match-card-label">${escapeHtml(item.name)}</span>
+    `;
+  } else {
+    btn.innerHTML = imgHtml;
+  }
+
+  btn.addEventListener('click', () => handleTwoColClick(side, item.id));
+  return btn;
+}
+
+function syncTwoColSelection() {
+  leftColumn?.querySelectorAll('.match-card').forEach((el) => {
+    el.classList.toggle('is-selected', el.dataset.id === selectedLeftId);
+  });
+  rightColumn?.querySelectorAll('.match-card').forEach((el) => {
+    el.classList.toggle('is-selected', el.dataset.id === selectedRightId);
+  });
+}
+
+function handleTwoColClick(side, id) {
+  if (isLocked || matchedIds.has(id)) return;
+
+  if (side === 'left') {
+    selectedLeftId = selectedLeftId === id ? null : id;
+  } else {
+    selectedRightId = selectedRightId === id ? null : id;
+  }
+
+  syncTwoColSelection();
+
+  if (selectedLeftId && selectedRightId) {
+    checkTwoColMatch();
+  }
+}
+
+function checkTwoColMatch() {
+  const leftBtn = leftColumn?.querySelector(`.match-card[data-id="${selectedLeftId}"]`);
+  const rightBtn = rightColumn?.querySelector(`.match-card[data-id="${selectedRightId}"]`);
+
+  if (selectedLeftId === selectedRightId) {
+    const matchedItem = roundItems.find((item) => item.id === selectedLeftId);
+    matchedIds.add(selectedLeftId);
+    selectedLeftId = null;
+    selectedRightId = null;
+
+    if (leftBtn && rightBtn && matchedItem) {
+      leftBtn.classList.remove('is-selected');
+      leftBtn.classList.add('is-matched');
+      leftBtn.disabled = true;
+      leftBtn.innerHTML = `
+        ${createCardImgHtml(matchedItem, 'left')}
+        <span class="match-card-label">${escapeHtml(matchedItem.name)}</span>
+      `;
+
+      rightBtn.classList.remove('is-selected');
+      rightBtn.classList.add('is-matched');
+      rightBtn.disabled = true;
+      rightBtn.innerHTML = `
+        ${createCardImgHtml(matchedItem, 'right')}
+        <span class="match-card-label">${escapeHtml(matchedItem.name)}</span>
+      `;
+    }
+
+    updateProgress();
+    setStatus(
+      matchedIds.size === totalPairsInRound
+        ? `All ${totalPairsInRound} pairs matched! Click "New Round" to play again.`
+        : `Matched ${matchedItem?.name || 'pair'}! Keep going.`
+    );
+    return;
+  }
+
+  isLocked = true;
+  leftBtn?.classList.add('is-wrong');
+  rightBtn?.classList.add('is-wrong');
+  setStatus('Not a match — try again.');
+
+  window.setTimeout(() => {
+    leftBtn?.classList.remove('is-wrong', 'is-selected');
+    rightBtn?.classList.remove('is-wrong', 'is-selected');
+    selectedLeftId = null;
+    selectedRightId = null;
+    isLocked = false;
+  }, 550);
+}
+
+function renderGridTileContent(btn, tile) {
+  const isMatched = matchedIds.has(tile.item.id);
+  const isRevealed = isMatched || tile.flipped;
+
+  btn.classList.toggle('is-matched', isMatched);
+  btn.classList.toggle('is-flipped', !isMatched && tile.flipped);
+  btn.classList.toggle('is-face-down', !isRevealed);
+  btn.disabled = isMatched;
+  btn.setAttribute('aria-pressed', String(isRevealed));
+  btn.setAttribute(
+    'aria-label',
+    isMatched
+      ? `${tile.item.name} flag (matched)`
+      : tile.flipped
+        ? `${tile.item.name} flag (face up)`
+        : 'Face-down flag card'
+  );
+
+  if (isMatched) {
+    btn.innerHTML = `
+      <img src="${escapeHtml(tile.item.flagSvg)}" alt="${escapeHtml(tile.item.name)} flag" />
+      <span class="match-card-label">${escapeHtml(tile.item.name)}</span>
+    `;
+  } else if (tile.flipped) {
+    btn.innerHTML = `<img src="${escapeHtml(tile.item.flagSvg)}" alt="${escapeHtml(tile.item.name)} flag" />`;
+  } else {
+    btn.innerHTML = `
+      <img
+        class="card-back-img"
+        src="${escapeHtml(selectedBack.src)}"
+        alt="${escapeHtml(selectedBack.label)}"
+        onerror="this.replaceWith(Object.assign(document.createElement('span'), { className: 'card-back-fallback', textContent: '?' }))"
+      />
+    `;
+  }
+}
+
+function refreshFaceDownGridTiles() {
+  for (const tile of gridTiles) {
+    if (matchedIds.has(tile.item.id) || tile.flipped) continue;
+    const btn = leftColumn?.querySelector(`.match-card[data-tile-key="${tile.tileKey}"]`);
+    if (btn) {
+      renderGridTileContent(btn, tile);
+    }
+  }
+}
+
+function createGridFlagTile(tile) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'match-card';
+  btn.dataset.tileKey = tile.tileKey;
+  btn.dataset.id = tile.item.id;
+
+  renderGridTileContent(btn, tile);
+
+  btn.addEventListener('click', () => handleGridTileClick(tile.tileKey));
+  return btn;
+}
+
+function handleGridTileClick(tileKey) {
+  if (isLocked) return;
+
+  const tile = gridTiles.find((t) => t.tileKey === tileKey);
+  if (!tile || matchedIds.has(tile.item.id) || tile.flipped) return;
+
+  const btn = leftColumn?.querySelector(`.match-card[data-tile-key="${tileKey}"]`);
+  if (!btn) return;
+
+  tile.flipped = true;
+  renderGridTileContent(btn, tile);
+
+  if (!firstFlippedKey) {
+    firstFlippedKey = tileKey;
+    setStatus('Pick a second card in the grid to match this flag.');
+    return;
+  }
+
+  const firstTile = gridTiles.find((t) => t.tileKey === firstFlippedKey);
+  const firstBtn = leftColumn?.querySelector(`.match-card[data-tile-key="${firstFlippedKey}"]`);
+  firstFlippedKey = null;
+
+  if (!firstTile || !firstBtn) return;
+
+  if (firstTile.item.id === tile.item.id) {
+    matchedIds.add(tile.item.id);
+    firstTile.flipped = true;
+    tile.flipped = true;
+    renderGridTileContent(firstBtn, firstTile);
+    renderGridTileContent(btn, tile);
+    updateProgress();
+
+    setStatus(
+      matchedIds.size === totalPairsInRound
+        ? `All ${totalPairsInRound} flag pairs matched on the ${boardSize}x${boardSize} grid!`
+        : `Matched ${tile.item.name}! Keep going.`
+    );
+    return;
+  }
+
+  isLocked = true;
+  firstBtn.classList.add('is-wrong');
+  btn.classList.add('is-wrong');
+  setStatus('Not a match — flipping both cards back over.');
+
+  window.setTimeout(() => {
+    firstTile.flipped = false;
+    tile.flipped = false;
+    firstBtn.classList.remove('is-wrong');
+    btn.classList.remove('is-wrong');
+    renderGridTileContent(firstBtn, firstTile);
+    renderGridTileContent(btn, tile);
+    isLocked = false;
+    setStatus(`Pick two cards on the ${boardSize}x${boardSize} grid to match identical flags.`);
+  }, 550);
+}
+
+function buildGridPairsForSize(pool, size) {
+  const totalTiles = size * size;
+  const neededPairs = Math.floor(totalTiles / 2);
+  if (pool.length === 0 || neededPairs === 0) return { pairs: [], tiles: [] };
+
+  const shuffledPool = shuffle(pool);
+  const pairs = [];
+  for (let i = 0; i < neededPairs; i += 1) {
+    pairs.push(shuffledPool[i % shuffledPool.length]);
+  }
+
+  const tiles = shuffle(
+    pairs.flatMap((item, pairIdx) => [
+      { tileKey: `${item.id}-${pairIdx}-a`, item, flipped: false },
+      { tileKey: `${item.id}-${pairIdx}-b`, item, flipped: false },
+    ])
+  );
+
+  return { pairs, tiles };
+}
+
+function startRound() {
+  if (!leftColumn || !rightColumn) return;
+
+  const pool = getPoolItems();
+  matchedIds = new Set();
+  firstFlippedKey = null;
+  selectedLeftId = null;
+  selectedRightId = null;
+  isLocked = false;
+  gridTiles = [];
+  roundItems = [];
+  totalPairsInRound = 0;
+
+  leftColumn.innerHTML = '';
+  rightColumn.innerHTML = '';
+
+  if (pool.length === 0) {
+    updateProgress();
+    setStatus('No entries available for this filter.');
+    return;
+  }
+
+  if (gameMode === 'outline-to-flag') {
+    const count = Math.min(boardSize, pool.length);
+    roundItems = shuffle(pool).slice(0, count);
+    totalPairsInRound = roundItems.length;
+
+    const leftOrder = shuffle(roundItems);
+    const rightOrder = shuffle(roundItems);
+    for (const item of leftOrder) {
+      leftColumn.appendChild(createTwoColCard(item, 'left'));
+    }
+    for (const item of rightOrder) {
+      rightColumn.appendChild(createTwoColCard(item, 'right'));
+    }
+    updateProgress();
+    setStatus('Pick an outline on the left, then click its matching flag on the right.');
+  } else {
+    const { pairs, tiles } = buildGridPairsForSize(pool, boardSize);
+    roundItems = pairs;
+    totalPairsInRound = pairs.length;
+    gridTiles = tiles;
+
+    for (const tile of gridTiles) {
+      leftColumn.appendChild(createGridFlagTile(tile));
+    }
+    updateProgress();
+    setStatus(`Pick two cards on the ${boardSize}x${boardSize} grid to match identical flags.`);
+  }
+}
+
+function bindEvents() {
+  for (const btn of modeButtons) {
+    btn.addEventListener('click', () => {
+      gameMode = btn.dataset.mode === 'flag-to-flag' ? 'flag-to-flag' : 'outline-to-flag';
+      updateToolbarAndBoardClasses();
+      startRound();
+    });
+  }
+
+  for (const btn of sizeButtons) {
+    btn.addEventListener('click', () => {
+      boardSize = Number(btn.dataset.size) || 4;
+      updateToolbarAndBoardClasses();
+      startRound();
+    });
+  }
+
+  continentBanner?.addEventListener('click', (event) => {
+    const btn = event.target.closest('[data-continent]');
+    if (!btn) return;
+    selectedContinent = btn.dataset.continent || 'all';
+    renderContinentBanner();
+    startRound();
+  });
+
+  newRoundBtn?.addEventListener('click', () => {
+    startRound();
+  });
+}
+
+async function init() {
+  clearError();
+  renderBackSelector();
+  bindEvents();
+  updateToolbarAndBoardClasses();
+
+  try {
+    const loaded = await loadActiveItems();
+    if (Array.isArray(loaded)) {
+      allItems = loaded.map(normalizeRow).filter((x) => x.id);
+    } else if (loaded && Array.isArray(loaded.items)) {
+      if (loaded.dataset) activeDataset = loaded.dataset;
+      allItems = loaded.items.map(normalizeRow).filter((x) => x.id);
+    } else {
+      throw new Error('Unexpected return value from loadActiveItems()');
+    }
+
+    selectedContinent = 'all';
+
+    if (datasetBadge && activeDataset?.label) {
+      datasetBadge.textContent = activeDataset.label;
+    }
+
+    renderContinentBanner();
+    startRound();
+  } catch (err) {
+    showError(`Could not load Flag Match: ${err?.message || err}`);
+    setStatus('Unable to start round.');
+  }
+}
+
+init();
