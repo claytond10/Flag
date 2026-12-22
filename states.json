@@ -4,349 +4,449 @@
     "state": "Alabama",
     "name": "Alabama",
     "capital": "Montgomery",
-    "flagSvg": "./state-flags/al.svg"
+    "flagSvg": "./state-flags/al.svg",
+    "stateFlower": "Camellia",
+    "stateBird": "Northern flicker"
   },
   {
     "id": "ak",
     "state": "Alaska",
     "name": "Alaska",
     "capital": "Juneau",
-    "flagSvg": "./state-flags/ak.svg"
+    "flagSvg": "./state-flags/ak.svg",
+    "stateFlower": "Forget-me-not",
+    "stateBird": "Willow ptarmigan"
   },
   {
     "id": "az",
     "state": "Arizona",
     "name": "Arizona",
     "capital": "Phoenix",
-    "flagSvg": "./state-flags/az.svg"
+    "flagSvg": "./state-flags/az.svg",
+    "stateFlower": "Saguaro cactus blossom",
+    "stateBird": "Cactus wren"
   },
   {
     "id": "ar",
     "state": "Arkansas",
     "name": "Arkansas",
     "capital": "Little Rock",
-    "flagSvg": "./state-flags/ar.svg"
+    "flagSvg": "./state-flags/ar.svg",
+    "stateFlower": "Apple blossom",
+    "stateBird": "Northern mockingbird"
   },
   {
     "id": "ca",
     "state": "California",
     "name": "California",
     "capital": "Sacramento",
-    "flagSvg": "./state-flags/ca.svg"
+    "flagSvg": "./state-flags/ca.svg",
+    "stateFlower": "California poppy",
+    "stateBird": "California quail"
   },
   {
     "id": "co",
     "state": "Colorado",
     "name": "Colorado",
     "capital": "Denver",
-    "flagSvg": "./state-flags/co.svg"
+    "flagSvg": "./state-flags/co.svg",
+    "stateFlower": "Rocky Mountain columbine",
+    "stateBird": "Lark bunting"
   },
   {
     "id": "ct",
     "state": "Connecticut",
     "name": "Connecticut",
     "capital": "Hartford",
-    "flagSvg": "./state-flags/ct.svg"
+    "flagSvg": "./state-flags/ct.svg",
+    "stateFlower": "Mountain laurel",
+    "stateBird": "American robin"
   },
   {
     "id": "de",
     "state": "Delaware",
     "name": "Delaware",
     "capital": "Dover",
-    "flagSvg": "./state-flags/de.svg"
+    "flagSvg": "./state-flags/de.svg",
+    "stateFlower": "Peach blossom",
+    "stateBird": "Delaware blue hen"
   },
   {
     "id": "fl",
     "state": "Florida",
     "name": "Florida",
     "capital": "Tallahassee",
-    "flagSvg": "./state-flags/fl.svg"
+    "flagSvg": "./state-flags/fl.svg",
+    "stateFlower": "Orange blossom",
+    "stateBird": "Northern mockingbird"
   },
   {
     "id": "ga",
     "state": "Georgia",
     "name": "Georgia",
     "capital": "Atlanta",
-    "flagSvg": "./state-flags/ga.svg"
+    "flagSvg": "./state-flags/ga.svg",
+    "stateFlower": "Cherokee rose",
+    "stateBird": "Brown thrasher"
   },
   {
     "id": "hi",
     "state": "Hawaii",
     "name": "Hawaii",
     "capital": "Honolulu",
-    "flagSvg": "./state-flags/hi.svg"
+    "flagSvg": "./state-flags/hi.svg",
+    "stateFlower": "Yellow hibiscus",
+    "stateBird": "Hawaiian goose (Nēnē)"
   },
   {
     "id": "id",
     "state": "Idaho",
     "name": "Idaho",
     "capital": "Boise",
-    "flagSvg": "./state-flags/id.svg"
+    "flagSvg": "./state-flags/id.svg",
+    "stateFlower": "Syringa (mock orange)",
+    "stateBird": "Mountain bluebird"
   },
   {
     "id": "il",
     "state": "Illinois",
     "name": "Illinois",
     "capital": "Springfield",
-    "flagSvg": "./state-flags/il.svg"
+    "flagSvg": "./state-flags/il.svg",
+    "stateFlower": "Violet",
+    "stateBird": "Northern cardinal"
   },
   {
     "id": "in",
     "state": "Indiana",
     "name": "Indiana",
     "capital": "Indianapolis",
-    "flagSvg": "./state-flags/in.svg"
+    "flagSvg": "./state-flags/in.svg",
+    "stateFlower": "Peony",
+    "stateBird": "Northern cardinal"
   },
   {
     "id": "ia",
     "state": "Iowa",
     "name": "Iowa",
     "capital": "Des Moines",
-    "flagSvg": "./state-flags/ia.svg"
+    "flagSvg": "./state-flags/ia.svg",
+    "stateFlower": "Wild prairie rose",
+    "stateBird": "Eastern goldfinch"
   },
   {
     "id": "ks",
     "state": "Kansas",
     "name": "Kansas",
     "capital": "Topeka",
-    "flagSvg": "./state-flags/ks.svg"
+    "flagSvg": "./state-flags/ks.svg",
+    "stateFlower": "Wild native sunflower",
+    "stateBird": "Western meadowlark"
   },
   {
     "id": "ky",
     "state": "Kentucky",
     "name": "Kentucky",
     "capital": "Frankfort",
-    "flagSvg": "./state-flags/ky.svg"
+    "flagSvg": "./state-flags/ky.svg",
+    "stateFlower": "Goldenrod",
+    "stateBird": "Northern cardinal"
   },
   {
     "id": "la",
     "state": "Louisiana",
     "name": "Louisiana",
     "capital": "Baton Rouge",
-    "flagSvg": "./state-flags/la.svg"
+    "flagSvg": "./state-flags/la.svg",
+    "stateFlower": "Magnolia",
+    "stateBird": "Brown pelican"
   },
   {
     "id": "me",
     "state": "Maine",
     "name": "Maine",
     "capital": "Augusta",
-    "flagSvg": "./state-flags/me.svg"
+    "flagSvg": "./state-flags/me.svg",
+    "stateFlower": "White pine cone and tassel",
+    "stateBird": "Black-capped chickadee"
   },
   {
     "id": "md",
     "state": "Maryland",
     "name": "Maryland",
     "capital": "Annapolis",
-    "flagSvg": "./state-flags/md.svg"
+    "flagSvg": "./state-flags/md.svg",
+    "stateFlower": "Black-eyed susan",
+    "stateBird": "Baltimore oriole"
   },
   {
     "id": "ma",
     "state": "Massachusetts",
     "name": "Massachusetts",
     "capital": "Boston",
-    "flagSvg": "./state-flags/ma.svg"
+    "flagSvg": "./state-flags/ma.svg",
+    "stateFlower": "Mayflower",
+    "stateBird": "Black-capped chickadee"
   },
   {
     "id": "mi",
     "state": "Michigan",
     "name": "Michigan",
     "capital": "Lansing",
-    "flagSvg": "./state-flags/mi.svg"
+    "flagSvg": "./state-flags/mi.svg",
+    "stateFlower": "Dwarf lake iris",
+    "stateBird": "American robin"
   },
   {
     "id": "mn",
     "state": "Minnesota",
     "name": "Minnesota",
     "capital": "Saint Paul",
-    "flagSvg": "./state-flags/mn.svg"
+    "flagSvg": "./state-flags/mn.svg",
+    "stateFlower": "Pink and white lady's slipper",
+    "stateBird": "Common loon"
   },
   {
     "id": "ms",
     "state": "Mississippi",
     "name": "Mississippi",
     "capital": "Jackson",
-    "flagSvg": "./state-flags/ms.svg"
+    "flagSvg": "./state-flags/ms.svg",
+    "stateFlower": "Coreopsis",
+    "stateBird": "Northern mockingbird"
   },
   {
     "id": "mo",
     "state": "Missouri",
     "name": "Missouri",
     "capital": "Jefferson City",
-    "flagSvg": "./state-flags/mo.svg"
+    "flagSvg": "./state-flags/mo.svg",
+    "stateFlower": "White hawthorn blossom",
+    "stateBird": "Eastern bluebird"
   },
   {
     "id": "mt",
     "state": "Montana",
     "name": "Montana",
     "capital": "Helena",
-    "flagSvg": "./state-flags/mt.svg"
+    "flagSvg": "./state-flags/mt.svg",
+    "stateFlower": "Bitterroot",
+    "stateBird": "Western meadowlark"
   },
   {
     "id": "ne",
     "state": "Nebraska",
     "name": "Nebraska",
     "capital": "Lincoln",
-    "flagSvg": "./state-flags/ne.svg"
+    "flagSvg": "./state-flags/ne.svg",
+    "stateFlower": "Goldenrod",
+    "stateBird": "Western meadowlark"
   },
   {
     "id": "nv",
     "state": "Nevada",
     "name": "Nevada",
     "capital": "Carson City",
-    "flagSvg": "./state-flags/nv.svg"
+    "flagSvg": "./state-flags/nv.svg",
+    "stateFlower": "Sagebrush",
+    "stateBird": "Mountain bluebird"
   },
   {
     "id": "nh",
     "state": "New Hampshire",
     "name": "New Hampshire",
     "capital": "Concord",
-    "flagSvg": "./state-flags/nh.svg"
+    "flagSvg": "./state-flags/nh.svg",
+    "stateFlower": "Purple lilac",
+    "stateBird": "Purple finch"
   },
   {
     "id": "nj",
     "state": "New Jersey",
     "name": "New Jersey",
     "capital": "Trenton",
-    "flagSvg": "./state-flags/nj.svg"
+    "flagSvg": "./state-flags/nj.svg",
+    "stateFlower": "Violet",
+    "stateBird": "Eastern goldfinch"
   },
   {
     "id": "nm",
     "state": "New Mexico",
     "name": "New Mexico",
     "capital": "Santa Fe",
-    "flagSvg": "./state-flags/nm.svg"
+    "flagSvg": "./state-flags/nm.svg",
+    "stateFlower": "Yucca flower",
+    "stateBird": "Greater roadrunner"
   },
   {
     "id": "ny",
     "state": "New York",
     "name": "New York",
     "capital": "Albany",
-    "flagSvg": "./state-flags/ny.svg"
+    "flagSvg": "./state-flags/ny.svg",
+    "stateFlower": "Rose",
+    "stateBird": "Eastern bluebird"
   },
   {
     "id": "nc",
     "state": "North Carolina",
     "name": "North Carolina",
     "capital": "Raleigh",
-    "flagSvg": "./state-flags/nc.svg"
+    "flagSvg": "./state-flags/nc.svg",
+    "stateFlower": "Flowering dogwood",
+    "stateBird": "Northern cardinal"
   },
   {
     "id": "nd",
     "state": "North Dakota",
     "name": "North Dakota",
     "capital": "Bismarck",
-    "flagSvg": "./state-flags/nd.svg"
+    "flagSvg": "./state-flags/nd.svg",
+    "stateFlower": "Wild prairie rose",
+    "stateBird": "Western meadowlark"
   },
   {
     "id": "oh",
     "state": "Ohio",
     "name": "Ohio",
     "capital": "Columbus",
-    "flagSvg": "./state-flags/oh.svg"
+    "flagSvg": "./state-flags/oh.svg",
+    "stateFlower": "Scarlet carnation",
+    "stateBird": "Northern cardinal"
   },
   {
     "id": "ok",
     "state": "Oklahoma",
     "name": "Oklahoma",
     "capital": "Oklahoma City",
-    "flagSvg": "./state-flags/ok.svg"
+    "flagSvg": "./state-flags/ok.svg",
+    "stateFlower": "Oklahoma rose",
+    "stateBird": "Scissor-tailed flycatcher"
   },
   {
     "id": "or",
     "state": "Oregon",
     "name": "Oregon",
     "capital": "Salem",
-    "flagSvg": "./state-flags/or.svg"
+    "flagSvg": "./state-flags/or.svg",
+    "stateFlower": "Oregon grape",
+    "stateBird": "Western meadowlark"
   },
   {
     "id": "pa",
     "state": "Pennsylvania",
     "name": "Pennsylvania",
     "capital": "Harrisburg",
-    "flagSvg": "./state-flags/pa.svg"
+    "flagSvg": "./state-flags/pa.svg",
+    "stateFlower": "Mountain laurel",
+    "stateBird": "Ruffed grouse"
   },
   {
     "id": "ri",
     "state": "Rhode Island",
     "name": "Rhode Island",
     "capital": "Providence",
-    "flagSvg": "./state-flags/ri.svg"
+    "flagSvg": "./state-flags/ri.svg",
+    "stateFlower": "Violet",
+    "stateBird": "Rhode Island red"
   },
   {
     "id": "sc",
     "state": "South Carolina",
     "name": "South Carolina",
     "capital": "Columbia",
-    "flagSvg": "./state-flags/sc.svg"
+    "flagSvg": "./state-flags/sc.svg",
+    "stateFlower": "Yellow jessamine",
+    "stateBird": "Carolina wren"
   },
   {
     "id": "sd",
     "state": "South Dakota",
     "name": "South Dakota",
     "capital": "Pierre",
-    "flagSvg": "./state-flags/sd.svg"
+    "flagSvg": "./state-flags/sd.svg",
+    "stateFlower": "American pasqueflower",
+    "stateBird": "Ring-necked pheasant"
   },
   {
     "id": "tn",
     "state": "Tennessee",
     "name": "Tennessee",
     "capital": "Nashville",
-    "flagSvg": "./state-flags/tn.svg"
+    "flagSvg": "./state-flags/tn.svg",
+    "stateFlower": "Iris",
+    "stateBird": "Northern mockingbird"
   },
   {
     "id": "tx",
     "state": "Texas",
     "name": "Texas",
     "capital": "Austin",
-    "flagSvg": "./state-flags/tx.svg"
+    "flagSvg": "./state-flags/tx.svg",
+    "stateFlower": "Bluebonnet",
+    "stateBird": "Northern mockingbird"
   },
   {
     "id": "ut",
     "state": "Utah",
     "name": "Utah",
     "capital": "Salt Lake City",
-    "flagSvg": "./state-flags/ut.svg"
+    "flagSvg": "./state-flags/ut.svg",
+    "stateFlower": "Sego lily",
+    "stateBird": "California gull"
   },
   {
     "id": "vt",
     "state": "Vermont",
     "name": "Vermont",
     "capital": "Montpelier",
-    "flagSvg": "./state-flags/vt.svg"
+    "flagSvg": "./state-flags/vt.svg",
+    "stateFlower": "Red clover",
+    "stateBird": "Hermit thrush"
   },
   {
     "id": "va",
     "state": "Virginia",
     "name": "Virginia",
     "capital": "Richmond",
-    "flagSvg": "./state-flags/va.svg"
+    "flagSvg": "./state-flags/va.svg",
+    "stateFlower": "American dogwood",
+    "stateBird": "Northern cardinal"
   },
   {
     "id": "wa",
     "state": "Washington",
     "name": "Washington",
     "capital": "Olympia",
-    "flagSvg": "./state-flags/wa.svg"
+    "flagSvg": "./state-flags/wa.svg",
+    "stateFlower": "Coast rhododendron",
+    "stateBird": "Willow goldfinch"
   },
   {
     "id": "wv",
     "state": "West Virginia",
     "name": "West Virginia",
     "capital": "Charleston",
-    "flagSvg": "./state-flags/wv.svg"
+    "flagSvg": "./state-flags/wv.svg",
+    "stateFlower": "Rhododendron",
+    "stateBird": "Northern cardinal"
   },
   {
     "id": "wi",
     "state": "Wisconsin",
     "name": "Wisconsin",
     "capital": "Madison",
-    "flagSvg": "./state-flags/wi.svg"
+    "flagSvg": "./state-flags/wi.svg",
+    "stateFlower": "Wood violet",
+    "stateBird": "American robin"
   },
   {
     "id": "wy",
     "state": "Wyoming",
     "name": "Wyoming",
     "capital": "Cheyenne",
-    "flagSvg": "./state-flags/wy.svg"
+    "flagSvg": "./state-flags/wy.svg",
+    "stateFlower": "Indian paintbrush",
+    "stateBird": "Western meadowlark"
   }
 ]
