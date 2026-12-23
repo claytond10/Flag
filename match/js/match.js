@@ -1,67 +1,98 @@
-// js/match.js
-import { loadActiveItems } from './data.js';
-import { getAvailableContinents, filterByContinent } from './continent-filter.js';
+// match/js/match.js
+import { loadActiveItems } from '../../js/data.js';
+import { getAvailableContinents, filterByContinent } from '../../js/continent-filter.js';
 
-const CARD_BACKS = Array.from(
-  { length: 12 },
-  (_, i) => {
-    const num = String(i + 1).padStart(2, '0');
-    return {
-      id: `back-${num}`,
-      label: `Back ${num}`,
-      src: `./cards/back-${num}.svg`,
-    };
-  }
-);
+const ROOT_URL = new URL('../../', import.meta.url);
+const rootAsset = (relPath) => new URL(String(relPath).replace(/^\.?\//, ''), ROOT_URL).href;
 
-const CONTINENT_OUTLINE_DIR = './continent-outlines';
+const CARD_BACKS = Array.from({ length: 12 }, (_, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  return {
+    id: `back-${num}`,
+    label: `Back ${num}`,
+    src: rootAsset(`cards/back-${num}.svg`),
+  };
+});
 
-const matchBoard = document.querySelector('.match-board');
-const leftColumn = document.getElementById('left-column');
-const rightColumn = document.getElementById('right-column');
+const CONTINENT_OUTLINE_DIR = rootAsset('continent-outlines');
+
+const matchBoard =
+  document.querySelector('.match-board') ||
+  document.getElementById('match-board');
+const leftColumn =
+  document.getElementById('left-column') ||
+  document.getElementById('outlines-column') ||
+  document.querySelector('.left-column, .outlines-column');
+const rightColumn =
+  document.getElementById('right-column') ||
+  document.getElementById('flags-column') ||
+  document.querySelector('.right-column, .flags-column');
 const leftHeading = document.getElementById('left-heading');
 const rightHeading = document.getElementById('right-heading');
 const sizeLabel = document.getElementById('size-label');
-const backSelector = document.querySelector('.back-selector');
-const backOptionsEl = document.getElementById('back-options');
-const continentBanner = document.getElementById('continent-banner');
-const progressLabel = document.getElementById('progress-label');
-const statusEl = document.getElementById('match-status');
-const datasetBadge = document.getElementById('dataset-badge');
-const errorBox = document.getElementById('error-box');
-const newRoundBtn = document.getElementById('new-round-btn');
-const sizeButtons = Array.from(document.querySelectorAll('.row-btn[data-size]'));
-const modeButtons = Array.from(document.querySelectorAll('.mode-btn[data-mode]'));
+const backSelector =
+  document.querySelector('.back-selector') ||
+  document.getElementById('back-selector');
+const backOptionsEl =
+  document.getElementById('back-options') ||
+  document.querySelector('.back-options');
+const continentBanner =
+  document.getElementById('continent-banner') ||
+  document.getElementById('continent-filter') ||
+  document.querySelector('.continent-banner, .continent-filter');
+const progressLabel =
+  document.getElementById('progress-label') ||
+  document.querySelector('.progress-label');
+const statusEl =
+  document.getElementById('match-status') ||
+  document.getElementById('status-text') ||
+  document.querySelector('.match-status');
+const datasetBadge =
+  document.getElementById('dataset-badge') ||
+  document.querySelector('.dataset-badge');
+const errorBox =
+  document.getElementById('error-box') ||
+  document.querySelector('.error-box');
+const newRoundBtn =
+  document.getElementById('new-round-btn') ||
+  document.getElementById('restart-btn');
+const sizeButtons = Array.from(
+  document.querySelectorAll('.row-btn[data-size]')
+);
+const modeButtons = Array.from(
+  document.querySelectorAll('.mode-btn[data-mode]')
+);
 
 let activeDataset = {
   key: 'countries',
   label: 'World Countries',
-  flagDir: './country-flags',
-  outlineDir: './country-outlines',
+  flagDir: rootAsset('country-flags'),
+  outlineDir: rootAsset('country-outlines'),
 };
 let allItems = [];
-let gameMode = 'outline-to-flag'; // 'outline-to-flag' | 'flag-to-flag'
+let gameMode = 'outline-to-flag';
 let selectedContinent = 'all';
-let boardSize = 4; // 4, 6, 8, or 10 -> rows in outline-to-flag, NxN grid in flag-to-flag
+let boardSize = 4;
 let roundItems = [];
 let totalPairsInRound = 0;
 let matchedIds = new Set();
 
-// Two-column mode state
 let selectedLeftId = null;
 let selectedRightId = null;
 
-// Flag-to-flag NxN grid state
 let gridTiles = [];
 let firstFlippedKey = null;
 let selectedBack = CARD_BACKS[0];
 let isLocked = false;
 
 function showError(message) {
-  if (!errorBox) return;
-  errorBox.hidden = false;
-  errorBox.style.display = 'block';
-  errorBox.textContent = message;
+  console.error('[Flag Match]', message);
+  if (errorBox) {
+    errorBox.hidden = false;
+    errorBox.style.display = 'block';
+    errorBox.textContent = message;
+  }
+  setStatus(message);
 }
 
 function clearError() {
@@ -105,19 +136,28 @@ function getContinentOutlinePaths(continent) {
   return { primary, fallback };
 }
 
+function resolveAssetUrl(pathOrUrl, fallbackDir, id) {
+  const raw = String(pathOrUrl || '').trim();
+  if (!raw) return `${fallbackDir}/${id}.svg`;
+  if (/^(https?:|data:|blob:|\/)/i.test(raw)) {
+    return raw.startsWith('/') ? rootAsset(raw) : raw;
+  }
+  return rootAsset(raw);
+}
+
 function normalizeRow(raw) {
   const id = String(raw?.id ?? '').trim().toLowerCase();
   const name = String(raw?.name ?? raw?.country ?? raw?.state ?? id).trim();
-  const flagDir = activeDataset?.flagDir || './country-flags';
-  const outlineDir = activeDataset?.outlineDir || './country-outlines';
+  const flagDir = activeDataset?.flagDir || rootAsset('country-flags');
+  const outlineDir = activeDataset?.outlineDir || rootAsset('country-outlines');
 
   return {
     ...raw,
     id,
     name,
     continent: String(raw?.continent ?? '').trim(),
-    flagSvg: String(raw?.flagSvg || `${flagDir}/${id}.svg`).trim(),
-    outlineSvg: String(raw?.outlineSvg || `${outlineDir}/${id}.svg`).trim(),
+    flagSvg: resolveAssetUrl(raw?.flagSvg, flagDir, id),
+    outlineSvg: resolveAssetUrl(raw?.outlineSvg, outlineDir, id),
   };
 }
 
@@ -172,7 +212,7 @@ function renderContinentBanner() {
   }
 
   const continents = getAvailableContinents(allItems);
-  if (continents.length <= 1) {
+  if (!Array.isArray(continents) || continents.length <= 1) {
     continentBanner.hidden = true;
     continentBanner.innerHTML = '';
     return;
@@ -187,7 +227,7 @@ function renderContinentBanner() {
     btn.className = 'continent-btn';
     btn.dataset.continent = continent;
 
-    const isActive = continent.toLowerCase() === selectedContinent.toLowerCase();
+    const isActive = String(continent).toLowerCase() === String(selectedContinent).toLowerCase();
     btn.classList.toggle('active', isActive);
     btn.setAttribute('aria-pressed', String(isActive));
 
@@ -213,42 +253,9 @@ function renderContinentBanner() {
   }
 }
 
-function triggerRoundCompleteAnimation() {
-  if (!matchBoard) return;
-  matchBoard.classList.remove('is-complete');
-  void matchBoard.offsetWidth;
-  matchBoard.classList.add('is-complete');
-
-  const matchedCards = Array.from(matchBoard.querySelectorAll('.match-card.is-matched'));
-  const stepMs = matchedCards.length > 36 ? 12 : 28;
-  const maxDelayMs = 450;
-
-  matchedCards.forEach((card, idx) => {
-    card.style.animation = 'none';
-    void card.offsetWidth;
-    card.style.animation = '';
-    card.style.animationDelay = `${Math.min(idx * stepMs, maxDelayMs)}ms`;
-  });
-}
-
-function clearRoundCompleteAnimation() {
-  if (!matchBoard) return;
-  matchBoard.classList.remove('is-complete');
-  matchBoard.querySelectorAll('.match-card').forEach((card) => {
-    card.style.animationDelay = '';
-  });
-}
-
 function updateProgress() {
   if (progressLabel) {
     progressLabel.textContent = `${matchedIds.size} / ${totalPairsInRound} matched`;
-  }
-
-  const isComplete = totalPairsInRound > 0 && matchedIds.size === totalPairsInRound;
-  if (isComplete) {
-    triggerRoundCompleteAnimation();
-  } else {
-    clearRoundCompleteAnimation();
   }
 }
 
@@ -287,12 +294,8 @@ function updateToolbarAndBoardClasses() {
     matchBoard.classList.toggle('mode-flag-to-flag', gameMode === 'flag-to-flag');
   }
 
-  if (leftHeading) {
-    leftHeading.textContent = 'Outlines';
-  }
-  if (rightHeading) {
-    rightHeading.textContent = 'Flags';
-  }
+  if (leftHeading) leftHeading.textContent = 'Outlines';
+  if (rightHeading) rightHeading.textContent = 'Flags';
 }
 
 function createCardImgHtml(item, side) {
@@ -311,18 +314,13 @@ function createCardImgHtml(item, side) {
   `;
 }
 
-function renderTwoColCardInner(item, side, isMatched) {
+function renderTwoColCardInner(item, side) {
   const imgHtml = createCardImgHtml(item, side);
-  // In Outline -> Flag mode, show the country name next to the flag at all times,
-  // and never show the name on the outline (left) card.
   if (side === 'right') {
     return `
       ${imgHtml}
       <span class="match-card-label">${escapeHtml(item.name)}</span>
     `;
-  }
-  if (isMatched) {
-    return imgHtml;
   }
   return imgHtml;
 }
@@ -334,16 +332,15 @@ function createTwoColCard(item, side) {
   btn.dataset.id = item.id;
   btn.dataset.side = side;
 
-  const isMatched = matchedIds.has(item.id);
   if (side === 'right') {
     btn.classList.add('has-flag-label');
   }
-  if (isMatched) {
+  if (matchedIds.has(item.id)) {
     btn.classList.add('is-matched');
     btn.disabled = true;
   }
 
-  btn.innerHTML = renderTwoColCardInner(item, side, isMatched);
+  btn.innerHTML = renderTwoColCardInner(item, side);
   btn.addEventListener('click', () => handleTwoColClick(side, item.id));
   return btn;
 }
@@ -387,12 +384,10 @@ function checkTwoColMatch() {
       leftBtn.classList.remove('is-selected');
       leftBtn.classList.add('is-matched');
       leftBtn.disabled = true;
-      leftBtn.innerHTML = renderTwoColCardInner(matchedItem, 'left', true);
 
       rightBtn.classList.remove('is-selected');
       rightBtn.classList.add('is-matched', 'has-flag-label');
       rightBtn.disabled = true;
-      rightBtn.innerHTML = renderTwoColCardInner(matchedItem, 'right', true);
     }
 
     updateProgress();
@@ -426,15 +421,6 @@ function renderGridTileContent(btn, tile) {
   btn.classList.toggle('is-flipped', !isMatched && tile.flipped);
   btn.classList.toggle('is-face-down', !isRevealed);
   btn.disabled = isMatched;
-  btn.setAttribute('aria-pressed', String(isRevealed));
-  btn.setAttribute(
-    'aria-label',
-    isMatched
-      ? `${tile.item.name} flag (matched)`
-      : tile.flipped
-        ? `${tile.item.name} flag (face up)`
-        : 'Face-down flag card'
-  );
 
   if (isMatched) {
     btn.innerHTML = `
@@ -473,7 +459,6 @@ function createGridFlagTile(tile) {
   btn.dataset.id = tile.item.id;
 
   renderGridTileContent(btn, tile);
-
   btn.addEventListener('click', () => handleGridTileClick(tile.tileKey));
   return btn;
 }
@@ -509,7 +494,6 @@ function handleGridTileClick(tileKey) {
     renderGridTileContent(firstBtn, firstTile);
     renderGridTileContent(btn, tile);
     updateProgress();
-
     setStatus(
       matchedIds.size === totalPairsInRound
         ? `All ${totalPairsInRound} flag pairs matched on the ${boardSize}x${boardSize} grid!`
@@ -557,9 +541,10 @@ function buildGridPairsForSize(pool, size) {
 }
 
 function startRound() {
-  if (!leftColumn || !rightColumn) return;
-
-  clearRoundCompleteAnimation();
+  if (!leftColumn || !rightColumn) {
+    showError('Missing #left-column or #right-column in the DOM.');
+    return;
+  }
 
   const pool = getPoolItems();
   matchedIds = new Set();
@@ -585,12 +570,10 @@ function startRound() {
     roundItems = shuffle(pool).slice(0, count);
     totalPairsInRound = roundItems.length;
 
-    const leftOrder = shuffle(roundItems);
-    const rightOrder = shuffle(roundItems);
-    for (const item of leftOrder) {
+    for (const item of shuffle(roundItems)) {
       leftColumn.appendChild(createTwoColCard(item, 'left'));
     }
-    for (const item of rightOrder) {
+    for (const item of shuffle(roundItems)) {
       rightColumn.appendChild(createTwoColCard(item, 'right'));
     }
     updateProgress();
@@ -650,7 +633,13 @@ async function init() {
     if (Array.isArray(loaded)) {
       allItems = loaded.map(normalizeRow).filter((x) => x.id);
     } else if (loaded && Array.isArray(loaded.items)) {
-      if (loaded.dataset) activeDataset = loaded.dataset;
+      if (loaded.dataset) {
+        activeDataset = {
+          ...loaded.dataset,
+          flagDir: loaded.dataset.flagDir ? rootAsset(loaded.dataset.flagDir) : rootAsset('country-flags'),
+          outlineDir: loaded.dataset.outlineDir ? rootAsset(loaded.dataset.outlineDir) : rootAsset('country-outlines'),
+        };
+      }
       allItems = loaded.items.map(normalizeRow).filter((x) => x.id);
     } else {
       throw new Error('Unexpected return value from loadActiveItems()');
@@ -666,7 +655,6 @@ async function init() {
     startRound();
   } catch (err) {
     showError(`Could not load Flag Match: ${err?.message || err}`);
-    setStatus('Unable to start round.');
   }
 }
 

@@ -1,15 +1,18 @@
 // js/data.js
 export const STORAGE_DATASET_KEY = 'flagsApp.dataset';
 
+const ROOT_URL = new URL('../', import.meta.url);
+const rootUrl = (relPath) => new URL(String(relPath).replace(/^\.?\//, ''), ROOT_URL).href;
+
 export const DATASETS = {
   countries: {
     key: 'countries',
     label: 'World Countries',
     singular: 'country',
     plural: 'countries',
-    jsonPath: './countries.json',
-    flagDir: './country-flags',
-    outlineDir: './country-outlines',
+    jsonPath: rootUrl('countries.json'),
+    flagDir: rootUrl('country-flags'),
+    outlineDir: rootUrl('country-outlines'),
     hasStateSymbols: false,
     hasLanguage: true,
   },
@@ -18,9 +21,9 @@ export const DATASETS = {
     label: 'US States',
     singular: 'state',
     plural: 'states',
-    jsonPath: './states.json',
-    flagDir: './state-flags',
-    outlineDir: './state-outlines',
+    jsonPath: rootUrl('states.json'),
+    flagDir: rootUrl('state-flags'),
+    outlineDir: rootUrl('state-outlines'),
     hasStateSymbols: true,
     hasLanguage: false,
   },
@@ -66,6 +69,14 @@ function normalizeItem(raw, dataset) {
   const id = String(raw.id ?? '').trim().toLowerCase();
   const name = String(raw.country ?? raw.state ?? raw.name ?? '').trim();
 
+  const rawFlag = raw.flagSvg != null
+    ? String(raw.flagSvg).replace('./flags/', './country-flags/').trim()
+    : `${dataset.flagDir}/${id}.svg`;
+
+  const rawOutline = raw.outlineSvg != null
+    ? String(raw.outlineSvg).replace('./flags/', './country-flags/').trim()
+    : `${dataset.outlineDir}/${id}.svg`;
+
   return {
     ...raw,
     id,
@@ -75,10 +86,8 @@ function normalizeItem(raw, dataset) {
     primaryLanguage: String(raw.primaryLanguage ?? raw.language ?? '').trim(),
     stateFlower: String(raw.stateFlower ?? '').trim(),
     stateBird: String(raw.stateBird ?? '').trim(),
-    flagSvg: String(raw.flagSvg ?? `${dataset.flagDir}/${id}.svg`)
-      .replace('./flags/', './country-flags/')
-      .trim(),
-    outlineSvg: String(raw.outlineSvg ?? `${dataset.outlineDir}/${id}.svg`).trim(),
+    flagSvg: /^(https?:|data:|blob:)/i.test(rawFlag) ? rawFlag : rootUrl(rawFlag),
+    outlineSvg: /^(https?:|data:|blob:)/i.test(rawOutline) ? rawOutline : rootUrl(rawOutline),
   };
 }
 

@@ -13,7 +13,7 @@ const DEFAULT_CARDS = [
   {
     id: 'match',
     title: 'Flag Match',
-    href: './match.html',
+    href: './match/match.html',
     description: 'Match flags with shapes and outlines.',
   },
   {
@@ -85,7 +85,7 @@ function applyDatasetToPage(rawKey, { updateUrl = true } = {}) {
     helpEl.textContent = `All pages will use ${dataset.label} (${dataset.jsonPath}).`;
   }
 
-  document.querySelectorAll('a[href]').forEach((anchor) => {
+document.querySelectorAll('a[href]').forEach((anchor) => {
     const rawHref = anchor.getAttribute('href');
     if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('http')) return;
     try {
@@ -95,8 +95,8 @@ function applyDatasetToPage(rawKey, { updateUrl = true } = {}) {
       } else {
         target.searchParams.set('dataset', key);
       }
-      const fileName = target.pathname.split('/').pop() || 'index.html';
-      anchor.setAttribute('href', `./${fileName}${target.search}`);
+      const cleanPath = rawHref.split('?')[0].split('#')[0].replace(/^\.\//, '').replace(/^\//, '') || 'index.html';
+      anchor.setAttribute('href', `./${cleanPath}${target.search}`);
     } catch (_) {
       // Ignore invalid relative hrefs
     }
