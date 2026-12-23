@@ -1,8 +1,12 @@
 // js/quiz.js
-import { loadActiveItems } from './data.js';
-import { getAvailableContinents, filterByContinent } from './continent-filter.js';
+import { loadActiveItems } from '../../js/data.js';
+import { getAvailableContinents, filterByContinent } from '../../js/continent-filter.js';
 
-const CONTINENT_OUTLINE_DIR = './continent-outlines';
+const ROOT_URL = new URL('../../', import.meta.url);
+const rootAsset = (relPath) =>
+  new URL(String(relPath).replace(/^\.?\//, ''), ROOT_URL).href;
+
+const CONTINENT_OUTLINE_DIR = rootAsset('continent-outlines');
 const AUTO_ADVANCE_DELAY_MS = 950;
 
 const continentBarEl =
@@ -53,8 +57,8 @@ const errorBoxEl =
 let activeDataset = {
   key: 'countries',
   label: 'World Countries',
-  flagDir: './country-flags',
-  outlineDir: './country-outlines',
+  flagDir: rootAsset('country-flags'),
+  outlineDir: rootAsset('country-outlines'),
 };
 
 let quizStageEl = null;
@@ -167,8 +171,8 @@ function normalizeItem(raw) {
   const id = String(raw?.id ?? '').trim().toLowerCase();
   const name = String(raw?.name ?? raw?.country ?? raw?.state ?? id).trim();
   const capital = formatCapital(raw?.capital);
-  const flagDir = activeDataset?.flagDir || './country-flags';
-  const outlineDir = activeDataset?.outlineDir || './country-outlines';
+  const flagDir = activeDataset?.flagDir || rootAsset('country-flags');
+  const outlineDir = activeDataset?.outlineDir || rootAsset('country-outlines');
 
   return {
     ...raw,

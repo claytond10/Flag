@@ -305,8 +305,8 @@ button:disabled {
       <nav class="site-nav" aria-label="Primary">
         <a href="./index.html">Home</a>
         <a href="./match/match.html">Flag Match</a>
-        <a href="./viewer.html" aria-current="page">Flag Viewer</a>
-        <a href="./quiz.html">Flag Quiz</a>
+        <a href="./viewer/viewer.html" aria-current="page">Flag Viewer</a>
+        <a href="./quiz/quiz.html">Flag Quiz</a>
       </nav>
     </header>
 

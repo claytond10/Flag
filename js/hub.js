@@ -19,13 +19,13 @@ const DEFAULT_CARDS = [
   {
     id: 'viewer',
     title: 'Flag Viewer',
-    href: './viewer.html',
+    href: './viewer/viewer.html',
     description: 'Browse flags, outlines, and quick facts.',
   },
   {
     id: 'quiz',
     title: 'Flag Quiz',
-    href: './quiz.html',
+    href: './quiz/quiz.html',
     description: 'Test recognition with playful multiple-choice rounds.',
   },
 ];

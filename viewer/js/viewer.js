@@ -1,8 +1,12 @@
-// js/viewer.js
-import { loadActiveItems } from './data.js';
-import { getAvailableContinents, filterByContinent } from './continent-filter.js';
+// viewer/js/viewer.js
+import { loadActiveItems } from '../../js/data.js';
+import { getAvailableContinents, filterByContinent } from '../../js/continent-filter.js';
 
-const CONTINENT_OUTLINE_DIR = './continent-outlines';
+const ROOT_URL = new URL('../../', import.meta.url);
+const rootAsset = (relPath) =>
+  new URL(String(relPath || '').replace(/^\.?\//, ''), ROOT_URL).href;
+
+const CONTINENT_OUTLINE_DIR = rootAsset('continent-outlines');
 
 const gridEl =
   document.getElementById('flag-grid') ||
@@ -37,7 +41,7 @@ const searchInputEl =
 
 const countEls = Array.from(
   document.querySelectorAll(
-    '#entries-count, #viewer-count, #flag-count, #count-badge, .entries-count, .viewer-count, .flag-count, [data-count]'
+    '#count-label, #entries-count, #viewer-count, #flag-count, #count-badge, .count-label, .entries-count, .viewer-count, .flag-count, [data-count]'
   )
 );
 
@@ -52,8 +56,8 @@ const errorBoxEl =
 let activeDataset = {
   key: 'countries',
   label: 'World Countries',
-  flagDir: './country-flags',
-  outlineDir: './country-outlines',
+  flagDir: rootAsset('country-flags'),
+  outlineDir: rootAsset('country-outlines'),
 };
 
 let allItems = [];
@@ -109,14 +113,27 @@ function clearError() {
   errorBoxEl.textContent = '';
 }
 
+function resolveAssetPath(value, fallbackDir, id) {
+  const raw = String(value ?? '').trim();
+  if (raw) {
+    if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+    return rootAsset(raw);
+  }
+  return `${fallbackDir}/${id}.svg`;
+}
+
 function normalizeItem(raw) {
   const id = String(raw?.id ?? '').trim().toLowerCase();
   const name = String(raw?.name ?? raw?.country ?? raw?.state ?? id).trim();
   const continent = String(raw?.continent ?? '').trim();
   const capital = formatList(raw?.capital);
   const language = formatList(raw?.language ?? raw?.languages);
-  const flagDir = activeDataset?.flagDir || './country-flags';
-  const outlineDir = activeDataset?.outlineDir || './country-outlines';
+  const flagDir = activeDataset?.flagDir
+    ? rootAsset(activeDataset.flagDir)
+    : rootAsset('country-flags');
+  const outlineDir = activeDataset?.outlineDir
+    ? rootAsset(activeDataset.outlineDir)
+    : rootAsset('country-outlines');
 
   return {
     ...raw,
@@ -125,8 +142,8 @@ function normalizeItem(raw) {
     continent,
     capital,
     language,
-    flagSvg: String(raw?.flagSvg || `${flagDir}/${id}.svg`).trim(),
-    outlineSvg: String(raw?.outlineSvg || `${outlineDir}/${id}.svg`).trim(),
+    flagSvg: resolveAssetPath(raw?.flagSvg, flagDir, id),
+    outlineSvg: resolveAssetPath(raw?.outlineSvg, outlineDir, id),
   };
 }
 
@@ -147,7 +164,6 @@ function updateCount(count) {
     el.textContent = text;
   }
 
-  // Fallback: if no explicit count selector matched, look for a small badge/pill currently showing "0 entries"
   if (countEls.length === 0) {
     const candidates = Array.from(document.querySelectorAll('span, div, p'));
     for (const el of candidates) {
@@ -339,7 +355,16 @@ async function init() {
     if (Array.isArray(loaded)) {
       allItems = loaded.map(normalizeItem).filter((item) => item.id);
     } else if (loaded && Array.isArray(loaded.items)) {
-      if (loaded.dataset) activeDataset = loaded.dataset;
+      if (loaded.dataset) {
+        activeDataset = {
+          ...activeDataset,
+          ...loaded.dataset,
+          flagDir: loaded.dataset.flagDir ? rootAsset(loaded.dataset.flagDir) : activeDataset.flagDir,
+          outlineDir: loaded.dataset.outlineDir
+            ? rootAsset(loaded.dataset.outlineDir)
+            : activeDataset.outlineDir,
+        };
+      }
       allItems = loaded.items.map(normalizeItem).filter((item) => item.id);
     } else {
       throw new Error('Unexpected return value from loadActiveItems().');
