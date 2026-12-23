@@ -311,6 +311,22 @@ function createCardImgHtml(item, side) {
   `;
 }
 
+function renderTwoColCardInner(item, side, isMatched) {
+  const imgHtml = createCardImgHtml(item, side);
+  // In Outline -> Flag mode, show the country name next to the flag at all times,
+  // and never show the name on the outline (left) card.
+  if (side === 'right') {
+    return `
+      ${imgHtml}
+      <span class="match-card-label">${escapeHtml(item.name)}</span>
+    `;
+  }
+  if (isMatched) {
+    return imgHtml;
+  }
+  return imgHtml;
+}
+
 function createTwoColCard(item, side) {
   const btn = document.createElement('button');
   btn.type = 'button';
@@ -319,19 +335,15 @@ function createTwoColCard(item, side) {
   btn.dataset.side = side;
 
   const isMatched = matchedIds.has(item.id);
-  const imgHtml = createCardImgHtml(item, side);
-
+  if (side === 'right') {
+    btn.classList.add('has-flag-label');
+  }
   if (isMatched) {
     btn.classList.add('is-matched');
     btn.disabled = true;
-    btn.innerHTML = `
-      ${imgHtml}
-      <span class="match-card-label">${escapeHtml(item.name)}</span>
-    `;
-  } else {
-    btn.innerHTML = imgHtml;
   }
 
+  btn.innerHTML = renderTwoColCardInner(item, side, isMatched);
   btn.addEventListener('click', () => handleTwoColClick(side, item.id));
   return btn;
 }
@@ -375,18 +387,12 @@ function checkTwoColMatch() {
       leftBtn.classList.remove('is-selected');
       leftBtn.classList.add('is-matched');
       leftBtn.disabled = true;
-      leftBtn.innerHTML = `
-        ${createCardImgHtml(matchedItem, 'left')}
-        <span class="match-card-label">${escapeHtml(matchedItem.name)}</span>
-      `;
+      leftBtn.innerHTML = renderTwoColCardInner(matchedItem, 'left', true);
 
       rightBtn.classList.remove('is-selected');
-      rightBtn.classList.add('is-matched');
+      rightBtn.classList.add('is-matched', 'has-flag-label');
       rightBtn.disabled = true;
-      rightBtn.innerHTML = `
-        ${createCardImgHtml(matchedItem, 'right')}
-        <span class="match-card-label">${escapeHtml(matchedItem.name)}</span>
-      `;
+      rightBtn.innerHTML = renderTwoColCardInner(matchedItem, 'right', true);
     }
 
     updateProgress();
