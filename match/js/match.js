@@ -17,7 +17,7 @@ const CARD_BACKS = Array.from({ length: 12 }, (_, i) => {
   return {
     id: `back-${num}`,
     label: `Back ${num}`,
-    src: rootAsset(`data/cards/back-${num}.svg`),
+    src: rootAsset(`data/card-backs/back-${num}.svg`),
   };
 });
 
