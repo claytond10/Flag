@@ -3,6 +3,7 @@ import { loadActiveItems } from './data.js';
 import { getAvailableContinents, filterByContinent } from './continent-filter.js';
 
 const CONTINENT_OUTLINE_DIR = './continent-outlines';
+const AUTO_ADVANCE_DELAY_MS = 950;
 
 const continentBarEl =
   document.getElementById('continent-banner') ||
@@ -13,21 +14,33 @@ const continentBarEl =
 const scoreEl =
   document.getElementById('quiz-score') ||
   document.getElementById('score-label') ||
-  document.querySelector('.quiz-score');
+  document.getElementById('score') ||
+  document.querySelector('[data-stat="score"]') ||
+  document.querySelector('.quiz-score, .score-label, .score');
 
 const streakEl =
   document.getElementById('quiz-streak') ||
   document.getElementById('streak-label') ||
-  document.querySelector('.quiz-streak');
+  document.getElementById('streak') ||
+  document.querySelector('[data-stat="streak"]') ||
+  document.querySelector('.quiz-streak, .streak-label, .streak');
 
 const questionCountEl =
   document.getElementById('quiz-question-count') ||
   document.getElementById('question-label') ||
-  document.querySelector('.quiz-question-count');
+  document.getElementById('question-count') ||
+  document.getElementById('question-progress') ||
+  document.querySelector('[data-stat="question"]') ||
+  document.querySelector('.quiz-question-count, .question-label, .question-count, .question-progress');
+
+const statsContainerEl =
+  document.getElementById('quiz-stats') ||
+  document.querySelector('.quiz-stats, .stats-bar');
 
 const newQuizBtn =
   document.getElementById('new-quiz-btn') ||
-  document.getElementById('restart-quiz-btn');
+  document.getElementById('restart-quiz-btn') ||
+  document.querySelector('[data-action="new-quiz"]');
 
 const modeButtons = Array.from(
   document.querySelectorAll('[data-quiz-mode], [data-mode], .quiz-mode-btn, .mode-btn')
@@ -53,6 +66,14 @@ let currentIndex = 0;
 let score = 0;
 let streak = 0;
 let answered = false;
+let advanceTimerId = null;
+
+function clearAutoAdvanceTimer() {
+  if (advanceTimerId !== null) {
+    window.clearTimeout(advanceTimerId);
+    advanceTimerId = null;
+  }
+}
 
 function escapeHtml(value) {
   return String(value ?? '')
@@ -126,7 +147,6 @@ function getOrCreateStage() {
     document.querySelector('.quiz-container');
 
   if (existing) {
-    // Remove any duplicate stages if an earlier run appended extras
     document.querySelectorAll('#quiz-stage, .quiz-stage').forEach((el) => {
       if (el !== existing) el.remove();
     });
@@ -161,16 +181,37 @@ function normalizeItem(raw) {
   };
 }
 
+function setStatText(target, prefix, valueText) {
+  if (!target) return false;
+  const childMatch = Array.from(target.querySelectorAll('span, strong, b, em')).find((el) =>
+    el.textContent.toLowerCase().includes(prefix.toLowerCase())
+  );
+  if (childMatch) {
+    childMatch.textContent = `${prefix}${valueText}`;
+    return true;
+  }
+  target.textContent = `${prefix}${valueText}`;
+  return true;
+}
+
 function updateStats() {
-  if (scoreEl) {
-    scoreEl.textContent = `Score: ${score}`;
-  }
-  if (streakEl) {
-    streakEl.textContent = `Streak: ${streak}`;
-  }
-  if (questionCountEl) {
-    const shown = questions.length === 0 ? 0 : Math.min(currentIndex + 1, questions.length);
-    questionCountEl.textContent = `Question: ${shown} / ${questions.length}`;
+  const shown = questions.length === 0 ? 0 : Math.min(currentIndex + 1, questions.length);
+  const questionText = `${shown} / ${questions.length}`;
+
+  const updatedScore = setStatText(scoreEl, 'Score: ', String(score));
+  const updatedStreak = setStatText(streakEl, 'Streak: ', String(streak));
+  const updatedQuestion = setStatText(questionCountEl, 'Question: ', questionText);
+
+  if ((!updatedScore || !updatedStreak || !updatedQuestion) && statsContainerEl) {
+    const spans = Array.from(statsContainerEl.querySelectorAll('span, div, p')).filter(
+      (el) => el.children.length === 0
+    );
+    for (const el of spans) {
+      const txt = el.textContent || '';
+      if (/^score\s*:/i.test(txt)) el.textContent = `Score: ${score}`;
+      else if (/^streak\s*:/i.test(txt)) el.textContent = `Streak: ${streak}`;
+      else if (/^question\s*:/i.test(txt)) el.textContent = `Question: ${questionText}`;
+    }
   }
 }
 
@@ -265,6 +306,7 @@ function buildQuestions(pool, mode) {
 }
 
 function renderQuestion() {
+  clearAutoAdvanceTimer();
   const stage = getOrCreateStage();
   stage.innerHTML = '';
   updateStats();
@@ -282,11 +324,11 @@ function renderQuestion() {
     stage.innerHTML = `
       <div class="quiz-summary">
         <h2>Quiz Complete!</h2>
-        <p>Final Score: <strong>${score}</strong> / ${questions.length} (Best/Current Streak: <strong>${streak}</strong>)</p>
+        <p>Final Score: <strong>${score}</strong> / ${questions.length} (Current Streak: <strong>${streak}</strong>)</p>
         <button type="button" class="quiz-next-btn" id="play-again-btn">Play Again</button>
       </div>
     `;
-    document.getElementById('play-again-btn')?.addEventListener('click', () => startQuiz());
+    stage.querySelector('#play-again-btn')?.addEventListener('click', () => startQuiz());
     return;
   }
 
@@ -331,6 +373,7 @@ function renderQuestion() {
 function handleAnswer(chosenId, q) {
   if (answered) return;
   answered = true;
+  clearAutoAdvanceTimer();
 
   const stage = getOrCreateStage();
   const isCorrect = chosenId === q.target.id;
@@ -362,18 +405,21 @@ function handleAnswer(chosenId, q) {
       <span class="quiz-feedback ${isCorrect ? 'is-correct' : 'is-wrong'}">
         ${isCorrect ? 'Correct!' : `Not quite — answer: ${escapeHtml(answerText)}`}
       </span>
-      <button type="button" class="quiz-next-btn" id="quiz-next-btn">
-        ${isLast ? 'See Results' : 'Next Question'}
-      </button>
+      <span class="quiz-auto-status">
+        ${isLast ? 'Showing summary shortly...' : 'Advancing to next question...'}
+      </span>
     `;
-    footer.querySelector('#quiz-next-btn')?.addEventListener('click', () => {
-      currentIndex += 1;
-      renderQuestion();
-    });
   }
+
+  advanceTimerId = window.setTimeout(() => {
+    advanceTimerId = null;
+    currentIndex += 1;
+    renderQuestion();
+  }, AUTO_ADVANCE_DELAY_MS);
 }
 
 function startQuiz() {
+  clearAutoAdvanceTimer();
   score = 0;
   streak = 0;
   currentIndex = 0;
