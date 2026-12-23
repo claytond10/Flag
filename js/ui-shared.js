@@ -51,7 +51,7 @@ export function resolveAssetPath(value, fallbackDir, id) {
     if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
     return rootAsset(raw);
   }
-  return `${fallbackDir}/${id}.svg`;
+  return id ? `${fallbackDir}/${id}.svg` : '';
 }
 
 export function getContinentOutlinePaths(continent) {
@@ -110,8 +110,9 @@ export function renderContinentBar(barEl, { items, datasetKey, selectedContinent
       btn.textContent = 'All Continents';
     } else {
       const { primary, fallback } = getContinentOutlinePaths(continent);
+      const fallbackLiteral = escapeHtml(JSON.stringify(fallback));
       const onError = fallback
-        ? `if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${escapeHtml(fallback)}';}else{this.remove();}`
+        ? `if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src=${fallbackLiteral};}else{this.remove();}`
         : `this.remove();`;
       btn.innerHTML = `<img class="continent-outline-icon" src="${escapeHtml(primary)}" alt="${escapeHtml(continent)} outline" onerror="${onError}" /><span>${escapeHtml(continent)}</span>`;
     }

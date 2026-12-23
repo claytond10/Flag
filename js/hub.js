@@ -30,37 +30,81 @@ const DEFAULT_CARDS = [
   },
 ];
 
+const readStorage = (key, fallback = null) => {
+  try {
+    const val = window.localStorage.getItem(key);
+    return val ?? fallback;
+  } catch (_) {
+    return fallback;
+  }
+};
+
+const writeStorage = (key, val) => {
+  try {
+    if (val == null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, val);
+  } catch (_) {
+    // Ignore storage quota/privacy mode errors
+  }
+};
+
 function getLauncherOrder() {
   try {
-    const raw = window.localStorage.getItem(STORAGE_ORDER_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
-    if (Array.isArray(parsed) && parsed.length > 0) {
+    const parsed = JSON.parse(readStorage(STORAGE_ORDER_KEY, 'null'));
+    if (Array.isArray(parsed) && parsed.length) {
       const byId = new Map(DEFAULT_CARDS.map((c) => [c.id, c]));
       const ordered = parsed.map((id) => byId.get(id)).filter(Boolean);
       const missing = DEFAULT_CARDS.filter((c) => !parsed.includes(c.id));
       return [...ordered, ...missing];
     }
   } catch (_) {
-    // Ignore storage errors
+    // Ignore malformed JSON
   }
   return [...DEFAULT_CARDS];
 }
 
-function saveLauncherOrder(cards) {
-  try {
-    window.localStorage.setItem(
-      STORAGE_ORDER_KEY,
-      JSON.stringify(cards.map((c) => c.id))
-    );
-  } catch (_) {
-    // Ignore storage errors
-  }
+function renderLauncherList(datasetKey) {
+  const listEl = document.getElementById('launcher-list');
+  if (!listEl) return;
+
+  const dataset = DATASETS[datasetKey] || DATASETS.countries;
+  const cards = getLauncherOrder();
+  listEl.innerHTML = '';
+
+  const swapCards = (fromIdx, toIdx) => {
+    if (toIdx < 0 || toIdx >= cards.length) return;
+    const next = [...cards];
+    [next[fromIdx], next[toIdx]] = [next[toIdx], next[fromIdx]];
+    writeStorage(STORAGE_ORDER_KEY, JSON.stringify(next.map((c) => c.id)));
+    renderLauncherList(datasetKey);
+  };
+
+  cards.forEach((card, index) => {
+    const article = document.createElement('article');
+    article.className = 'launcher-card';
+    article.dataset.cardId = card.id;
+
+    const linkHref = `${card.href}?dataset=${encodeURIComponent(datasetKey)}`;
+    article.innerHTML = `
+      <div class="launcher-card-body">
+        <h2><a href="${linkHref}">${card.title}</a></h2>
+        <p>${card.description} (${dataset.label})</p>
+      </div>
+      <div class="launcher-card-actions">
+        <button type="button" class="move-up-btn" ${index === 0 ? 'disabled' : ''} aria-label="Move ${card.title} up">↑</button>
+        <button type="button" class="move-down-btn" ${index === cards.length - 1 ? 'disabled' : ''} aria-label="Move ${card.title} down">↓</button>
+      </div>
+    `;
+
+    article.querySelector('.move-up-btn')?.addEventListener('click', () => swapCards(index, index - 1));
+    article.querySelector('.move-down-btn')?.addEventListener('click', () => swapCards(index, index + 1));
+    listEl.appendChild(article);
+  });
 }
 
 function applyDatasetToPage(rawKey, { updateUrl = true } = {}) {
   const key = normalizeDatasetKey(rawKey) || 'countries';
   const dataset = DATASETS[key];
-
   saveDatasetKey(key);
 
   if (updateUrl) {
@@ -70,20 +114,16 @@ function applyDatasetToPage(rawKey, { updateUrl = true } = {}) {
   }
 
   document.querySelectorAll('#dataset-switcher [data-dataset]').forEach((btn) => {
-    const btnKey = normalizeDatasetKey(btn.getAttribute('data-dataset'));
-    btn.classList.toggle('active', btnKey === key);
-    btn.setAttribute('aria-pressed', String(btnKey === key));
+    const active = normalizeDatasetKey(btn.getAttribute('data-dataset')) === key;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
   });
 
   const nameEl = document.getElementById('active-dataset-name');
-  if (nameEl) {
-    nameEl.textContent = dataset.label;
-  }
+  if (nameEl) nameEl.textContent = dataset.label;
 
   const helpEl = document.getElementById('dataset-help');
-  if (helpEl) {
-    helpEl.textContent = `All pages will use ${dataset.label} (${dataset.jsonPath}).`;
-  }
+  if (helpEl) helpEl.textContent = `All pages will use ${dataset.label} (${dataset.jsonPath}).`;
 
   document.querySelectorAll('a[href]').forEach((anchor) => {
     const rawHref = anchor.getAttribute('href');
@@ -111,120 +151,44 @@ function applyDatasetToPage(rawKey, { updateUrl = true } = {}) {
   renderLauncherList(key);
 }
 
-function renderLauncherList(datasetKey) {
-  const listEl = document.getElementById('launcher-list');
-  if (!listEl) return;
-
-  const dataset = DATASETS[datasetKey] || DATASETS.countries;
-  const cards = getLauncherOrder();
-  listEl.innerHTML = '';
-
-  cards.forEach((card, index) => {
-    const article = document.createElement('article');
-    article.className = 'launcher-card';
-    article.dataset.cardId = card.id;
-
-    const linkHref = `${card.href}?dataset=${encodeURIComponent(datasetKey)}`;
-
-    article.innerHTML = `
-      <div class="launcher-card-body">
-        <h2><a href="${linkHref}">${card.title}</a></h2>
-        <p>${card.description} (${dataset.label})</p>
-      </div>
-      <div class="launcher-card-actions">
-        <button type="button" class="move-up-btn" ${index === 0 ? 'disabled' : ''} aria-label="Move ${card.title} up">↑</button>
-        <button type="button" class="move-down-btn" ${index === cards.length - 1 ? 'disabled' : ''} aria-label="Move ${card.title} down">↓</button>
-      </div>
-    `;
-
-    article.querySelector('.move-up-btn')?.addEventListener('click', () => {
-      if (index === 0) return;
-      const next = [...cards];
-      [next[index - 1], next[index]] = [next[index], next[index - 1]];
-      saveLauncherOrder(next);
-      renderLauncherList(datasetKey);
-    });
-
-    article.querySelector('.move-down-btn')?.addEventListener('click', () => {
-      if (index === cards.length - 1) return;
-      const next = [...cards];
-      [next[index], next[index + 1]] = [next[index + 1], next[index]];
-      saveLauncherOrder(next);
-      renderLauncherList(datasetKey);
-    });
-
-    listEl.appendChild(article);
-  });
-}
-
-function initDatasetSwitcher() {
+function initHub() {
   const switcher = document.getElementById('dataset-switcher');
-  if (!switcher) return;
-
-  switcher.addEventListener('click', (event) => {
-    const button = event.target.closest('button[data-dataset]');
-    if (!button) return;
-    const chosenKey = button.getAttribute('data-dataset');
-    applyDatasetToPage(chosenKey, { updateUrl: true });
+  switcher?.addEventListener('click', (event) => {
+    const btn = event.target.closest('button[data-dataset]');
+    if (btn) applyDatasetToPage(btn.getAttribute('data-dataset'), { updateUrl: true });
   });
-
   window.addEventListener('popstate', () => {
     applyDatasetToPage(getActiveDatasetKey(), { updateUrl: false });
   });
-}
 
-function initThemeSwitcher() {
   const themeSwitcher = document.getElementById('theme-switcher');
-  const nameEl = document.getElementById('active-theme-name');
-  if (!themeSwitcher) return;
+  const themeNameEl = document.getElementById('active-theme-name');
+  if (themeSwitcher) {
+    const setTheme = (themeName) => {
+      if (!themeName) return;
+      document.documentElement.setAttribute('data-theme', themeName);
+      writeStorage(STORAGE_THEME_KEY, themeName);
+      themeSwitcher.querySelectorAll('button[data-theme-choice]').forEach((btn) => {
+        const match = btn.getAttribute('data-theme-choice') === themeName;
+        btn.classList.toggle('active', match);
+        if (match && themeNameEl) themeNameEl.textContent = btn.textContent.trim();
+      });
+    };
 
-  const setTheme = (themeName) => {
-    if (!themeName) return;
-    document.documentElement.setAttribute('data-theme', themeName);
-    try {
-      window.localStorage.setItem(STORAGE_THEME_KEY, themeName);
-    } catch (_) {
-      // Ignore storage errors
-    }
-    themeSwitcher.querySelectorAll('button[data-theme-choice]').forEach((btn) => {
-      const isMatch = btn.getAttribute('data-theme-choice') === themeName;
-      btn.classList.toggle('active', isMatch);
-      if (isMatch && nameEl) {
-        nameEl.textContent = btn.textContent.trim();
-      }
+    themeSwitcher.addEventListener('click', (event) => {
+      const btn = event.target.closest('button[data-theme-choice]');
+      if (btn) setTheme(btn.getAttribute('data-theme-choice'));
     });
-  };
 
-  themeSwitcher.addEventListener('click', (event) => {
-    const btn = event.target.closest('button[data-theme-choice]');
-    if (!btn) return;
-    setTheme(btn.getAttribute('data-theme-choice'));
-  });
-
-  let savedTheme = 'ocean';
-  try {
-    savedTheme = window.localStorage.getItem(STORAGE_THEME_KEY) || 'ocean';
-  } catch (_) {
-    // Ignore storage errors
+    setTheme(readStorage(STORAGE_THEME_KEY, 'ocean') || 'ocean');
   }
-  setTheme(savedTheme);
-}
 
-function initResetOrderButton() {
-  const resetBtn = document.getElementById('reset-order-btn');
-  if (!resetBtn) return;
-
-  resetBtn.addEventListener('click', () => {
-    try {
-      window.localStorage.removeItem(STORAGE_ORDER_KEY);
-    } catch (_) {
-      // Ignore storage errors
-    }
+  document.getElementById('reset-order-btn')?.addEventListener('click', () => {
+    writeStorage(STORAGE_ORDER_KEY, null);
     renderLauncherList(getActiveDatasetKey());
   });
+
+  applyDatasetToPage(getActiveDatasetKey(), { updateUrl: false });
 }
 
-initDatasetSwitcher();
-initThemeSwitcher();
-initResetOrderButton();
-applyDatasetToPage(getActiveDatasetKey(), { updateUrl: false });
+initHub();

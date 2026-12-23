@@ -45,24 +45,19 @@
   --header-border: #fed7aa;
   --header-shadow: rgba(234, 88, 12, 0.08);
   --heading-ink: #9a3412;
-
   --nav-bg: #ffedd5;
   --nav-hover: #fed7aa;
   --nav-border: #fdba74;
   --nav-ink: #9a3412;
-
   --grad-start: #ea580c;
   --grad-end: #e11d48;
   --grad-hover-start: #c2410c;
   --grad-hover-end: #be123c;
-
   --accent-soft-bg: #ffedd5;
   --accent-soft-ink: #9a3412;
   --accent-2-bg: #ffe4e6;
   --accent-2-ink: #9f1239;
-  --accent-3-bg: #fef3c7;
   --accent-3-ink: #92400e;
-
   --panel-border: #fecdd3;
   --panel-grad: linear-gradient(120deg, #ffffff 0%, #fff1f2 100%);
   --focus-border: #ea580c;
@@ -74,24 +69,20 @@
   --header-border: #a7f3d0;
   --header-shadow: rgba(5, 150, 105, 0.08);
   --heading-ink: #065f46;
-
   --nav-bg: #d1fae5;
   --nav-hover: #a7f3d0;
   --nav-border: #6ee7b7;
   --nav-ink: #065f46;
-
   --grad-start: #059669;
   --grad-end: #65a30d;
   --grad-hover-start: #047857;
   --grad-hover-end: #4d7c0f;
-
   --accent-soft-bg: #d1fae5;
   --accent-soft-ink: #065f46;
   --accent-2-bg: #ecfccb;
   --accent-2-ink: #3f6212;
   --accent-3-bg: #fef9c3;
   --accent-3-ink: #854d0e;
-
   --panel-border: #a7f3d0;
   --panel-grad: linear-gradient(120deg, #ffffff 0%, #ecfdf5 100%);
   --focus-border: #059669;
@@ -103,24 +94,20 @@
   --header-border: #ddd6fe;
   --header-shadow: rgba(124, 58, 237, 0.08);
   --heading-ink: #5b21b6;
-
   --nav-bg: #ede9fe;
   --nav-hover: #ddd6fe;
   --nav-border: #c4b5fd;
   --nav-ink: #5b21b6;
-
   --grad-start: #7c3aed;
   --grad-end: #db2777;
   --grad-hover-start: #6d28d9;
   --grad-hover-end: #be185d;
-
   --accent-soft-bg: #ede9fe;
   --accent-soft-ink: #5b21b6;
   --accent-2-bg: #fce7f3;
   --accent-2-ink: #9d174d;
   --accent-3-bg: #e0e7ff;
   --accent-3-ink: #3730a3;
-
   --panel-border: #f5d0fe;
   --panel-grad: linear-gradient(120deg, #ffffff 0%, #fdf4ff 100%);
   --focus-border: #7c3aed;
@@ -139,6 +126,15 @@ body {
   max-width: 1120px;
   margin: 0 auto;
   padding: 0.75rem 1rem 2rem;
+}
+
+.page-shell.match-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 0.5rem 1rem 0.75rem;
+  overflow: hidden;
 }
 
 .site-header {
@@ -183,7 +179,9 @@ body {
   background: var(--nav-hover);
 }
 
-.site-nav a[aria-current="page"] {
+.site-nav a[aria-current="page"],
+button.active,
+.continent-btn.active {
   background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
   color: #ffffff;
   border-color: transparent;
@@ -225,52 +223,74 @@ button:disabled {
   font-weight: 600;
 }
 
-.continent-banner {
+.dataset-banner,
+.theme-banner,
+.continent-banner,
+.continent-filter {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
-  gap: 0.45rem;
+  gap: 0.45rem 0.75rem;
   margin-bottom: 0.9rem;
-  padding: 0.55rem 0.65rem;
+  padding: 0.65rem 0.9rem;
   border: 1px solid var(--panel-border);
   border-radius: 12px;
   background: var(--panel-grad);
-  box-shadow: 0 2px 8px var(--header-shadow);
+  box-shadow: 0 2px 10px var(--header-shadow);
 }
 
-.continent-banner[hidden] {
+.dataset-banner,
+.theme-banner {
+  justify-content: space-between;
+  padding: 0.85rem 1rem;
+}
+
+.continent-banner[hidden],
+.continent-filter[hidden] {
   display: none;
 }
 
+.continent-btn,
 .continent-chip {
-  display: flex;
-  flex-direction: column;
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.2rem;
-  min-width: 84px;
-  padding: 0.4rem 0.6rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
+  gap: 0.4rem;
+  min-height: 34px;
+  padding: 0.3rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
 }
 
+.continent-btn:hover:not(:disabled),
 .continent-chip:hover:not(:disabled) {
   background: var(--nav-bg);
   border-color: var(--focus-border);
+  color: var(--nav-ink);
+  transform: translateY(-1px);
 }
 
-.continent-chip.active {
-  background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
-  color: #ffffff;
-  border-color: transparent;
+.continent-btn:focus-visible,
+.continent-chip:focus-visible {
+  outline: 2px solid var(--focus-border);
+  outline-offset: 2px;
 }
 
+.continent-outline-icon,
 .continent-icon {
-  display: flex;
-  width: 44px;
-  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 18px;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .continent-icon svg {
@@ -278,241 +298,14 @@ button:disabled {
   height: 100%;
 }
 
+.continent-btn.active .continent-outline-icon,
+.continent-chip.active .continent-icon {
+  filter: brightness(0) invert(1);
+}
+
 .continent-label {
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
 }
-```[cite: 17]
-
-### `viewer.html`
-
-```html
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flag Viewer</title>
-  <link rel="stylesheet" href="./css/shared.css" />
-  <link rel="stylesheet" href="./css/viewer.css" />
-</head>
-<body>
-  <main class="page-shell">
-    <header class="site-header">
-      <h1>Flag Viewer</h1>
-      <nav class="site-nav" aria-label="Primary">
-        <a href="./index.html">Home</a>
-        <a href="./match/match.html">Flag Match</a>
-        <a href="./viewer/viewer.html" aria-current="page">Flag Viewer</a>
-        <a href="./quiz/quiz.html">Flag Quiz</a>
-      </nav>
-    </header>
-
-    <section id="continent-banner" class="continent-banner" role="group" aria-label="Filter by continent" hidden></section>
-
-    <section id="detail-panel" class="detail-panel" aria-live="polite">
-      <p class="detail-placeholder">Click any flag card below to view its capital and details.</p>
-    </section>
-
-    <div class="viewer-toolbar">
-      <span id="count-label" class="count-label">0 entries</span>
-      <input
-        type="search"
-        id="search-input"
-        class="search-input"
-        placeholder="Filter by name, capital, or language..."
-        aria-label="Filter items"
-      />
-    </div>
-
-    <p id="error-box" class="error" hidden></p>
-
-    <section id="flag-grid" class="flag-grid" aria-label="All flags"></section>
-  </main>
-
-  <script type="module" src="./js/viewer.js"></script>
-</body>
-</html>
-```[cite: 8]
-
-### `js/viewer.js`
-
-```javascript
-// js/viewer.js
-import { DATASETS, loadActiveItems } from './data.js';
-import { renderContinentBanner } from './continents.js';
-
-const state = {
-  dataset: DATASETS.countries,
-  items: [],
-  selectedContinent: 'all',
-  filterText: '',
-  selectedId: null,
-  error: null,
-};
-
-const els = {
-  continentBanner: document.getElementById('continent-banner'),
-  detailPanel: document.getElementById('detail-panel'),
-  countLabel: document.getElementById('count-label'),
-  searchInput: document.getElementById('search-input'),
-  errorBox: document.getElementById('error-box'),
-  flagGrid: document.getElementById('flag-grid'),
-};
-
-function getFilteredItems() {
-  const q = state.filterText.trim().toLowerCase();
-  return state.items.filter((item) => {
-    const matchesContinent =
-      state.selectedContinent === 'all' ||
-      !state.dataset.hasLanguage ||
-      item.continent === state.selectedContinent;
-
-    if (!matchesContinent) return false;
-    if (!q) return true;
-
-    return (
-      item.name.toLowerCase().includes(q) ||
-      item.capital.toLowerCase().includes(q) ||
-      item.primaryLanguage.toLowerCase().includes(q) ||
-      item.stateFlower.toLowerCase().includes(q) ||
-      item.stateBird.toLowerCase().includes(q) ||
-      item.continent.toLowerCase().includes(q) ||
-      item.id.toLowerCase().includes(q)
-    );
-  });
-}
-
-function appendFact(container, label, value) {
-  if (!value) return;
-  const span = document.createElement('span');
-  const strong = document.createElement('strong');
-  strong.textContent = `${label}: `;
-  span.append(strong, value);
-  container.append(span);
-}
-
-function renderDetail() {
-  const selected = state.items.find((item) => item.id === state.selectedId);
-  els.detailPanel.replaceChildren();
-
-  if (!selected) {
-    const p = document.createElement('p');
-    p.className = 'detail-placeholder';
-    const extras = state.dataset.hasLanguage
-      ? ' and primary language'
-      : state.dataset.hasStateSymbols
-        ? ', state flower, and state bird'
-        : '';
-    p.textContent = `Click any ${state.dataset.singular} flag card below to view its capital${extras}.`;
-    els.detailPanel.append(p);
-    return;
-  }
-
-  const wrap = document.createElement('div');
-  wrap.className = 'detail-content';
-
-  const img = document.createElement('img');
-  img.className = 'detail-flag';
-  img.src = selected.flagSvg;
-  img.alt = `${selected.name} flag`;
-
-  const meta = document.createElement('div');
-  meta.className = 'detail-meta';
-
-  const title = document.createElement('h2');
-  title.textContent = selected.name;
-
-  const facts = document.createElement('div');
-  facts.className = 'detail-facts';
-
-  appendFact(facts, 'Capital', selected.capital);
-
-  if (state.dataset.hasLanguage) {
-    appendFact(facts, 'Primary Language', selected.primaryLanguage);
-  }
-
-  if (state.dataset.hasStateSymbols) {
-    appendFact(facts, 'State Flower', selected.stateFlower);
-    appendFact(facts, 'State Bird', selected.stateBird);
-  }
-
-  meta.append(title, facts);
-  wrap.append(img, meta);
-  els.detailPanel.append(wrap);
-}
-
-function renderGrid() {
-  const visible = getFilteredItems();
-  els.countLabel.textContent = `${visible.length} of ${state.items.length} ${state.dataset.plural} (${state.dataset.label})`;
-
-  if (state.error) {
-    els.errorBox.textContent = state.error;
-    els.errorBox.hidden = false;
-  } else {
-    els.errorBox.textContent = '';
-    els.errorBox.hidden = true;
-  }
-
-  els.flagGrid.replaceChildren();
-  for (const item of visible) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'country-card';
-    btn.classList.toggle('selected', item.id === state.selectedId);
-    btn.setAttribute('aria-pressed', String(item.id === state.selectedId));
-    btn.addEventListener('click', () => {
-      state.selectedId = item.id;
-      renderDetail();
-      renderGrid();
-    });
-
-    const img = document.createElement('img');
-    img.src = item.flagSvg;
-    img.alt = `${item.name} flag`;
-
-    const name = document.createElement('span');
-    name.className = 'country-name';
-    name.textContent = item.name;
-
-    btn.append(img, name);
-    els.flagGrid.append(btn);
-  }
-}
-
-function updateContinentBanner() {
-  const isCountries = state.dataset.key === 'countries';
-  els.continentBanner.hidden = !isCountries;
-  if (!isCountries) return;
-
-  renderContinentBanner(els.continentBanner, state.selectedContinent, (nextKey) => {
-    state.selectedContinent = nextKey;
-    updateContinentBanner();
-    renderGrid();
-  });
-}
-
-els.searchInput.addEventListener('input', (event) => {
-  state.filterText = event.target.value;
-  renderGrid();
-});
-
-loadActiveItems()
-  .then(({ dataset, items }) => {
-    state.dataset = dataset;
-    state.items = items;
-    state.selectedContinent = 'all';
-    document.title = `Flag Viewer — ${dataset.label}`;
-    els.searchInput.placeholder = dataset.hasLanguage
-      ? 'Filter by country, capital, or language...'
-      : 'Filter by state, capital, flower, or bird...';
-    updateContinentBanner();
-    renderDetail();
-    renderGrid();
-  })
-  .catch((err) => {
-    state.error = `Could not load ${state.dataset.jsonPath} (${err.message}).`;
-    renderGrid();
-  });

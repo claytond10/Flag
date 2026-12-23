@@ -1,49 +1,5 @@
-.dataset-banner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1rem;
-  padding: 0.9rem 1rem;
-  margin-bottom: 1rem;
-  border: 1px solid var(--panel-border);
-  border-radius: 12px;
-  background: var(--panel-grad);
-  box-shadow: 0 2px 10px var(--header-shadow);
-}
-
-.dataset-label {
-  display: block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-2-ink);
-}
-
-.dataset-info strong {
-  font-size: 1.08rem;
-  color: var(--ink);
-}
-
-.dataset-help {
-  margin: 0.2rem 0 0;
-  font-size: 0.85rem;
-  color: var(--muted);
-}
-
-.dataset-switcher {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-}
-
-.dataset-switcher button.active {
-  background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
-  color: #ffffff;
-  border-color: transparent;
-}
-
+/* Shared banner & switcher styles */
+.dataset-banner,
 .theme-banner {
   display: flex;
   flex-wrap: wrap;
@@ -58,6 +14,11 @@
   box-shadow: 0 2px 10px var(--header-shadow);
 }
 
+.dataset-banner {
+  padding: 0.9rem 1rem;
+}
+
+.dataset-label,
 .theme-label {
   display: block;
   font-size: 0.72rem;
@@ -67,17 +28,27 @@
   color: var(--accent-2-ink);
 }
 
+.dataset-info strong,
 .theme-info strong {
-  font-size: 1.05rem;
   color: var(--ink);
 }
 
+.dataset-info strong {
+  font-size: 1.08rem;
+}
+
+.theme-info strong {
+  font-size: 1.05rem;
+}
+
+.dataset-help,
 .theme-help {
   margin: 0.2rem 0 0;
   font-size: 0.85rem;
   color: var(--muted);
 }
 
+.dataset-switcher,
 .theme-switcher {
   display: flex;
   flex-wrap: wrap;
@@ -90,12 +61,19 @@
   gap: 0.4rem;
 }
 
-.theme-switcher button.active {
+.dataset-switcher button.active,
+.theme-switcher button.active,
+.open-link {
   background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
   color: #ffffff;
+}
+
+.dataset-switcher button.active,
+.theme-switcher button.active {
   border-color: transparent;
 }
 
+/* Theme swatches */
 .swatch {
   width: 12px;
   height: 12px;
@@ -103,22 +81,12 @@
   border: 1px solid rgba(15, 23, 42, 0.2);
 }
 
-.swatch-ocean {
-  background: linear-gradient(135deg, #2563eb, #0d9488);
-}
+.swatch-ocean { background: linear-gradient(135deg, #2563eb, #0d9488); }
+.swatch-sunset { background: linear-gradient(135deg, #ea580c, #e11d48); }
+.swatch-meadow { background: linear-gradient(135deg, #059669, #65a30d); }
+.swatch-berry { background: linear-gradient(135deg, #7c3aed, #db2777); }
 
-.swatch-sunset {
-  background: linear-gradient(135deg, #ea580c, #e11d48);
-}
-
-.swatch-meadow {
-  background: linear-gradient(135deg, #059669, #65a30d);
-}
-
-.swatch-berry {
-  background: linear-gradient(135deg, #7c3aed, #db2777);
-}
-
+/* Hub & launcher grid */
 .hub-bar {
   display: flex;
   flex-wrap: wrap;
@@ -147,18 +115,22 @@
   gap: 0.85rem;
   padding: 1rem;
   border: 1px solid var(--border);
-  border-top: 4px solid var(--grad-start);
+  border-top: 4px solid var(--card-accent, var(--grad-start));
   border-radius: 12px;
   background: var(--surface);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
 }
 
 .launcher-card:nth-child(2) {
-  border-top-color: var(--grad-end);
+  --card-accent: var(--grad-end);
+  --badge-bg: var(--accent-2-bg);
+  --badge-ink: var(--accent-2-ink);
 }
 
 .launcher-card:nth-child(3) {
-  border-top-color: var(--accent-3-ink);
+  --card-accent: var(--accent-3-ink);
+  --badge-bg: var(--accent-3-bg);
+  --badge-ink: var(--accent-3-ink);
 }
 
 .launcher-kind {
@@ -166,22 +138,12 @@
   margin-bottom: 0.35rem;
   padding: 0.16rem 0.55rem;
   border-radius: 999px;
-  background: var(--accent-soft-bg);
-  color: var(--accent-soft-ink);
+  background: var(--badge-bg, var(--accent-soft-bg));
+  color: var(--badge-ink, var(--accent-soft-ink));
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-}
-
-.launcher-card:nth-child(2) .launcher-kind {
-  background: var(--accent-2-bg);
-  color: var(--accent-2-ink);
-}
-
-.launcher-card:nth-child(3) .launcher-kind {
-  background: var(--accent-3-bg);
-  color: var(--accent-3-ink);
 }
 
 .launcher-card h2 {
@@ -206,8 +168,6 @@
 .open-link {
   padding: 0.45rem 0.85rem;
   border-radius: 8px;
-  background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
-  color: #ffffff;
   text-decoration: none;
   font-size: 0.85rem;
   font-weight: 600;
