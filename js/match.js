@@ -22,6 +22,7 @@ const rightColumn = document.getElementById('right-column');
 const leftHeading = document.getElementById('left-heading');
 const rightHeading = document.getElementById('right-heading');
 const sizeLabel = document.getElementById('size-label');
+const backSelector = document.querySelector('.back-selector');
 const backOptionsEl = document.getElementById('back-options');
 const continentBanner = document.getElementById('continent-banner');
 const progressLabel = document.getElementById('progress-label');
@@ -212,9 +213,43 @@ function renderContinentBanner() {
   }
 }
 
+function triggerRoundCompleteAnimation() {
+  if (!matchBoard) return;
+  matchBoard.classList.remove('is-complete');
+  void matchBoard.offsetWidth;
+  matchBoard.classList.add('is-complete');
+
+  const matchedCards = Array.from(matchBoard.querySelectorAll('.match-card.is-matched'));
+  const stepMs = matchedCards.length > 36 ? 12 : 28;
+  const maxDelayMs = 450;
+
+  matchedCards.forEach((card, idx) => {
+    card.style.animation = 'none';
+    void card.offsetWidth;
+    card.style.animation = '';
+    card.style.animationDelay = `${Math.min(idx * stepMs, maxDelayMs)}ms`;
+  });
+}
+
+function clearRoundCompleteAnimation() {
+  if (!matchBoard) return;
+  matchBoard.classList.remove('is-complete');
+  matchBoard.querySelectorAll('.match-card').forEach((card) => {
+    card.style.animationDelay = '';
+  });
+}
+
 function updateProgress() {
-  if (!progressLabel) return;
-  progressLabel.textContent = `${matchedIds.size} / ${totalPairsInRound} matched`;
+  if (progressLabel) {
+    progressLabel.textContent = `${matchedIds.size} / ${totalPairsInRound} matched`;
+  }
+
+  const isComplete = totalPairsInRound > 0 && matchedIds.size === totalPairsInRound;
+  if (isComplete) {
+    triggerRoundCompleteAnimation();
+  } else {
+    clearRoundCompleteAnimation();
+  }
 }
 
 function setStatus(message) {
@@ -224,6 +259,10 @@ function setStatus(message) {
 }
 
 function updateToolbarAndBoardClasses() {
+  if (backSelector) {
+    backSelector.hidden = gameMode !== 'flag-to-flag';
+  }
+
   for (const btn of sizeButtons) {
     const n = Number(btn.dataset.size);
     const isActive = n === boardSize;
@@ -513,6 +552,8 @@ function buildGridPairsForSize(pool, size) {
 
 function startRound() {
   if (!leftColumn || !rightColumn) return;
+
+  clearRoundCompleteAnimation();
 
   const pool = getPoolItems();
   matchedIds = new Set();
