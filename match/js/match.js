@@ -3,18 +3,19 @@ import { loadActiveItems } from '../../js/data.js';
 import { getAvailableContinents, filterByContinent } from '../../js/continent-filter.js';
 
 const ROOT_URL = new URL('../../', import.meta.url);
-const rootAsset = (relPath) => new URL(String(relPath).replace(/^\.?\//, ''), ROOT_URL).href;
+const rootAsset = (relPath) =>
+  new URL(String(relPath || '').replace(/^\.?\//, ''), ROOT_URL).href;
 
 const CARD_BACKS = Array.from({ length: 12 }, (_, i) => {
   const num = String(i + 1).padStart(2, '0');
   return {
     id: `back-${num}`,
     label: `Back ${num}`,
-    src: rootAsset(`cards/back-${num}.svg`),
+    src: rootAsset(`data/cards/back-${num}.svg`),
   };
 });
 
-const CONTINENT_OUTLINE_DIR = rootAsset('continent-outlines');
+const CONTINENT_OUTLINE_DIR = rootAsset('data/continent-outlines');
 
 const matchBoard =
   document.querySelector('.match-board') ||
@@ -66,8 +67,8 @@ const modeButtons = Array.from(
 let activeDataset = {
   key: 'countries',
   label: 'World Countries',
-  flagDir: rootAsset('country-flags'),
-  outlineDir: rootAsset('country-outlines'),
+  flagDir: rootAsset('data/country-flags'),
+  outlineDir: rootAsset('data/country-outlines'),
 };
 let allItems = [];
 let gameMode = 'outline-to-flag';
@@ -138,18 +139,20 @@ function getContinentOutlinePaths(continent) {
 
 function resolveAssetUrl(pathOrUrl, fallbackDir, id) {
   const raw = String(pathOrUrl || '').trim();
-  if (!raw) return `${fallbackDir}/${id}.svg`;
-  if (/^(https?:|data:|blob:|\/)/i.test(raw)) {
-    return raw.startsWith('/') ? rootAsset(raw) : raw;
-  }
+  if (!raw || /^file:/i.test(raw)) return `${fallbackDir}/${id}.svg`;
+  if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
   return rootAsset(raw);
 }
 
 function normalizeRow(raw) {
   const id = String(raw?.id ?? '').trim().toLowerCase();
   const name = String(raw?.name ?? raw?.country ?? raw?.state ?? id).trim();
-  const flagDir = activeDataset?.flagDir || rootAsset('country-flags');
-  const outlineDir = activeDataset?.outlineDir || rootAsset('country-outlines');
+  const flagDir = activeDataset?.flagDir
+    ? rootAsset(activeDataset.flagDir)
+    : rootAsset('data/country-flags');
+  const outlineDir = activeDataset?.outlineDir
+    ? rootAsset(activeDataset.outlineDir)
+    : rootAsset('data/country-outlines');
 
   return {
     ...raw,
@@ -636,8 +639,12 @@ async function init() {
       if (loaded.dataset) {
         activeDataset = {
           ...loaded.dataset,
-          flagDir: loaded.dataset.flagDir ? rootAsset(loaded.dataset.flagDir) : rootAsset('country-flags'),
-          outlineDir: loaded.dataset.outlineDir ? rootAsset(loaded.dataset.outlineDir) : rootAsset('country-outlines'),
+          flagDir: loaded.dataset.flagDir
+            ? rootAsset(loaded.dataset.flagDir)
+            : rootAsset('data/country-flags'),
+          outlineDir: loaded.dataset.outlineDir
+            ? rootAsset(loaded.dataset.outlineDir)
+            : rootAsset('data/country-outlines'),
         };
       }
       allItems = loaded.items.map(normalizeRow).filter((x) => x.id);

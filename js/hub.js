@@ -85,18 +85,24 @@ function applyDatasetToPage(rawKey, { updateUrl = true } = {}) {
     helpEl.textContent = `All pages will use ${dataset.label} (${dataset.jsonPath}).`;
   }
 
-document.querySelectorAll('a[href]').forEach((anchor) => {
+  document.querySelectorAll('a[href]').forEach((anchor) => {
     const rawHref = anchor.getAttribute('href');
-    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('http')) return;
+    if (!rawHref || rawHref.startsWith('#') || /^(https?:|mailto:|tel:)/i.test(rawHref)) return;
     try {
       const target = new URL(rawHref, window.location.href);
-      if (target.pathname.endsWith('index.html')) {
+      if (target.origin !== window.location.origin) return;
+
+      if (target.pathname.endsWith('/index.html') || target.pathname === '/') {
         target.searchParams.delete('dataset');
       } else {
         target.searchParams.set('dataset', key);
       }
-      const cleanPath = rawHref.split('?')[0].split('#')[0].replace(/^\.\//, '').replace(/^\//, '') || 'index.html';
-      anchor.setAttribute('href', `./${cleanPath}${target.search}`);
+
+      const [basePart, hashPart] = rawHref.split('#');
+      const pathPart = basePart.split('?')[0] || 'index.html';
+      const queryStr = target.searchParams.toString();
+      const hashStr = hashPart ? `#${hashPart}` : target.hash || '';
+      anchor.setAttribute('href', `${pathPart}${queryStr ? `?${queryStr}` : ''}${hashStr}`);
     } catch (_) {
       // Ignore invalid relative hrefs
     }

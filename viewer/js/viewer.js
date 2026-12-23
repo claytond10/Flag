@@ -6,7 +6,7 @@ const ROOT_URL = new URL('../../', import.meta.url);
 const rootAsset = (relPath) =>
   new URL(String(relPath || '').replace(/^\.?\//, ''), ROOT_URL).href;
 
-const CONTINENT_OUTLINE_DIR = rootAsset('continent-outlines');
+const CONTINENT_OUTLINE_DIR = rootAsset('data/continent-outlines');
 
 const gridEl =
   document.getElementById('flag-grid') ||
@@ -56,8 +56,8 @@ const errorBoxEl =
 let activeDataset = {
   key: 'countries',
   label: 'World Countries',
-  flagDir: rootAsset('country-flags'),
-  outlineDir: rootAsset('country-outlines'),
+  flagDir: rootAsset('data/country-flags'),
+  outlineDir: rootAsset('data/country-outlines'),
 };
 
 let allItems = [];
@@ -130,10 +130,10 @@ function normalizeItem(raw) {
   const language = formatList(raw?.language ?? raw?.languages);
   const flagDir = activeDataset?.flagDir
     ? rootAsset(activeDataset.flagDir)
-    : rootAsset('country-flags');
+    : rootAsset('data/country-flags');
   const outlineDir = activeDataset?.outlineDir
     ? rootAsset(activeDataset.outlineDir)
-    : rootAsset('country-outlines');
+    : rootAsset('data/country-outlines');
 
   return {
     ...raw,

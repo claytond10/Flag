@@ -6,6 +6,7 @@ export function normalizeContinent(value) {
 }
 
 export function getAvailableContinents(items = []) {
+  if (!Array.isArray(items)) return ['all'];
   const set = new Set();
   for (const item of items) {
     const c = String(item?.continent ?? '').trim();
@@ -15,6 +16,7 @@ export function getAvailableContinents(items = []) {
 }
 
 export function filterByContinent(items = [], selectedContinent = 'all', datasetKey = 'countries') {
+  if (!Array.isArray(items)) return [];
   const target = normalizeContinent(selectedContinent);
   if (datasetKey !== 'countries' || target === 'all') {
     return items;

@@ -2,7 +2,21 @@
 export const STORAGE_DATASET_KEY = 'flagsApp.dataset';
 
 const ROOT_URL = new URL('../', import.meta.url);
-const rootUrl = (relPath) => new URL(String(relPath).replace(/^\.?\//, ''), ROOT_URL).href;
+const rootUrl = (relPath) =>
+  new URL(String(relPath || '').replace(/^\.?\//, ''), ROOT_URL).href;
+
+function resolveUrl(pathOrUrl, fallbackDir, id) {
+  const raw = String(pathOrUrl ?? '').trim();
+  if (raw) {
+    if (/^(https?:|data:|blob:)/i.test(raw)) return raw;
+    const normalizedRel = raw
+      .replace(/^\.?\//, '')
+      .replace(/^flags\//, 'data/country-flags/')
+      .replace(/^(country-flags|country-outlines|state-flags|state-outlines|continent-outlines)\//, 'data/$1/');
+    return rootUrl(normalizedRel);
+  }
+  return `${fallbackDir}/${id}.svg`;
+}
 
 export const DATASETS = {
   countries: {
@@ -10,9 +24,9 @@ export const DATASETS = {
     label: 'World Countries',
     singular: 'country',
     plural: 'countries',
-    jsonPath: rootUrl('countries.json'),
-    flagDir: rootUrl('country-flags'),
-    outlineDir: rootUrl('country-outlines'),
+    jsonPath: rootUrl('data/countries.json'),
+    flagDir: rootUrl('data/country-flags'),
+    outlineDir: rootUrl('data/country-outlines'),
     hasStateSymbols: false,
     hasLanguage: true,
   },
@@ -21,9 +35,9 @@ export const DATASETS = {
     label: 'US States',
     singular: 'state',
     plural: 'states',
-    jsonPath: rootUrl('states.json'),
-    flagDir: rootUrl('state-flags'),
-    outlineDir: rootUrl('state-outlines'),
+    jsonPath: rootUrl('data/states.json'),
+    flagDir: rootUrl('data/state-flags'),
+    outlineDir: rootUrl('data/state-outlines'),
     hasStateSymbols: true,
     hasLanguage: false,
   },
@@ -69,14 +83,6 @@ function normalizeItem(raw, dataset) {
   const id = String(raw.id ?? '').trim().toLowerCase();
   const name = String(raw.country ?? raw.state ?? raw.name ?? '').trim();
 
-  const rawFlag = raw.flagSvg != null
-    ? String(raw.flagSvg).replace('./flags/', './country-flags/').trim()
-    : `${dataset.flagDir}/${id}.svg`;
-
-  const rawOutline = raw.outlineSvg != null
-    ? String(raw.outlineSvg).replace('./flags/', './country-flags/').trim()
-    : `${dataset.outlineDir}/${id}.svg`;
-
   return {
     ...raw,
     id,
@@ -86,8 +92,8 @@ function normalizeItem(raw, dataset) {
     primaryLanguage: String(raw.primaryLanguage ?? raw.language ?? '').trim(),
     stateFlower: String(raw.stateFlower ?? '').trim(),
     stateBird: String(raw.stateBird ?? '').trim(),
-    flagSvg: /^(https?:|data:|blob:)/i.test(rawFlag) ? rawFlag : rootUrl(rawFlag),
-    outlineSvg: /^(https?:|data:|blob:)/i.test(rawOutline) ? rawOutline : rootUrl(rawOutline),
+    flagSvg: resolveUrl(raw.flagSvg, dataset.flagDir, id),
+    outlineSvg: resolveUrl(raw.outlineSvg, dataset.outlineDir, id),
   };
 }
 
