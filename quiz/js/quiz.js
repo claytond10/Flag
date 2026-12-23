@@ -60,6 +60,8 @@ const errorBoxEl =
 let activeDataset = {
   key: 'countries',
   label: 'World Countries',
+  singular: 'country',
+  plural: 'countries',
   flagDir: rootAsset('data/country-flags'),
   outlineDir: rootAsset('data/country-outlines'),
 };
@@ -331,10 +333,13 @@ function renderQuestion() {
   stage.innerHTML = '';
   updateStats();
 
+  const singular =
+    activeDataset?.singular || (activeDataset?.key === 'states' ? 'state' : 'country');
+
   if (questions.length === 0) {
     stage.innerHTML = `
       <div class="quiz-empty">
-        <p>No quiz questions available for this filter or mode.</p>
+        <p>No quiz questions available for this ${escapeHtml(singular)} filter or mode.</p>
       </div>
     `;
     return;
@@ -357,7 +362,7 @@ function renderQuestion() {
   const promptText =
     quizMode === 'guess-capital'
       ? `Which capital belongs to ${q.target.name}?`
-      : 'Which country does this flag belong to?';
+      : `Which ${singular} does this flag belong to?`;
 
   stage.innerHTML = `
     <div class="quiz-panel">
@@ -489,6 +494,12 @@ async function init() {
         activeDataset = {
           ...activeDataset,
           ...loaded.dataset,
+          singular:
+            loaded.dataset.singular ||
+            (loaded.dataset.key === 'states' ? 'state' : 'country'),
+          plural:
+            loaded.dataset.plural ||
+            (loaded.dataset.key === 'states' ? 'states' : 'countries'),
           flagDir: loaded.dataset.flagDir ? rootAsset(loaded.dataset.flagDir) : activeDataset.flagDir,
           outlineDir: loaded.dataset.outlineDir
             ? rootAsset(loaded.dataset.outlineDir)
