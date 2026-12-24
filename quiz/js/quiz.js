@@ -43,6 +43,13 @@ const clearTimer = () => {
   }
 };
 
+function getSingularLabel() {
+  const rawSingular =
+    activeDataset?.singular ||
+    (activeDataset?.key === 'states' || activeDataset?.id === 'states' ? 'state' : 'country');
+  return rawSingular.charAt(0).toUpperCase() + rawSingular.slice(1);
+}
+
 function getStage() {
   if (stageEl?.isConnected) return stageEl;
   stageEl =
@@ -76,11 +83,17 @@ function updateStats() {
 }
 
 function syncModeButtons() {
+  const singularLabel = getSingularLabel();
+
   for (const btn of modeButtons) {
-    const targetMode = (btn.dataset.quizMode || btn.dataset.mode || '').toLowerCase().includes('capital')
-      ? 'guess-capital'
-      : 'guess-country';
+    const isCapital = (btn.dataset.quizMode || btn.dataset.mode || '').toLowerCase().includes('capital');
+    const targetMode = isCapital ? 'guess-capital' : 'guess-country';
     const active = targetMode === quizMode;
+
+    if (!isCapital) {
+      btn.textContent = `Guess ${singularLabel}`;
+    }
+
     btn.classList.toggle('active', active);
     btn.setAttribute('aria-pressed', String(active));
   }
@@ -127,8 +140,8 @@ function renderQuestion() {
   const q = questions[currentIndex];
   const prompt =
     quizMode === 'guess-capital'
-      ? `Which capital belongs to ${q.target.name}?`
-      : `Which ${singular} does this flag belong to?`;
+      ? `What is the capital of ${q.target.name}?`
+      : `Which ${singular}'s flag is this?`;
 
   stage.innerHTML = `
     <div class="quiz-panel">
